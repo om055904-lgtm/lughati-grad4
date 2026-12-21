@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>لغتي الجميلة — الصف الرابع الابتدائي (الفصل الأول) | أكاديمية الخبراء</title>
+  <meta name="claude:search" content="تطبيق تعليمي تفاعلي لمادة لغتي للصف الرابع الابتدائي (الفصل الأول): شرح 11 قاعدة نحوية وإملائية وأسلوبية مع أمثلة، ولعبة تحدي من 20 سؤالًا لكل قاعدة، واختبار محاكٍ للاختبارات المركزية، وشهادات إتقان للطالب. يشبه تطبيقات المراجعة والألعاب التعليمية.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf4;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+      --border-btn-secondary: #c4b29e;
+      --border-error: #e6b8b8;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbeaea;
+      --on-error-container: #7d1919;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --warning-container: #f8eed9;
+      --on-warning-container: #5c4014;
+      --focus: #b84a24;
+
+      /* Certificate & Data tokens */
+      --cert-gold: #b5893e;
+      --cert-gold-soft: #e9d8ba;
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Arabic script first) */
+      --font-headline: 'Amiri', 'Cormorant Garamond', serif;
+      --font-body: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.09);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Type scale (Focused Tool + Arabic readability) */
+      --display-size: clamp(2rem, 1.5rem + 2vw, 2.85rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .kicker-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      font-size: var(--subhead-size);
+    }
+
+    /* Brass diamond ornamental rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Arch metric strip */
+    .arch-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Zellige emerald badge */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border: 1px solid var(--cert-gold-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Primary Workspace Navigation */
+    .workspace-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .btn-secondary {
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      border-color: var(--border-btn-secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .btn-mode {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: transparent;
+    }
+    .btn-mode:hover:not(.is-active) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-mode.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Section visibility */
+    .workspace-panel {
+      display: none;
+    }
+    .workspace-panel.is-visible {
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeRise var(--dur-long) var(--ease-out);
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Titles */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Category Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-btn-secondary);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-chip.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Interactive Grammar Labs */
+    .labs-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .lab-box {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
+    .lab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .mini-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mini-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .lab-output {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 86px;
+    }
+    .highlight-word {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .highlight-emerald {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+    .highlight-brass {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Lesson Cards Grid */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lesson-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .lesson-card.is-reviewed {
+      border-color: var(--border-emerald);
+      background: var(--surface-paper);
+    }
+    .lesson-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .lesson-summary {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .rule-box {
+      background: var(--surface-container-low);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .rule-box-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .examples-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .examples-list li {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .example-note {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: var(--label-size);
+    }
+
+    /* Quick Check inside Lesson Card */
+    .quick-check {
+      background: var(--primary-container);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quick-check-q {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+    }
+    .quick-check-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .qc-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-featured);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .qc-btn.is-correct {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .qc-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .qc-feedback {
+      font-size: var(--label-size);
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+    .qc-feedback.is-ok { color: var(--tertiary); }
+    .qc-feedback.is-err { color: var(--error); }
+
+    .lesson-footer {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Exam Simulator */
+    .exam-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-block: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      width: 100%;
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--primary);
+    }
+    .inline-message {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--error);
+      margin-top: var(--space-xs);
+      min-height: 1.4em;
+    }
+    .inline-message.is-positive {
+      color: var(--positive);
+    }
+
+    /* Exam Progress & Question Navigator */
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-block: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+    .q-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-block: var(--space-md);
+    }
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .q-dot.is-answered {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--border-emerald);
+    }
+    .q-dot.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .question-stem {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 54px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+      color: var(--on-primary-container);
+    }
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .option-btn.is-selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Post-exam review table/cards */
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .review-answers-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .answer-review-item {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-right: 4px solid var(--tertiary);
+    }
+    .answer-review-item.is-wrong {
+      background: var(--error-container);
+      border-color: var(--border-error);
+      border-right: 4px solid var(--error);
+    }
+
+    /* Printable Certificate */
+    .certificate-wrapper {
+      background: var(--surface-paper);
+      border: 2px solid var(--cert-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .certificate-inner {
+      border: 4px double var(--cert-gold);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      background: var(--background);
+      position: relative;
+      text-align: center;
+    }
+    .cert-header-band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--cert-gold-soft);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .cert-school {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .cert-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin: var(--space-sm) 0;
+    }
+    .cert-student-name {
+      font-family: var(--font-headline);
+      font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.2rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-xl);
+      margin: var(--space-md) auto;
+      display: inline-block;
+      border-bottom: 2px solid var(--cert-gold);
+      background: var(--primary-container);
+      border-radius: var(--rounded);
+    }
+    .cert-body-text {
+      max-width: 62ch;
+      margin: var(--space-sm) auto var(--space-lg);
+      font-size: 1.1rem;
+      color: var(--on-surface);
+      line-height: 1.85;
+    }
+    .cert-signatures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--cert-gold-soft);
+    }
+    .cert-sig-box {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .cert-sig-box.is-highlighted {
+      background: var(--tertiary-container);
+      border-color: var(--border-emerald);
+    }
+    .cert-sig-role {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .cert-sig-name {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .cert-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: var(--rounded-full);
+      border: 2px dashed var(--cert-gold);
+      background: var(--warning-container);
+      color: var(--secondary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-inline: auto;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding-block: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-header, .exam-card, .labs-panel, .lesson-card {
+        padding: var(--space-md);
+      }
+      .certificate-inner {
+        padding: var(--space-md);
+      }
+      .btn {
+        width: 100%;
+      }
+      .mode-pills {
+        width: 100%;
+      }
+    }
+
+    /* Print styles for Certificate */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+      body {
+        background: var(--surface-paper) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-grid {
+        padding: 0 !important;
+        max-width: none !important;
+        display: block !important;
+      }
+      .workspace-panel {
+        display: none !important;
+      }
+      #panel-exam {
+        display: block !important;
+      }
+      #exam-setup-view,
+      #exam-active-view,
+      #exam-breakdown-section,
+      #exam-review-answers-section {
+        display: none !important;
+      }
+      #certificate-section {
+        display: block !important;
+      }
+      .certificate-wrapper {
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ===== تدريب القواعد (20 سؤالًا) ===== */
+    .practice { border: var(--warm-hairline); border-radius: var(--rounded-lg); background: var(--surface-paper); }
+    .practice > summary {
+      cursor: pointer; list-style: none; padding: var(--space-sm) var(--space-md);
+      font-weight: 700; color: var(--on-primary-container);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);
+    }
+    .practice > summary::-webkit-details-marker { display: none; }
+    .practice > summary::before { content: '▸'; margin-inline-end: var(--space-xs); color: var(--primary); }
+    .practice[open] > summary::before { content: '▾'; }
+    .practice-score { font-size: var(--label-size); color: var(--tertiary); }
+    .practice-list { list-style: none; margin: 0; padding: 0 var(--space-md); display: grid; gap: var(--space-md); counter-reset: pq; }
+    .practice-q { counter-increment: pq; border-top: var(--warm-hairline); padding-top: var(--space-sm); }
+    .practice-q-text { font-weight: 700; margin-bottom: var(--space-xs); }
+    .practice-q-text::before { content: counter(pq) '. '; color: var(--primary); }
+    .practice-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: var(--space-sm); padding: var(--space-md); color: var(--on-surface-variant);
+    }
+
+    /* ===== لعبة التحدي ===== */
+    .game-launch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);
+      border: 2px dashed var(--border-featured); border-radius: var(--rounded-lg); background: var(--primary-container); padding: var(--space-sm) var(--space-md); }
+    .game-sub { font-size: var(--label-size); color: var(--on-surface-variant); }
+    .game-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center;
+      background: rgb(38 27 21 / 0.65); padding: var(--space-sm); }
+    .game-box { width: min(580px, 100%); max-height: 100%; overflow-y: auto; background: var(--surface-paper);
+      border: 2px solid var(--border-featured); border-radius: var(--rounded-lg); padding: var(--space-md); box-shadow: var(--soft-shadow-raised); }
+    .game-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .game-title { font-weight: 800; color: var(--primary); font-size: var(--label-size); flex: 1; }
+    .game-x { border: 0; background: var(--surface-container); border-radius: var(--rounded-full); width: 2rem; height: 2rem; cursor: pointer; }
+    .game-stats { display: flex; justify-content: space-between; font-weight: 700; margin-block: var(--space-sm); }
+    .game-prog, .game-timer { height: 8px; background: var(--outline-variant); border-radius: var(--rounded-full); overflow: hidden; margin-bottom: var(--space-xs); }
+    .game-prog i { display: block; height: 100%; background: var(--tertiary); transition: width var(--dur-long) var(--ease-out); }
+    .game-timer i { display: block; height: 100%; width: 100%; background: var(--cert-gold); transition: width 0.1s linear; }
+    .game-timer i.low { background: var(--error); }
+    .game-q { font-family: var(--font-headline); font-size: var(--headline-size); font-weight: 700; line-height: 1.6; margin: var(--space-md) 0; }
+    .game-opts { display: grid; gap: var(--space-sm); }
+    .game-opt { text-align: start; font-size: var(--subhead-size); font-weight: 700; padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--border-btn-secondary); border-radius: var(--rounded-lg); background: var(--surface-container-low);
+      color: var(--on-surface); cursor: pointer; transition: transform var(--dur-micro), background var(--dur-short); }
+    .game-opt:not(:disabled):hover { transform: translateX(-4px); background: var(--primary-container); border-color: var(--primary); }
+    .game-opt b { color: var(--primary); margin-inline-end: var(--space-xs); }
+    .game-opt.ok { background: var(--tertiary-container); border-color: var(--tertiary); color: var(--on-tertiary-container); }
+    .game-opt.bad { background: var(--error-container); border-color: var(--error); color: var(--on-error-container); }
+    .game-fb { margin-top: var(--space-md); display: grid; gap: var(--space-sm); min-height: 3rem; }
+    .game-end { text-align: center; }
+    .game-bigstars { font-size: 3rem; letter-spacing: 0.25rem; }
+    .game-review { text-align: start; margin-block: var(--space-sm); }
+    .game-review ul { padding-inline-start: var(--space-lg); }
+    .game-actions { display: flex; gap: var(--space-sm); justify-content: center; flex-wrap: wrap; margin-top: var(--space-md); }
+    @media (prefers-reduced-motion: reduce) { .game-opt, .game-timer i, .game-prog i { transition: none; } }
+
+    /* ===== شهادة المستوى ===== */
+    .cert-box { width: min(860px, 100%); }
+    .cert-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); text-align: start; margin-bottom: var(--space-sm); }
+    @media (max-width: 640px) { .cert-fields { grid-template-columns: 1fr; } }
+    .cert-img { width: 100%; height: auto; display: block; border: 1px solid var(--outline-variant); border-radius: var(--rounded); }
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body.printing-cert > *:not(#game-modal) { display: none !important; }
+      body.printing-cert #game-modal { position: static; display: block !important; background: none; padding: 0; }
+      body.printing-cert .game-box { border: 0; box-shadow: none; max-height: none; overflow: visible; padding: 0; }
+      body.printing-cert .cert-ui { display: none !important; }
+      body.printing-cert .cert-img { border: 0; }
+    }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Hero Header -->
+    <header class="hero-header no-print">
+      <div class="hero-kicker-row">
+        <span class="kicker-text">أكاديمية الخبراء — الصف الرابع الابتدائي (الفصل الدراسي الأول)</span>
+        <span class="badge-emerald">
+          <i data-lucide="book-open-check" aria-hidden="true"></i>
+          منهج لغتي الجميلة الشامل
+        </span>
+      </div>
+      <h1 class="title">مُراجِع <em>لغتي</em> التفاعلي ومحاكاة الاختبارات المركزية</h1>
+      <p class="hero-subtitle">
+        دليلك الذكي لإتقان القواعد النحوية، والمهارات الإملائية، والأساليب اللغوية، مع اختبار مركزي محاكي من ٢٠ سؤالاً وشهادة تفوق معتمدة قابلة للطباعة.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ لوحة الإنجاز التربوي ◆</div>
+
+      <div class="arch-stats-grid">
+        <div class="arch-card is-featured">
+          <div class="arch-label">الدروس المُراجَعة</div>
+          <div class="arch-value" id="stat-reviewed">0 / 11</div>
+          <div class="arch-caption">نحو · إملاء · أساليب</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">درجة الاختبار المركزي</div>
+          <div class="arch-value" id="stat-score">— / 20</div>
+          <div class="arch-caption" id="stat-score-caption">جاهز للانطلاق</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">حالة شهادة التفوق</div>
+          <div class="arch-value" id="stat-cert">مغلقة</div>
+          <div class="arch-caption">تُفتح عند اجتياز <bdi dir="ltr">60%</bdi> فأكثر</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Section Switcher -->
+    <nav class="workspace-nav no-print" aria-label="أقسام التطبيق">
+      <div class="mode-pills">
+        <button type="button" class="btn btn-mode is-active" id="tab-review" onclick="switchWorkspace('review')">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          1. قسم مراجعة وشرح القواعد
+        </button>
+        <button type="button" class="btn btn-mode" id="tab-exam" onclick="switchWorkspace('exam')">
+          <i data-lucide="clipboard-check" aria-hidden="true"></i>
+          2. الاختبار المحاكي المركزية (20 سؤالاً)
+        </button>
+      </div>
+      <div>
+        <button type="button" class="btn btn-secondary" id="btn-reset-all" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          بدء رحلة جديدة
+        </button>
+      </div>
+    </nav>
+
+    <!-- SECTION 1: GRAMMAR, SPELLING & STYLES REVIEW -->
+    <main id="panel-review" class="workspace-panel is-visible" aria-label="قسم مراجعة وشرح القواعد">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">بنك القواعد والمفاهيم التفاعلي (١١ درسًا)</h2>
+          <p class="section-desc">اختر الفرع اللغوي، اقرأ القاعدة المبسطة مع الأمثلة المشكولة، وأجب عن سؤال التحقق السريع لتثبيت المعلومة.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="تصفية الدروس حسب الفرع">
+          <button type="button" class="filter-chip is-active" data-filter="الكل" onclick="filterLessons('الكل')">الكل (11)</button>
+          <button type="button" class="filter-chip" data-filter="نحوي" onclick="filterLessons('نحوي')">القواعد النحوية (5)</button>
+          <button type="button" class="filter-chip" data-filter="إملائي" onclick="filterLessons('إملائي')">القواعد الإملائية (4)</button>
+          <button type="button" class="filter-chip" data-filter="أساليب" onclick="filterLessons('أساليب')">الأساليب اللغوية (2)</button>
+        </div>
+      </div>
+
+      <!-- Interactive Labs -->
+      <section class="labs-panel" aria-label="مختبر القواعد التفاعلي">
+        <div class="section-header">
+          <div>
+            <h3 class="section-title">مختبر الإملاء والإعراب التفاعلي</h3>
+            <p class="section-desc">جرّب القواعد عمليًا قبل دخول الاختبار المركزي.</p>
+          </div>
+          <span class="badge-brass">تدريب عملي فوري</span>
+        </div>
+
+        <div class="labs-grid">
+          <!-- Lab 1: Wasl vs Qat -->
+          <div class="lab-box" data-lab-cat="إملائي">
+            <h4 class="lab-title">1) مِسبار همزة الوصل والقطع (أضف الواو)</h4>
+            <p style="margin:0; font-size: var(--label-size); color: var(--on-surface-variant);">
+              اضغط على أي كلمة لاختبار نطقها بعد حرف الواو (وَ):
+            </p>
+            <div class="lab-chips" id="lab-hamza-chips">
+              <button type="button" class="mini-chip is-selected" onclick="runHamzaLab(0)">اِكْتُبْ</button>
+              <button type="button" class="mini-chip" onclick="runHamzaLab(1)">أَحْمَدُ</button>
+              <button type="button" class="mini-chip" onclick="runHamzaLab(2)">اِسْتَمَعَ</button>
+              <button type="button" class="mini-chip" onclick="runHamzaLab(3)">إِلى</button>
+              <button type="button" class="mini-chip" onclick="runHamzaLab(4)">اِسْم</button>
+            </div>
+            <div class="lab-output" id="lab-hamza-output" aria-live="polite"></div>
+          </div>
+
+          <!-- Lab 2: Extreme Hamza -->
+          <div class="lab-box" data-lab-cat="إملائي">
+            <h4 class="lab-title">2) ميزان الهمزة المتطرفة</h4>
+            <p style="margin:0; font-size: var(--label-size); color: var(--on-surface-variant);">
+              اختر حركة الحرف الذي يسبق الهمزة في آخر الكلمة:
+            </p>
+            <div class="lab-chips" id="lab-end-chips">
+              <button type="button" class="mini-chip is-selected" onclick="runEndHamzaLab('kasra')">كسرة (ـِ)</button>
+              <button type="button" class="mini-chip" onclick="runEndHamzaLab('damma')">ضمة (ـُ)</button>
+              <button type="button" class="mini-chip" onclick="runEndHamzaLab('fatha')">فتحة (ـَ)</button>
+              <button type="button" class="mini-chip" onclick="runEndHamzaLab('sukoon')">سكون / مد</button>
+            </div>
+            <div class="lab-output" id="lab-end-output" aria-live="polite"></div>
+          </div>
+
+          <!-- Lab 3: Sentence Analyzer -->
+          <div class="lab-box">
+            <h4 class="lab-title">3) مُحلّل الجملة وأركانها الإعرابية</h4>
+            <p style="margin:0; font-size: var(--label-size); color: var(--on-surface-variant);">
+              اختر جملةً لمشاهدة نوعها وضبط أركانها:
+            </p>
+            <div class="lab-chips" id="lab-sentence-chips">
+              <button type="button" class="mini-chip is-selected" onclick="runSentenceLab(0)">السَّماءُ صافيةٌ</button>
+              <button type="button" class="mini-chip" onclick="runSentenceLab(1)">قَرَأَ الطّالِبُ القِصَّةَ</button>
+              <button type="button" class="mini-chip" onclick="runSentenceLab(2)">سَلَّمْتُ عَلى المُعَلِّمِ</button>
+            </div>
+            <div class="lab-output" id="lab-sentence-output" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lessons Grid -->
+      <section class="lessons-grid" id="lessons-container" aria-label="بطاقات شرح القواعد"></section>
+    </main>
+
+    <!-- SECTION 2: CENTRAL EXAM SIMULATOR & PRINTABLE CERTIFICATE -->
+    <section id="panel-exam" class="workspace-panel" aria-label="قسم الاختبار المحاكي للاختبارات المركزية">
+
+      <!-- Setup Screen -->
+      <div id="exam-setup-view" class="exam-card">
+        <div class="section-header">
+          <div>
+            <span class="badge-terracotta">محاكاة الاختبارات المركزية</span>
+            <h2 class="section-title" style="margin-top: var(--space-sm);">الاختبار الشامل لمادة لغتي — الصف الرابع (ف١)</h2>
+            <p class="section-desc">
+              يتكوّن الاختبار من <strong>20 سؤالاً</strong> متعدد الخيارات تغطي جميع مهارات النحو والإملاء والأساليب اللغوية. درجة الاجتياز المطلوبة لاستخراج شهادة التفوق هي <strong>12 من 20 (<bdi dir="ltr">60%</bdi>)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label class="field-label" for="student-name-input">اسم الطالب / الطالبة (يظهر على الشهادة)</label>
+            <input type="text" id="student-name-input" class="text-input" placeholder="مثال: عبد الله بن محمد الشمري" oninput="handleNameInput(this.value)">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="student-track-select">القسم الدراسي في أكاديمية الخبراء</label>
+            <select id="student-track-select" class="select-input" onchange="handleTrackChange(this.value)">
+              <option value="boys">قسم البنين — المعلمة: أ. منى الظفيري</option>
+              <option value="girls">قسم البنات — المعلمة: أ. نوف الشمري</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="exam-timer-select">نظام المؤقت</label>
+            <select id="exam-timer-select" class="select-input">
+              <option value="timed">مؤقت مركزي (20 دقيقة)</option>
+              <option value="untimed">وضع التدريب الهادئ (بدون مؤقت)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="setup-message" class="inline-message" role="alert"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-md); margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="startExam()">
+            <i data-lucide="play" aria-hidden="true"></i>
+            بدء الاختبار المحاكي (20 سؤالاً)
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="switchWorkspace('review')">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            العودة لمراجعة القواعد أولاً
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Exam Screen -->
+      <div id="exam-active-view" class="exam-card" style="display:none;">
+        <div class="exam-topbar">
+          <div>
+            <span class="badge-emerald" id="exam-q-category">نحوي</span>
+            <span class="badge-brass" id="exam-q-skill" style="margin-inline-start: var(--space-xs);">المهارة</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap: var(--space-md);">
+            <span id="exam-timer-display" class="kicker-text" style="display:none;">الوقت المتبقي: 20:00</span>
+            <span class="kicker-text" id="exam-progress-label">السؤال 1 من 20</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="exam-progress-bar"></div>
+        </div>
+
+        <div class="q-palette" id="exam-q-palette" aria-label="التنقل بين الأسئلة"></div>
+
+        <div id="exam-question-area">
+          <h3 class="question-stem" id="exam-q-stem">نص السؤال</h3>
+          <div class="options-list" id="exam-q-options"></div>
+        </div>
+
+        <div id="exam-inline-warning" class="inline-message" role="status"></div>
+
+        <div class="exam-actions">
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="btn-prev-q" onclick="navigateQuestion(-1)">
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+              السؤال السابق
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next-q" onclick="navigateQuestion(1)">
+              السؤال التالي
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-emerald" id="btn-submit-exam" onclick="submitExam(this)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            اعتماد الإجابات وإنهاء الاختبار
+          </button>
+        </div>
+      </div>
+
+      <!-- Results & Certificate Screen -->
+      <div id="exam-results-view" style="display:none; gap: var(--space-lg);">
+
+        <!-- Score Breakdown -->
+        <div id="exam-breakdown-section" class="exam-card no-print">
+          <div class="section-header">
+            <div>
+              <span class="badge-emerald" id="result-status-badge">النتيجة النهائية</span>
+              <h2 class="section-title" id="result-headline" style="margin-top: var(--space-sm);">تم إتمام الاختبار</h2>
+              <p class="section-desc" id="result-subtext"></p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="retakeExam()">
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                إعادة الاختبار
+              </button>
+            </div>
+          </div>
+
+          <div class="breakdown-grid">
+            <div class="arch-card is-featured">
+              <div class="arch-label">الدرجة الكلية</div>
+              <div class="arch-value" id="res-total-score">0 / 20</div>
+              <div class="arch-caption" id="res-percent"><bdi dir="ltr">0%</bdi></div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-label">القواعد النحوية</div>
+              <div class="arch-value" id="res-grammar-score">0 / 10</div>
+              <div class="arch-caption">أفعال · مبتدأ وخبر · فاعل · مفعول · جر</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-label">القواعد الإملائية</div>
+              <div class="arch-value" id="res-spelling-score">0 / 8</div>
+              <div class="arch-caption">همزات · تاء · حذف الألف</div>
+            </div>
+            <div class="arch-card">
+              <div class="arch-label">الأساليب اللغوية</div>
+              <div class="arch-value" id="res-styles-score">0 / 2</div>
+              <div class="arch-caption">النفي · الدعاء</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Printable Certificate (Shown when score >= 12) -->
+        <div id="certificate-section" style="display:none;">
+          <div class="exam-card no-print" style="margin-bottom: var(--space-md);">
+            <div class="section-header">
+              <div>
+                <h3 class="section-title">شهادة التفوق والاجتياز التفاعلية</h3>
+                <p class="section-desc">يمكنك تعديل الاسم الظاهر على الشهادة أدناه ثم حفظها بصيغة PDF من خيار «تصدير ← PDF» في أعلى الصفحة.</p>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-bottom:0;">
+              <div class="field-group">
+                <label class="field-label" for="cert-name-editor">تحديث اسم الطالب / الطالبة على الشهادة</label>
+                <input type="text" id="cert-name-editor" class="text-input" oninput="updateCertificateName(this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cert-track-editor">تحديث القسم</label>
+                <select id="cert-track-editor" class="select-input" onchange="handleTrackChange(this.value)">
+                  <option value="boys">قسم البنين (أ. منى الظفيري)</option>
+                  <option value="girls">قسم البنات (أ. نوف الشمري)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="certificate-wrapper" id="certificate-printable">
+            <div class="certificate-inner">
+              <div class="cert-header-band">
+                <div style="text-align:right;">
+                  <div class="cert-school">أكاديمية الخبراء</div>
+                  <div style="font-size:var(--label-size); color:var(--on-surface-variant); font-weight:600;">مادة لغتي الجميلة — الصف الرابع الابتدائي (ف١)</div>
+                </div>
+                <div class="cert-seal">ختم<br>التميز</div>
+                <div style="text-align:left;">
+                  <div style="font-size:var(--label-size); font-weight:700; color:var(--secondary);">الاختبار المحاكي المركزي</div>
+                  <div style="font-size:var(--label-size); color:var(--tertiary); font-weight:700;" id="cert-date-text">التاريخ: —</div>
+                </div>
+              </div>
+
+              <div class="ornament-rule" style="margin-block: var(--space-sm);">◆ شهادة تفوق واجتياز ◆</div>
+
+              <h2 class="cert-title">شهادة شكر وتفوق واجتياز</h2>
+              <p style="margin:0; font-weight:700; color:var(--secondary);">تُمنح بكل فخر واعتزاز للطالب / الطالبة النجيبـ/ـة:</p>
+
+              <div class="cert-student-name" id="cert-display-name">الطالب المتميز</div>
+
+              <p class="cert-body-text">
+                لإتمامه واجتيازه بنجاح <strong>الاختبار المحاكي للاختبارات المركزية في مادة لغتي (الصف الرابع الابتدائي — الفصل الدراسي الأول)</strong>
+                بدرجة <strong id="cert-display-score" style="color:var(--primary);">20 من 20</strong>
+                وبنسبة إتقان <strong id="cert-display-percent" style="color:var(--tertiary);"><bdi dir="ltr">100%</bdi></strong>
+                في القواعد النحوية والمهارات الإملائية والأساليب اللغوية. سائلين المولى عز وجل له دوام التوفيق والسداد.
+              </p>
+
+              <div class="cert-signatures-grid">
+                <div class="cert-sig-box" id="sig-boys">
+                  <div class="cert-sig-role">معلمة البنين</div>
+                  <div class="cert-sig-name">منى الظفيري</div>
+                </div>
+                <div class="cert-sig-box" id="sig-girls">
+                  <div class="cert-sig-role">معلمة البنات</div>
+                  <div class="cert-sig-name">نوف الشمري</div>
+                </div>
+                <div class="cert-sig-box">
+                  <div class="cert-sig-role">المديرة</div>
+                  <div class="cert-sig-name">نورة المنتشري</div>
+                </div>
+                <div class="cert-sig-box">
+                  <div class="cert-sig-role">المشرف التربوي</div>
+                  <div class="cert-sig-name">هاجر الهنداوي</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Answers Review -->
+        <div id="exam-review-answers-section" class="exam-card no-print">
+          <h3 class="section-title">التغذية الراجعة ومراجعة الإجابات (٢٠ سؤالاً)</h3>
+          <p class="section-desc">تعرّف على الإجابات الصحيحة والتعليل التربوي لكل سؤال لترسيخ القاعدة.</p>
+          <div class="review-answers-list" id="review-answers-container"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="app-footer no-print">
+      مُصمَّم وفق منهج مادة لغتي للصف الرابع الابتدائي (الفصل الدراسي الأول) — أكاديمية الخبراء التعليمية.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const LESSONS_DATA = [
+      {
+        id: `verbs`,
+        category: `نحوي`,
+        title: `أنواع الفعل (الماضي، المضارع، الأمر)`,
+        summary: `الفعل كلمة تدلّ على حدث مقترن بزمن، وينقسم إلى ثلاثة أنواع رئيسة.`,
+        rule: `الماضي: حدث وانتهى (فتحة) · المضارع: يحدث الآن أو مستقبلاً ويبدأ بـ(أنيت) (ضمة) · الأمر: طلب حدوث الفعل (سكون).`,
+        examples: [
+          { text: `كَتَبَ الطّالِبُ الدَّرْسَ`, note: `فعل ماضٍ مبني على الفتح` },
+          { text: `يَكْتُبُ الطّالِبُ وَاجِبَهُ`, note: `فعل مضارع مرفوع بالضمة` },
+          { text: `اُكْتُبْ بِخَطٍّ جَمِيلٍ`, note: `فعل أمر مبني على السكون` }
+        ],
+        quickCheck: {
+          q: `ما نوع الفعل في جملة: (اِحْفَظْ نِعْمَةَ اللّٰهِ)؟`,
+          options: [`فعل ماضٍ`, `فعل مضارع`, `فعل أمر`],
+          correct: 2,
+          explain: `أحسنت! (احفظْ) يدلّ على طلب ومبني على السكون، فهو فعل أمر.`
+        }
+      },
+      {
+        id: `mubtada-khabar`,
+        category: `نحوي`,
+        title: `المبتدأ والخبر (الجملة الاسمية)`,
+        summary: `الجملة الاسمية تبدأ باسم، وتتكون من ركنين أساسيين مرفوعين هما: المبتدأ والخبر.`,
+        rule: `المبتدأ اسم نبدأ به الجملة، والخبر اسم يُتمّم معنى المبتدأ. وكلاهما مرفوع وعلامة رفعه الضمة الظاهرة.`,
+        examples: [
+          { text: `العِلْمُ نُورٌ`, note: `العلمُ: مبتدأ مرفوع بالضمة · نورٌ: خبر مرفوع بالضمة` },
+          { text: `السَّمَاءُ صَافِيَةٌ`, note: `ركنان مرفوعان بالضمة` },
+          { text: `الحَدِيقَةُ جَمِيلَةٌ`, note: `الجملة الاسمية مفيدة بالخبر` }
+        ],
+        quickCheck: {
+          q: `ما الضبط الصحيح للخبر في جملة: (القِراءَةُ مُفِيدَ...)؟`,
+          options: [`مُفِيدَةً`, `مُفِيدَةٌ`, `مُفِيدَةٍ`],
+          correct: 1,
+          explain: `رائع! الخبر مرفوع دائمًا وعلامة رفعه الضمة (مُفِيدَةٌ).`
+        }
+      },
+      {
+        id: `fail`,
+        category: `نحوي`,
+        title: `الفاعل في الجملة الفعلية`,
+        summary: `الفاعل اسم مرفوع يدلّ على من قام بالفعل، ويأتي بعد الفعل ونسأل عنه بـ (مَنْ؟).`,
+        rule: `الجملة الفعلية تتكون من فعل + فاعل. والفاعل مرفوع دائمًا وعلامة رفعه الضمة الظاهرة.`,
+        examples: [
+          { text: `شَرَحَ المُعَلِّمُ الدَّرْسَ`, note: `مَن شرح؟ المُعَلِّمُ (فاعل مرفوع بالضمة)` },
+          { text: `غَرَّدَ العُصْفُورُ`, note: `العُصْفُورُ: فاعل مرفوع بالضمة` },
+          { text: `فَرِحَتْ الطَّالِبَةُ`, note: `الطَّالِبَةُ: فاعل مرفوع بالضمة` }
+        ],
+        quickCheck: {
+          q: `أين الفاعل في جملة: (رَسَمَ الفَنّانُ لَوْحَةً)؟`,
+          options: [`رَسَمَ`, `الفَنّانُ`, `لَوْحَةً`],
+          correct: 1,
+          explain: `صحيح! الفَنّانُ هو من قام بالرسم، فهو فاعل مرفوع بالضمة.`
+        }
+      },
+      {
+        id: `mafool`,
+        category: `نحوي`,
+        title: `المفعول به`,
+        summary: `المفعول به اسم منصوب يدلّ على من وقع عليه فعل الفاعل، ونسأل عنه بـ (ماذا؟).`,
+        rule: `المفعول به منصوب دائمًا، وعلامة نصبه الأصلية الفتحة الظاهرة على آخره.`,
+        examples: [
+          { text: `قَرَأَ أَحْمَدُ القِصَّةَ`, note: `ماذا قرأ؟ القِصَّةَ (مفعول به منصوب بالفتحة)` },
+          { text: `سَقَى الفَلّاحُ الشَّجَرَةَ`, note: `الشَّجَرَةَ: مفعول به منصوب بالفتحة` },
+          { text: `حَفِظَ الطّالِبُ السُّورَةَ`, note: `السُّورَةَ: مفعول به منصوب بالفتحة` }
+        ],
+        quickCheck: {
+          q: `اختر الضبط الصحيح للمفعول به: (أَكَلَ الوَلَدُ ____)`,
+          options: [`التُّفَّاحُ`, `التُّفَّاحَ`, `التُّفَّاحِ`],
+          correct: 1,
+          explain: `ممتاز! المفعول به منصوب وعلامة نصبه الفتحة: التُّفَّاحَ.`
+        }
+      },
+      {
+        id: `jar`,
+        category: `نحوي`,
+        title: `حروف الجر والاسم المجرور`,
+        summary: `حروف الجر تدخل على الأسماء فقط فتجرّها وتُظهر الكسرة تحت آخرها.`,
+        rule: `من حروف الجر: (مِن، إلى، عَن، عَلَى، فِي، الباء، اللام، الكاف). الاسم بعدها مجرور وعلامة جره الكسرة.`,
+        examples: [
+          { text: `الكِتابُ عَلَى الطّاوِلَةِ`, note: `على: حرف جر · الطاولةِ: اسم مجرور بالكسرة` },
+          { text: `أَكْتُبُ بِالقَلَمِ`, note: `الباء: حرف جر · القلمِ: اسم مجرور بالكسرة` },
+          { text: `ذَهَبْتُ إِلَى المَدْرَسَةِ`, note: `إلى: حرف جر · المدرسةِ: اسم مجرور بالكسرة` }
+        ],
+        quickCheck: {
+          q: `ما علامة إعراب كلمة (البَيْت) في: (خَرَجْتُ مِنَ البَيْتِ)؟`,
+          options: [`الضمة`, `الفتحة`, `الكسرة`],
+          correct: 2,
+          explain: `أحسنت! سُبقت بحرف الجر (مِن) فتُجرّ وعلامة جرها الكسرة.`
+        }
+      },
+      {
+        id: `hamza-wasl-qat`,
+        category: `إملائي`,
+        title: `همزة الوصل وهمزة القطع`,
+        summary: `همزة الوصل تُنطق في أول الكلام وتختفي عند وصله، أمّا همزة القطع فتُنطق في كل الحالات.`,
+        rule: `ضع حرف (و) قبل الكلمة: إن نطقت الهمزة فهي قطع (أ / إ) مثل (وَأَخَذَ)، وإن سقطت فهي وصل (ا) مثل (وَاكْتُبْ ⬅ وَكْتُبْ).`,
+        examples: [
+          { text: `اِسْم · اِبْن · اِقْرَأْ · السَّماء`, note: `همزة وصل: تُكتب ألفًا بدون همزة` },
+          { text: `أَحْمَد · إِكْرام · أُسْرَة · إِلَى`, note: `همزة قطع: تُرسم الهمزة فوق الألف أو تحتها` }
+        ],
+        quickCheck: {
+          q: `أي الكلمات الآتية تبدأ بهمزة قطع؟`,
+          options: [`اِسْتَقْبَلَ`, `اِفْتَحْ`, `أَخْلَصَ`],
+          correct: 2,
+          explain: `صحيح! عند وضع الواو: (وَأَخْلَصَ) ننطق الهمزة بوضوح فهي همزة قطع.`
+        }
+      },
+      {
+        id: `hamza-end`,
+        category: `إملائي`,
+        title: `الهمزة المتطرفة (آخر الكلمة)`,
+        summary: `تُكتب الهمزة في نهاية الكلمة تبعًا لحركة الحرف الذي يسبقها فقط.`,
+        rule: `كسرة ⬅ على ياء (ئ) · ضمة ⬅ على واو (ؤ) · فتحة ⬅ على ألف (أ) · سكون أو حرف مد (ا، و، ي) ⬅ على السطر (ء).`,
+        examples: [
+          { text: `شَاطِئ · قَارِئ`, note: `ما قبلها مكسور ⬅ على ياء` },
+          { text: `لُؤْلُؤ · تَبَاطُؤ`, note: `ما قبلها مضموم ⬅ على واو` },
+          { text: `قَرَأَ · بَدَأَ`, note: `ما قبلها مفتوح ⬅ على ألف` },
+          { text: `سَمَاء · وُضُوء · جَرِيء · دِفْء`, note: `ما قبلها مد أو سكون ⬅ على السطر` }
+        ],
+        quickCheck: {
+          q: `كيف تُكتب الهمزة في آخر كلمة (بَدَ...) لأن ما قبلها مفتوح؟`,
+          options: [`بَدَأَ`, `بَدَءَ`, `بَدَؤَ`],
+          correct: 0,
+          explain: `ممتاز! الفتحة يناسبها الألف، فتُكتب (بَدَأَ).`
+        }
+      },
+      {
+        id: `taa`,
+        category: `إملائي`,
+        title: `التاء المفتوحة والتاء المربوطة`,
+        summary: `نفرّق بين التاء المربوطة والمفتوحة بنطق الكلمة عند الوقف عليها ساكنة وعند وصلها.`,
+        rule: `التاء المربوطة (ة / ـة): تُنطق تاءً في الوصل وهاءً في الوقف (شجرة) · التاء المفتوحة (ت): تُنطق تاءً في الوصل والوقف (بَيْت، طالبات، كَتَبَتْ).`,
+        examples: [
+          { text: `مَدْرَسَة · حَدِيقَة · زَهْرَة`, note: `تاء مربوطة: عند الوقف تُنطق هاءً` },
+          { text: `بَيْت · وَقْت · صَوْت`, note: `تاء مفتوحة: اسم ثلاثي ساكن الوسط` },
+          { text: `مُعَلِّمَات · ذَهَبَتْ`, note: `تاء مفتوحة: جمع مؤنث سالم وفعل` }
+        ],
+        quickCheck: {
+          q: `ما الكلمة الصحيحة إملائيًا؟`,
+          options: [`سَاعَتٌ جَمِيلَة`, `سَاعَةٌ جَمِيلَةٌ`, `سَاعَهٌ جَمِيلَةٌ`],
+          correct: 1,
+          explain: `رائع! (سَاعَةٌ) و(جَمِيلَةٌ) تُنطقان هاءً عند الوقف وتاءً عند الوصل فهما تاء مربوطة.`
+        }
+      },
+      {
+        id: `alif-omission`,
+        category: `إملائي`,
+        title: `حذف الألف من وسط الكلمة`,
+        summary: `هناك كلمات مشهورة ننطق فيها حرف الألف في وسطها، لكننا نحذف الألف عند كتابتها.`,
+        rule: `تُحذف الألف كتابةً لا نطقًا في: (هذا، هذه، هذان، هؤلاء، ذلك، أولئك، الله، الإله، الرحمن، لكن، لكنَّ، طه).`,
+        examples: [
+          { text: `هٰذَا كِتَابٌ مُفِيدٌ`, note: `تُكتب (هذا) بدون ألف بعد الهاء` },
+          { text: `لٰكِنَّ الطَّقْسَ لَطِيفٌ`, note: `تُكتب (لكنَّ) بدون ألف بعد اللام` },
+          { text: `ذٰلِكَ الفَوْزُ العَظِيمُ`, note: `تُكتب (ذلك) بدون ألف بعد الذال` }
+        ],
+        quickCheck: {
+          q: `اختر الجملة الخالية من الأخطاء الإملائية:`,
+          options: [`هاذا تلميذ مجتهد لاكنه متعب`, `هذا تلميذ مجتهد لكنه متعب`, `هذا تلميذ مجتهد لاكنه متعب`],
+          correct: 1,
+          explain: `أحسنت! (هذا) و(لكنه) تُحذف منهما الألف كتابةً وتبقى نطقًا.`
+        }
+      },
+      {
+        id: `nafi`,
+        category: `أساليب`,
+        title: `أسلوب النفي`,
+        summary: `أسلوب يُستخدم لإنكار حدوث الفعل أو نفي الصفة عن شخص أو شيء باستخدام أدوات النفي.`,
+        rule: `من أدوات النفي: (لَمْ) للماضي في المعنى، (لَنْ) للمستقبل، (لا) للنفي العام، (ما) للماضي، (لَيْسَ) للجملة الاسمية.`,
+        examples: [
+          { text: `لَمْ أُهْمِلْ وَاجِبِي`, note: `نفي الفعل المضارع في الزمن الماضي` },
+          { text: `لَنْ أَتَأَخَّرَ عَنِ المَدْرَسَةِ`, note: `نفي حدوث الفعل في المستقبل` },
+          { text: `لا يَكْذِبُ المُسْلِمُ أَبَدًا`, note: `نفي صفة الكذب` }
+        ],
+        quickCheck: {
+          q: `أكمل بأداة نفي مناسبة للمستقبل: (____ أَتْرُكَ صَلَاتِي غَدًا)`,
+          options: [`لَمْ`, `لَنْ`, `لَيْسَ`],
+          correct: 1,
+          explain: `صحيح! الأداة (لَنْ) تُستخدم لنفي الفعل في المستقبل وتنصبه.`
+        }
+      },
+      {
+        id: `dua`,
+        category: `أساليب`,
+        title: `أسلوب الدعاء`,
+        summary: `أسلوب طلبي نرجو فيه من الله تعالى الخير والبركة أو دفع الشر بألفاظ مهذبة وخاشعة.`,
+        rule: `يأتي الدعاء بصيغة الطلب من الله مثل (اللَّهُمَّ بَارِكْ، رَبِّ اغْفِرْ) أو بعبارات الخير مثل (جَزَاكَ اللَّهُ خَيْرًا، حَفِظَكَ اللَّهُ).`,
+        examples: [
+          { text: `رَبِّ زِدْنِي عِلْمًا`, note: `دعاء بطلب زيادة العلم من الله` },
+          { text: `اللَّهُمَّ احْفَظْ وَطَنَنَا`, note: `دعاء للوطن بالحفظ والأمان` },
+          { text: `بَارَكَ اللَّهُ فِيكَ يَا بُنَيَّ`, note: `دعاء بالبركة والخير` }
+        ],
+        quickCheck: {
+          q: `أي الجمل الآتية تمثل أسلوب دعاء؟`,
+          options: [`مَا أَجْمَلَ البَحْرَ!`, `هَلْ حَلَلْتَ الوَاجِبَ؟`, `وَفَّقَكَ اللَّهُ لِكُلِّ خَيْرٍ`],
+          correct: 2,
+          explain: `رائع! (وفَّقَك الله لكل خير) أسلوب دعاء؛ بينما الأولى تعجب والثانية استفهام.`
+        }
+      }
+    ];
+
+    const EXAM_QUESTIONS = [
+      {
+        id: 1,
+        category: `نحوي`,
+        skill: `أنواع الفعل`,
+        question: `أي الكلمات الآتية تُعدّ فعلاً مضارعًا يبدأ بأحد حروف المضارعة؟`,
+        options: [`ذَهَبَ`, `نَحْفَظُ`, `اِجْلِسْ`, `المَكْتَبَةُ`],
+        correct: 1,
+        explanation: `(نَحْفَظُ) فعل مضارع يدل على الحاضر ويبدأ بالنون (من حروف أنيت) وحركته الضمة.`
+      },
+      {
+        id: 2,
+        category: `نحوي`,
+        skill: `أنواع الفعل`,
+        question: `ما نوع الفعل في جملة: (تَعَلَّمْ كَيْفَ تَخْدِمُ وَطَنَكَ) لكلمة (تَعَلَّمْ)؟`,
+        options: [`فعل ماضٍ`, `فعل مضارع`, `فعل أمر`, `اسم فاعل`],
+        correct: 2,
+        explanation: `(تَعَلَّمْ) فعل أمر لأن فيه طلبًا لتحصيل العلم، وعلامته السكون في آخره.`
+      },
+      {
+        id: 3,
+        category: `نحوي`,
+        skill: `المبتدأ والخبر`,
+        question: `في الجملة الاسمية: (الصِّدْقُ مَنْجَاةٌ لِصَاحِبِهِ)، أين الخبر؟`,
+        options: [`الصِّدْقُ`, `مَنْجَاةٌ`, `لِصَاحِبِهِ`, `لا يوجد خبر`],
+        correct: 1,
+        explanation: `(الصِّدْقُ) مبتدأ بدأنا به الجملة، و(مَنْجَاةٌ) هو الخبر الذي أتمّ المعنى.`
+      },
+      {
+        id: 4,
+        category: `نحوي`,
+        skill: `المبتدأ والخبر`,
+        question: `اختر الجملة الاسمية المضبوطة بالشكل الصحيح للمبتدأ والخبر:`,
+        options: [`النَّظافَةُ وَاجِبَةً`, `النَّظافَةَ وَاجِبَةٌ`, `النَّظافَةُ وَاجِبَةٌ`, `النَّظافَةِ وَاجِبَةٍ`],
+        correct: 2,
+        explanation: `المبتدأ والخبر مرفوعان دائمًا وعلامة رفعهما الضمة الظاهرة: النَّظافَةُ وَاجِبَةٌ.`
+      },
+      {
+        id: 5,
+        category: `نحوي`,
+        skill: `الفاعل`,
+        question: `ما الفاعل في الجملة الفعلية: (نَظَّفَ الأَطْفَالُ الحَدِيقَةَ)؟`,
+        options: [`نَظَّفَ`, `الأَطْفَالُ`, `الحَدِيقَةَ`, `الحَدِيقَةُ`],
+        correct: 1,
+        explanation: `نسأل: مَن نظّف الحديقة؟ الإجابة: (الأَطْفَالُ)، فهو الفاعل المرفوع بالضمة.`
+      },
+      {
+        id: 6,
+        category: `نحوي`,
+        skill: `الفاعل`,
+        question: `ما العلامة الإعرابية الصحيحة للفاعل في جملة: (فَازَ المُتَسَابِقُ بِالجَائِزَةِ)؟`,
+        options: [`الفتحة`, `الكسرة`, `الضمة`, `السكون`],
+        correct: 2,
+        explanation: `الفاعل مرفوع دائمًا وعلامة رفعه الأصلية الضمة الظاهرة على آخره.`
+      },
+      {
+        id: 7,
+        category: `نحوي`,
+        skill: `المفعول به`,
+        question: `حدّد المفعول به في جملة: (كَرَّمَتْ المُدِيرَةُ الطّالِبَةَ المُتَفَوِّقَةَ):`,
+        options: [`كَرَّمَتْ`, `المُدِيرَةُ`, `الطّالِبَةَ`, `المُتَفَوِّقَةَ`],
+        correct: 2,
+        explanation: `نسأل: ماذا كرّمت المديرة؟ الإجابة: (الطّالِبَةَ)، وهو الاسم الذي وقع عليه الفعل.`
+      },
+      {
+        id: 8,
+        category: `نحوي`,
+        skill: `المفعول به`,
+        question: `أكمل الجملة بمفعول به مضبوط بالشكل الصحيح: (يَشْرَبُ الطِّفْلُ ____)`,
+        options: [`الحَلِيبُ`, `الحَلِيبِ`, `الحَلِيبَ`, `الحَلِيبْ`],
+        correct: 2,
+        explanation: `المفعول به منصوب وعلامة نصبه الفتحة الظاهرة على آخره: الحَلِيبَ.`
+      },
+      {
+        id: 9,
+        category: `نحوي`,
+        skill: `حروف الجر`,
+        question: `ما إعراب كلمة (المَسْجِدِ) في جملة: (صَلَّى أَبِي فِي المَسْجِدِ)؟`,
+        options: [`فاعل مرفوع بالضمة`, `اسم مجرور وعلامة جره الكسرة`, `مفعول به منصوب بالفتحة`, `خبر مرفوع بالضمة`],
+        correct: 1,
+        explanation: `سبقت كلمة (المَسْجِدِ) بحرف الجر (في)، ولذلك فهي اسم مجرور وعلامة جره الكسرة.`
+      },
+      {
+        id: 10,
+        category: `نحوي`,
+        skill: `حروف الجر`,
+        question: `أكمل الجملة بحرف الجر والاسم المجرور الصحيحين: (سَلَّمَ الصَّدِيقُ ____)`,
+        options: [`عَلَى جَارَهُ`, `عَلَى جَارِهِ`, `إِلَى جَارُهُ`, `بِجَارَهِ`],
+        correct: 1,
+        explanation: `حرف الجر (عَلَى) يجرّ الاسم الذي بعده بالكسرة: عَلَى جَارِهِ.`
+      },
+      {
+        id: 11,
+        category: `إملائي`,
+        skill: `همزة الوصل والقطع`,
+        question: `أي الكلمات الآتية تبدأ بهمزة وصل صحيحة؟`,
+        options: [`أَكَلَ`, `إِيمَان`, `اِسْتَخْرَجَ`, `أُخْت`],
+        correct: 2,
+        explanation: `عند وضع الواو قبل (استخرج) تصبح (وَاسْتَخْرَجَ) وتختفي الهمزة في النطق؛ فهي همزة وصل.`
+      },
+      {
+        id: 12,
+        category: `إملائي`,
+        skill: `همزة الوصل والقطع`,
+        question: `اختر الجملة التي كُتبت فيها همزتا الوصل والقطع كتابةً صحيحة:`,
+        options: [`اكرم احمد الضيف`, `أَكْرَمَ أَحْمَدُ الضَّيْفَ`, `إِكْرَمَ احْمَدُ الضَّيْفَ`, `اَكْرَمَ اَحْمَدُ الضَّيْفَ`],
+        correct: 1,
+        explanation: `(أَكْرَمَ) و(أَحْمَدُ) تبدآن بهمزة قطع واضحة النطق، و(الضَّيْفَ) تبدأ بـ(الـ) التعريف وهمزتها وصل.`
+      },
+      {
+        id: 13,
+        category: `إملائي`,
+        skill: `الهمزة المتطرفة`,
+        question: `اختر الكلمة المكتوبة بشكل صحيح للهمزة المتطرفة:`,
+        options: [`السَّمَاأ`, `شَاطِء`, `وُضُوء`, `قَارِء`],
+        correct: 2,
+        explanation: `في كلمة (وُضُوء) سبقت الهمزة بواو مدّ ساكنة، لذا تُكتب الهمزة المتطرفة على السطر (ء).`
+      },
+      {
+        id: 14,
+        category: `إملائي`,
+        skill: `الهمزة المتطرفة`,
+        question: `لماذا كُتبت الهمزة المتطرفة على الواو في كلمة (تَبَاطُؤ)؟`,
+        options: [`لأن ما قبلها مكسور`, `لأن ما قبلها مفتوح`, `لأن ما قبلها مضموم`, `لأن ما قبلها ساكن`],
+        correct: 2,
+        explanation: `حرف الطاء قبل الهمزة مضموم (تَبَاطُؤ)، والضمة يناسبها الواو.`
+      },
+      {
+        id: 15,
+        category: `إملائي`,
+        skill: `التاء المفتوحة والمربوطة`,
+        question: `أي الكلمات الآتية تنتهي بتاء مربوطة صحيحة؟`,
+        options: [`بَيْت`, `صَوْت`, `حَدِيقَة`, `مُعَلِّمَات`],
+        correct: 2,
+        explanation: `(حَدِيقَة) تُنطق هاءً عند الوقف وتاءً عند الوصل، بينما البقية تُنطق تاءً في الحالين.`
+      },
+      {
+        id: 16,
+        category: `إملائي`,
+        skill: `التاء المفتوحة والمربوطة`,
+        question: `أكمل الجملة بالكلمة المكتوبة إملائيًا بشكل سليم: (شَارَكَتْ ____ فِي المَعْرِضِ)`,
+        options: [`الطَّالِبَاتُ`, `الطَّالِبَاةُ`, `الطَّالِبَاهُ`, `الطَّالِبَاتِة`],
+        correct: 0,
+        explanation: `جمع المؤنث السالم ينتهي دائمًا بتاء مفتوحة: الطَّالِبَاتُ.`
+      },
+      {
+        id: 17,
+        category: `إملائي`,
+        skill: `حذف الألف`,
+        question: `أي الكلمات الآتية حُذفت منها الألف كتابةً وبقيت نطقًا بشكل صحيح؟`,
+        options: [`هاذا`, `لاكن`, `هٰؤُلاءِ`, `ذالِكَ`],
+        correct: 2,
+        explanation: `(هٰؤُلاءِ) اسم إشارة تُحذف ألفه بعد الهاء كتابةً؛ أما (هاذا، لاكن، ذالك) فكتابات خاطئة.`
+      },
+      {
+        id: 18,
+        category: `إملائي`,
+        skill: `حذف الألف`,
+        question: `اختر الجملة السليمة إملائيًا في كتابة الألف المحذوفة:`,
+        options: [`ذالِكَ الكِتَابُ جَمِيلٌ لاكِنَّهُ طَوِيلٌ`, `ذٰلِكَ الكِتَابُ جَمِيلٌ لٰكِنَّهُ طَوِيلٌ`, `ذٰلِكَ الكِتَابُ جَمِيلٌ لاكِنَّهُ طَوِيلٌ`, `ذالِكَ الكِتَابُ جَمِيلٌ لٰكِنَّهُ طَوِيلٌ`],
+        correct: 1,
+        explanation: `الصواب حذف الألف كتابةً في (ذٰلِكَ) و(لٰكِنَّهُ) فتُكتبان: ذلك، لكنه.`
+      },
+      {
+        id: 19,
+        category: `أساليب`,
+        skill: `أسلوب النفي`,
+        question: `اختر أداة النفي المناسبة للجملة الآتية: (____ يَغِبْ زَمِيلِي عَنِ الحِصَّةِ أَمْسِ)`,
+        options: [`لَنْ`, `لَمْ`, `لَيْسَ`, `هَلْ`],
+        correct: 1,
+        explanation: `وجود كلمة (أمسِ) يدلّ على الماضي، و(لَمْ) تنفي الفعل المضارع وتجعل زمنه ماضيًا (لَمْ يَغِبْ).`
+      },
+      {
+        id: 20,
+        category: `أساليب`,
+        skill: `أسلوب الدعاء`,
+        question: `أي الجمل الآتية تمثّل أسلوب دعاء؟`,
+        options: [`مَا أَرْوَعَ الصَّدَاقَةَ!`, `لَا تَرْفَعْ صَوْتَكَ`, `اللَّهُمَّ بَارِكْ لَنَا فِي عِلْمِنَا`, `لَمْ يَنْجَحِ الكَسُولُ`],
+        correct: 2,
+        explanation: `(اللَّهُمَّ بَارِكْ لَنَا فِي عِلْمِنَا) دعاء وتوجّه إلى الله بالرجاء؛ بينما الجمل الأخرى تعجب ونهي ونفي.`
+      }
+    ];
+
+    const LAB_HAMZA_CASES = [
+      { word: `اِكْتُبْ`, withWaw: `وَ + اِكْتُبْ = وَكْتُبْ`, type: `همزة وصل`, reason: `سقطت الهمزة عند وصلها بالواو، لذا تُكتب ألفًا بلا همزة.` },
+      { word: `أَحْمَدُ`, withWaw: `وَ + أَحْمَدُ = وَأَحْمَدُ`, type: `همزة قطع`, reason: `نُطقت الهمزة واضحة بعد الواو، لذا تُرسم همزة فوق الألف.` },
+      { word: `اِسْتَمَعَ`, withWaw: `وَ + اِسْتَمَعَ = وَسْتَمَعَ`, type: `همزة وصل`, reason: `اختفت الهمزة في النطق عند الوصل بالواو.` },
+      { word: `إِلى`, withWaw: `وَ + إِلى = وَإِلى`, type: `همزة قطع`, reason: `نُطقت الهمزة مكسورة بعد الواو، فتُرسم تحت الألف (إ).` },
+      { word: `اِسْم`, withWaw: `وَ + اِسْم = وَسْم`, type: `همزة وصل`, reason: `كلمة (اسم) من الأسماء التي تبدأ بهمزة وصل دائمًا.` }
+    ];
+
+    const LAB_END_HAMZA = {
+      kasra: { seat: `تُكتب على ياء (ئ)`, examples: `شَاطِئ · قَارِئ · دَافِئ`, rule: `الكسرة أقوى الحركات وتناسبها الياء غير المنقوطة.` },
+      damma: { seat: `تُكتب على واو (ؤ)`, examples: `لُؤْلُؤ · تَبَاطُؤ · تَكَافُؤ`, rule: `الضمة تناسبها الواو فتجلس الهمزة فوقها.` },
+      fatha: { seat: `تُكتب على ألف (أ)`, examples: `قَرَأَ · بَدَأَ · مَلْجَأ`, rule: `الفتحة تناسبها الألف فتُرسم الهمزة فوقها.` },
+      sukoon: { seat: `تُكتب على السطر (ء)`, examples: `سَمَاء · وُضُوء · جَرِيء · دِفْء`, rule: `بعد السكون أو حروف المد (ا، و، ي) تجلس على السطر.` }
+    };
+
+    const LAB_SENTENCES = [
+      {
+        type: `جملة اسمية`,
+        parts: `<span class="highlight-word">السَّماءُ</span> <span class="example-note">(مبتدأ مرفوع بالضمة)</span> + <span class="highlight-emerald">صافيةٌ</span> <span class="example-note">(خبر مرفوع بالضمة)</span>`
+      },
+      {
+        type: `جملة فعلية`,
+        parts: `<span class="highlight-brass">قَرَأَ</span> <span class="example-note">(فعل ماضٍ)</span> + <span class="highlight-word">الطّالِبُ</span> <span class="example-note">(فاعل بالضمة)</span> + <span class="highlight-emerald">القِصَّةَ</span> <span class="example-note">(مفعول به بالفتحة)</span>`
+      },
+      {
+        type: `جملة فعلية مع جار ومجرور`,
+        parts: `<span class="highlight-brass">سَلَّمْتُ</span> <span class="example-note">(فعل وفاعل)</span> + <span class="highlight-word">عَلى</span> <span class="example-note">(حرف جر)</span> + <span class="highlight-emerald">المُعَلِّمِ</span> <span class="example-note">(اسم مجرور بالكسرة)</span>`
+      }
+    ];
+
+    const ARABIC_LETTERS = [`أ`, `ب`, `ج`, `د`];
+
+    let appState = {
+      workspace: `review`,
+      activeFilter: `الكل`,
+      reviewedLessons: [],
+      quickChecks: {},
+      studentName: ``,
+      track: `boys`,
+      examPhase: `setup`,
+      currentQIndex: 0,
+      answers: {},
+      submittedScore: null,
+      bestScore: null,
+      timerSecondsLeft: 20 * 60,
+      examTimed: true,
+      completedDate: ``
+    };
+
+    let timerInterval = null;
+
+    const LS_KEY = 'lughati-grade4-state';
+    async function persistState() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify({ workspace: appState.workspace, activeFilter: appState.activeFilter, reviewedLessons: appState.reviewedLessons, quickChecks: appState.quickChecks, studentName: appState.studentName, track: appState.track, bestScore: appState.bestScore, submittedScore: appState.submittedScore, completedDate: appState.completedDate }));
+      } catch (e) {}
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            workspace: appState.workspace,
+            activeFilter: appState.activeFilter,
+            reviewedLessons: appState.reviewedLessons,
+            quickChecks: appState.quickChecks,
+            studentName: appState.studentName,
+            track: appState.track,
+            examPhase: appState.examPhase,
+            currentQIndex: appState.currentQIndex,
+            answers: appState.answers,
+            submittedScore: appState.submittedScore,
+            bestScore: appState.bestScore,
+            timerSecondsLeft: appState.timerSecondsLeft,
+            examTimed: appState.examTimed,
+            completedDate: appState.completedDate
+          });
+        }
+      } catch (err) {
+        // Safe fallback if host shim is unavailable
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateHeroStats() {
+      const reviewedEl = document.getElementById(`stat-reviewed`);
+      const scoreEl = document.getElementById(`stat-score`);
+      const scoreCapEl = document.getElementById(`stat-score-caption`);
+      const certEl = document.getElementById(`stat-cert`);
+
+      if (reviewedEl) {
+        reviewedEl.textContent = `${appState.reviewedLessons.length} / ${LESSONS_DATA.length}`;
+      }
+      const displayScore = appState.submittedScore !== null ? appState.submittedScore : appState.bestScore;
+      if (scoreEl) {
+        scoreEl.textContent = displayScore !== null ? `${displayScore} / 20` : `— / 20`;
+      }
+      if (scoreCapEl) {
+        if (displayScore === null) {
+          scoreCapEl.textContent = `جاهز للانطلاق`;
+        } else {
+          const pct = Math.round((displayScore / 20) * 100);
+          scoreCapEl.textContent = displayScore >= 12 ? `ناجح بتقدير (${pct}%)` : `بحاجة لإعادة (${pct}%)`;
+        }
+      }
+      if (certEl) {
+        const unlocked = displayScore !== null && displayScore >= 12;
+        certEl.textContent = unlocked ? `متاحة للطباعة` : `مغلقة`;
+      }
+    }
+
+    function switchWorkspace(target) {
+      appState.workspace = target;
+      const panelReview = document.getElementById(`panel-review`);
+      const panelExam = document.getElementById(`panel-exam`);
+      const tabReview = document.getElementById(`tab-review`);
+      const tabExam = document.getElementById(`tab-exam`);
+
+      if (panelReview) panelReview.classList.toggle(`is-visible`, target === `review`);
+      if (panelExam) panelExam.classList.toggle(`is-visible`, target === `exam`);
+      if (tabReview) tabReview.classList.toggle(`is-active`, target === `review`);
+      if (tabExam) tabExam.classList.toggle(`is-active`, target === `exam`);
+
+      if (target === `exam`) {
+        renderExamView();
+      }
+      persistState();
+    }
+
+    function filterLessons(category) {
+      appState.activeFilter = category;
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach((chip) => {
+        chip.classList.toggle(`is-active`, chip.dataset.filter === category);
+      });
+      renderLessons();
+      persistState();
+    }
+
+    /* ===== بنك أسئلة التدريب (20 سؤالًا لكل قاعدة) ===== */
+    const PRACTICE_RAW = (() => {
+      const HAR = ['ُ', 'َ', 'ِ'];
+      const rot = (o, c, k) => { k = k % o.length; return { o: o.slice(k).concat(o.slice(0, k)), c: (c - k + o.length) % o.length }; };
+      // أسئلة اختيار: [السؤال، الصحيحة، بديل، بديل]
+      const M = (items) => items.map(([q, ...o], i) => ({ q, ...rot(o, 0, i) }));
+      // تصنيف بخيارات ثابتة: [وسيط... ، رقم الصحيحة]
+      const F = (t, o, items) => items.map((it) => {
+        const c = it[it.length - 1];
+        const a = it.slice(0, -1);
+        return { q: t.replace(/\{(\d)\}/g, (m, d) => a[d]), o, c };
+      });
+      // ضبط آخر الكلمة: c = 0 ضمة، 1 فتحة، 2 كسرة
+      const C = (t, c, items) => items.map(([a, s], i) => ({ q: t.replace('{0}', a), ...rot(HAR.map((h) => s + h), c, i) }));
+      const P = (s, a, b) => [[s, a, 0], [s, b, 1]];
+
+      return {
+        'verbs': F('ما نوع الفعل ({0})؟', ['فعل ماضٍ', 'فعل مضارع', 'فعل أمر'], [
+          ['كَتَبَ', 0], ['يَلْعَبُ', 1], ['اُكْتُبْ', 2], ['ذَهَبَ', 0], ['نَقْرَأُ', 1], ['اِجْلِسْ', 2], ['سَافَرَ', 0],
+          ['تَكْتُبُ', 1], ['تَعَلَّمْ', 2], ['أَكَلَ', 0], ['أَسْمَعُ', 1], ['اِسْمَعْ', 2], ['فَهِمَ', 0], ['يَحْفَظُ', 1],
+          ['اِحْفَظْ', 2], ['رَسَمَتْ', 0], ['تَرْسُمُ', 1], ['اِرْسُمْ', 2], ['شَرِبَ', 0], ['نَشْرَبُ', 1]]),
+
+        'mubtada-khabar': F('في جملة ({0}) تُعرب كلمة ({1}):', ['مبتدأ', 'خبرًا', 'فاعلًا'], [
+          ...P('العِلْمُ نُورٌ', 'العِلْمُ', 'نُورٌ'), ...P('السَّمَاءُ صَافِيَةٌ', 'السَّمَاءُ', 'صَافِيَةٌ'),
+          ...P('الحَدِيقَةُ جَمِيلَةٌ', 'الحَدِيقَةُ', 'جَمِيلَةٌ'), ...P('الصِّدْقُ فَضِيلَةٌ', 'الصِّدْقُ', 'فَضِيلَةٌ'),
+          ...P('الكِتَابُ مُفِيدٌ', 'الكِتَابُ', 'مُفِيدٌ'), ...P('المَدْرَسَةُ نَظِيفَةٌ', 'المَدْرَسَةُ', 'نَظِيفَةٌ'),
+          ...P('الطَّالِبُ مُجْتَهِدٌ', 'الطَّالِبُ', 'مُجْتَهِدٌ')]).concat(
+          F('نوع الجملة ({0}):', ['جملة اسمية', 'جملة فعلية'], [
+            ['الجَوُّ مُعْتَدِلٌ', 0], ['ذَهَبَ الوَلَدُ', 1], ['المُعَلِّمُ مُخْلِصٌ', 0],
+            ['كَتَبَ التِّلْمِيذُ', 1], ['الحَدِيقَةُ وَاسِعَةٌ', 0], ['يَلْعَبُ الأَطْفَالُ', 1]])),
+
+        'fail': M([
+          ['ما الفاعل في جملة (كَتَبَ الطَّالِبُ الدَّرْسَ)؟', 'الطَّالِبُ', 'الدَّرْسَ', 'كَتَبَ'],
+          ['ما الفاعل في جملة (رَسَمَ الفَنَّانُ لَوْحَةً)؟', 'الفَنَّانُ', 'لَوْحَةً', 'رَسَمَ'],
+          ['ما الفاعل في جملة (قَرَأَ الوَلَدُ القِصَّةَ)؟', 'الوَلَدُ', 'القِصَّةَ', 'قَرَأَ'],
+          ['ما الفاعل في جملة (غَرَّدَ العُصْفُورُ فِي الشَّجَرَةِ)؟', 'العُصْفُورُ', 'الشَّجَرَةِ', 'غَرَّدَ'],
+          ['ما الفاعل في جملة (سَقَى الفَلَّاحُ الزَّرْعَ)؟', 'الفَلَّاحُ', 'الزَّرْعَ', 'سَقَى'],
+          ['ما الفاعل في جملة (أَكَلَ الطِّفْلُ التُّفَّاحَةَ)؟', 'الطِّفْلُ', 'التُّفَّاحَةَ', 'أَكَلَ'],
+          ['ما الفاعل في جملة (حَفِظَ الطَّالِبُ القُرْآنَ)؟', 'الطَّالِبُ', 'القُرْآنَ', 'حَفِظَ'],
+          ['ما الفاعل في جملة (فَتَحَ الحَارِسُ البَابَ)؟', 'الحَارِسُ', 'البَابَ', 'فَتَحَ'],
+          ['ما الفاعل في جملة (نَجَحَ المُجْتَهِدُ فِي الاخْتِبَارِ)؟', 'المُجْتَهِدُ', 'الاخْتِبَارِ', 'نَجَحَ'],
+          ['ما الفاعل في جملة (كَتَبَتِ المُعَلِّمَةُ الرِّسَالَةَ)؟', 'المُعَلِّمَةُ', 'الرِّسَالَةَ', 'كَتَبَتِ']
+        ]).concat(C('اختر الضبط الصحيح للفاعل: ({0} ___)', 0, [
+          ['نَجَحَ', 'الطَّالِب'], ['حَضَرَ', 'المُعَلِّم'], ['زَرَعَ', 'الفَلَّاح'], ['فَحَصَ', 'الطَّبِيب'],
+          ['صَمَّمَ', 'المُهَنْدِس'], ['فَتَحَ', 'الحَارِس'], ['أَصْلَحَ', 'النَّجَّار'], ['ضَحِكَ', 'الطِّفْل'],
+          ['اصْطَادَ', 'الصَّيَّاد'], ['وَصَلَ', 'المُسَافِر']])),
+
+        'mafool': C('اختر الضبط الصحيح للمفعول به: ({0} ___)', 1, [
+          ['قَرَأَ الطَّالِبُ', 'الكِتَاب'], ['كَتَبَ الوَلَدُ', 'الرِّسَالَة'], ['سَقَى الفَلَّاحُ', 'الشَّجَرَة'],
+          ['فَتَحَ الحَارِسُ', 'البَاب'], ['أَكَلَ الطِّفْلُ', 'التُّفَّاحَة'], ['رَسَمَ الفَنَّانُ', 'اللَّوْحَة'],
+          ['شَرِبَ الوَلَدُ', 'الحَلِيب'], ['حَفِظَ التِّلْمِيذُ', 'القَصِيدَة'], ['زَارَ الطَّبِيبُ', 'المَرِيض'],
+          ['كَتَبَتِ المُعَلِّمَةُ', 'الدَّرْس']]).concat(
+          F('في جملة ({0}) تُعرب كلمة ({1}):', ['فاعلًا', 'مفعولًا به', 'فعلًا'], [
+            ['كَتَبَ الطَّالِبُ الدَّرْسَ', 'الطَّالِبُ', 0], ['كَتَبَ الطَّالِبُ الدَّرْسَ', 'الدَّرْسَ', 1],
+            ['كَتَبَ الطَّالِبُ الدَّرْسَ', 'كَتَبَ', 2], ['رَسَمَ الفَنَّانُ لَوْحَةً', 'الفَنَّانُ', 0],
+            ['رَسَمَ الفَنَّانُ لَوْحَةً', 'لَوْحَةً', 1], ['قَرَأَ الوَلَدُ القِصَّةَ', 'القِصَّةَ', 1],
+            ['قَرَأَ الوَلَدُ القِصَّةَ', 'قَرَأَ', 2], ['فَتَحَ الحَارِسُ البَابَ', 'البَابَ', 1],
+            ['فَتَحَ الحَارِسُ البَابَ', 'الحَارِسُ', 0], ['سَقَى الفَلَّاحُ الزَّرْعَ', 'سَقَى', 2]])),
+
+        'jar': F('هل ({0}) حرف جر؟', ['نعم', 'لا'], [
+          ['مِنْ', 0], ['إِلَى', 0], ['ثُمَّ', 1], ['عَنْ', 0], ['هَلْ', 1], ['عَلَى', 0], ['لَكِنْ', 1], ['فِي', 0], ['قَدْ', 1], ['لَمْ', 1]
+        ]).concat(C('اختر الضبط الصحيح للاسم المجرور: ({0} ___)', 2, [
+          ['ذَهَبْتُ إِلَى', 'المَدْرَسَة'], ['جَلَسْنَا فِي', 'الحَدِيقَة'], ['خَرَجَ الطَّالِبُ مِنَ', 'الفَصْل'],
+          ['وَضَعْتُ الكِتَابَ عَلَى', 'الطَّاوِلَة'], ['ذَهَبَ الأَخُ إِلَى', 'المَكْتَبَة'], ['رَجَعَ الأَبُ إِلَى', 'البَيْت'],
+          ['اشْتَرَيْتُ الخُبْزَ مِنَ', 'السُّوق'], ['صَلَّى الرَّجُلُ فِي', 'المَسْجِد'], ['سَقَيْتُ الزَّهْرَةَ مِنَ', 'المَاء'],
+          ['سَكَنْتُ فِي', 'القَرْيَة']])),
+
+        'hamza-wasl-qat': F('الهمزة في أول كلمة ({0}) هي:', ['همزة وصل', 'همزة قطع'], [
+          ['اُكْتُبْ', 0], ['أَكَلَ', 1], ['اِسْتَمَعَ', 0], ['إِبْرَاهِيمُ', 1], ['اِنْطَلَقَ', 0], ['أَحْمَدُ', 1], ['الكِتَابُ', 0],
+          ['إِنْسَانٌ', 1], ['اِبْنٌ', 0], ['أُسْرَةٌ', 1], ['اِجْتَهَدَ', 0], ['أَرْنَبٌ', 1], ['اِسْمٌ', 0], ['إِيمَانٌ', 1],
+          ['اِقْرَأْ', 0], ['أَخٌ', 1], ['اِبْتَسَمَ', 0], ['أَسَدٌ', 1], ['المَدْرَسَةُ', 0], ['إِخْلَاصٌ', 1]]),
+
+        'hamza-end': F('تُكتب الهمزة في آخر كلمة ({0}):', ['على الياء (ئ)', 'على الواو (ؤ)', 'على الألف (أ)', 'على السطر (ء)'], [
+          ['شَاطِئ', 0], ['قَارِئ', 0], ['دَافِئ', 0], ['لُؤْلُؤ', 1], ['تَبَاطُؤ', 1], ['تَكَافُؤ', 1], ['قَرَأ', 2],
+          ['بَدَأ', 2], ['مَلْجَأ', 2], ['سَمَاء', 3], ['وُضُوء', 3], ['جَرِيء', 3], ['دِفْء', 3], ['هَادِئ', 0],
+          ['بَطِيء', 3], ['تَوَضَّأ', 2], ['جُزْء', 3], ['مَبْدَأ', 2], ['رَدِيء', 3], ['ضِيَاء', 3]]),
+
+        'taa': F('التاء في آخر كلمة ({0}) هي:', ['تاء مربوطة (ة)', 'تاء مفتوحة (ت)'], [
+          ['شَجَرَة', 0], ['بَيْت', 1], ['طَالِبَات', 1], ['كَتَبَتْ', 1], ['مَدْرَسَة', 0], ['وَقْت', 1], ['حَدِيقَة', 0],
+          ['أَخَوَات', 1], ['سَاعَة', 0], ['صَوْت', 1], ['مُعَلِّمَة', 0], ['بِنْت', 1], ['قِطَّة', 0], ['أَصْوَات', 1],
+          ['ذَهَبَتْ', 1], ['فَرَاشَة', 0], ['زَيْت', 1], ['مَكْتَبَة', 0], ['جَامِعَات', 1], ['نَظِيفَة', 0]]),
+
+        'alif-omission': M([
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (هَاذَا):', 'هذا', 'هاذا'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (هَاذِهِ):', 'هذه', 'هاذه'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (هَاذَانِ):', 'هذان', 'هاذان'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (هَاؤُلَاءِ):', 'هؤلاء', 'هاؤلاء'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (ذَالِكَ):', 'ذلك', 'ذالك'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (أُولَائِكَ):', 'أولئك', 'أولائك'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (اللَّاهُ):', 'الله', 'اللاه'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (الإِلَاهُ):', 'الإله', 'الإلاه'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (الرَّحْمَانُ):', 'الرحمن', 'الرحمان'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (لَاكِنْ):', 'لكن', 'لاكن'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (طَاهَا):', 'طه', 'طاها'],
+          ['اختر الكتابة الصحيحة للكلمة المنطوقة (لَاكِنَّ):', 'لكنَّ', 'لاكنَّ'],
+          ['أي الكلمات الآتية تُحذف منها الألف عند الكتابة؟', 'هذه', 'سَلَام', 'بَاب'],
+          ['أي الكلمات الآتية تُحذف منها الألف عند الكتابة؟', 'ذلك', 'كِتَاب', 'جَار'],
+          ['أي الكلمات الآتية تُحذف منها الألف عند الكتابة؟', 'الله', 'الطَّالِب', 'نَهَار'],
+          ['أي الكلمات الآتية تُحذف منها الألف عند الكتابة؟', 'لكن', 'مَاء', 'كَاتِب'],
+          ['أي الكلمات الآتية تُحذف منها الألف عند الكتابة؟', 'هؤلاء', 'أَصْدِقَاء', 'عُلَمَاء'],
+          ['أي الكلمات الآتية تُحذف منها الألف عند الكتابة؟', 'أولئك', 'إِنْسَان', 'صَابِر'],
+          ['أي الكلمات الآتية تُحذف منها الألف عند الكتابة؟', 'الرحمن', 'سَلَام', 'مَكَان'],
+          ['أي الكلمات الآتية تُحذف منها الألف عند الكتابة؟', 'هذان', 'قَارِئَان', 'بَيْتَان']
+        ]),
+
+        'nafi': M([
+          ['اختر أداة النفي المناسبة: (___ أَذْهَبْ أَمْسِ إِلَى السُّوقِ)', 'لَمْ', 'لَنْ', 'لَيْسَ'],
+          ['اختر أداة النفي المناسبة: (___ أُسَافِرَ غَدًا)', 'لَنْ', 'لَمْ', 'لَيْسَ'],
+          ['اختر أداة النفي المناسبة: (___ الجَوُّ بَارِدًا)', 'لَيْسَ', 'لَمْ', 'لَنْ'],
+          ['اختر أداة النفي المناسبة: (___ أَكَلَ الوَلَدُ الطَّعَامَ)', 'مَا', 'لَنْ', 'لَيْسَ'],
+          ['اختر أداة النفي المناسبة: (___ يَذْهَبْ خَالِدٌ إِلَى المَدْرَسَةِ أَمْسِ)', 'لَمْ', 'لَنْ', 'لَيْسَ'],
+          ['اختر أداة النفي المناسبة: (___ نُهْمِلَ وَاجِبَاتِنَا أَبَدًا)', 'لَنْ', 'لَمْ', 'مَا'],
+          ['اختر أداة النفي المناسبة: (___ الكَسَلُ مِنْ صِفَاتِ المُجْتَهِدِ)', 'لَيْسَ', 'لَمْ', 'لَنْ'],
+          ['اختر أداة النفي المناسبة: (___ كَتَبَ سَعِيدٌ الوَاجِبَ)', 'مَا', 'لَنْ', 'لَيْسَ'],
+          ['اختر أداة النفي المناسبة: (___ نَلْعَبَ فِي الشَّارِعِ غَدًا)', 'لَنْ', 'لَمْ', 'لَيْسَ'],
+          ['اختر أداة النفي المناسبة: (___ المَاءُ مُلَوَّثًا)', 'لَيْسَ', 'لَمْ', 'لَنْ']
+        ]).concat(F('ما أداة النفي في جملة ({0})؟', ['لَمْ', 'لَنْ', 'لا', 'مَا', 'لَيْسَ'], [
+          ['لَمْ أَنْسَ وَاجِبِي', 0], ['لَنْ أَتَأَخَّرَ عَنِ المَدْرَسَةِ', 1], ['لا يَكْذِبُ المُؤْمِنُ', 2],
+          ['مَا سَافَرَ أَخِي', 3], ['لَيْسَ الكَسُولُ نَاجِحًا', 4], ['لَمْ يَصِلِ البَرِيدُ', 0],
+          ['لَنْ نَيْأَسَ مِنَ المُحَاوَلَةِ', 1], ['لا يَنْفَعُ النَّدَمُ بَعْدَ الفَوَاتِ', 2],
+          ['مَا حَضَرَ الضَّيْفُ', 3], ['لَيْسَ الجَوُّ حَارًّا', 4]])),
+
+        'dua': F('ما أسلوب الجملة الآتية: ({0})؟', ['دعاء', 'أمر', 'خبر'], [
+          ['اللَّهُمَّ بَارِكْ لَنَا', 0], ['رَبِّ اغْفِرْ لِي', 0], ['اِكْتُبْ وَاجِبَكَ', 1], ['جَزَاكَ اللَّهُ خَيْرًا', 0],
+          ['السَّمَاءُ صَافِيَةٌ', 2], ['حَفِظَكَ اللَّهُ', 0], ['اُدْخُلِ الفَصْلَ', 1], ['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً', 0],
+          ['ذَهَبَ أَبِي إِلَى العَمَلِ', 2], ['اللَّهُمَّ اشْفِ مَرِيضَنَا', 0], ['اِحْفَظْ دَرْسَكَ', 1], ['الحَدِيقَةُ جَمِيلَةٌ', 2],
+          ['بَارَكَ اللَّهُ فِيكَ', 0], ['أَطِعْ وَالِدَيْكَ', 1], ['نَجَحَ الطَّالِبُ', 2], ['رَبِّ زِدْنِي عِلْمًا', 0],
+          ['اِجْلِسْ بِهُدُوءٍ', 1], ['غَفَرَ اللَّهُ لَكَ', 0], ['يَلْعَبُ الأَطْفَالُ', 2], ['وَفَّقَكَ اللَّهُ', 0]])
+      };
+    })();
+
+    /* ===== لعبة التحدي التفاعلية ===== */
+    const gameBest = {};
+    let G = null, gameTick = null;
+    function practiceHtml(id) {
+      const b = gameBest[id];
+      return `<div class="game-launch" id="practice-${id}">
+        <div><strong>🎮 تحدّي ${PRACTICE_RAW[id].length} سؤالًا</strong>
+        <div class="game-sub">${b !== undefined ? `🏆 أفضل نتيجة: ${b} نقطة` : '٥ قلوب · مؤقّت لكل سؤال · نقاط سرعة وتتابع'}</div></div>
+        <span class="game-launch-btns">${levelCert[id] ? `<button type="button" class="btn btn-primary" onclick="showLevelCert('${id}')">🎓 شهادتي</button>` : ''}
+        <button type="button" class="btn btn-emerald" onclick="startGame('${id}')">ابدأ اللعبة</button></span>
+      </div>`;
+    }
+    function refreshPractice(id) {
+      const el = document.getElementById('practice-' + id);
+      if (el) el.outerHTML = practiceHtml(id);
+    }
+    function startGame(id) {
+      const qs = PRACTICE_RAW[id].slice().sort(() => Math.random() - 0.5);
+      G = { id, qs, i: 0, score: 0, lives: 5, streak: 0, right: 0, locked: false, t: 200, wrong: [] };
+      let m = document.getElementById('game-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'game-modal'; m.className = 'game-modal';
+        m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+        document.body.appendChild(m);
+      }
+      m.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      gameRender();
+    }
+    function gameRender() {
+      clearInterval(gameTick);
+      if (G.lives <= 0 || G.i >= G.qs.length) return gameEnd();
+      const x = G.qs[G.i];
+      G.locked = false; G.t = 200;
+      const title = LESSONS_DATA.find((l) => l.id === G.id).title;
+      document.getElementById('game-modal').innerHTML = `<div class="game-box">
+        <div class="game-top"><button type="button" class="game-x" onclick="closeGame()" aria-label="إغلاق">✕</button>
+          <span class="game-title">${title}</span>
+          <span class="game-hearts" aria-label="القلوب">${'❤️'.repeat(G.lives)}${'🖤'.repeat(5 - G.lives)}</span></div>
+        <div class="game-stats"><span>⭐ ${G.score}</span><span>🔥 ${G.streak}</span><span>${G.i + 1} / ${G.qs.length}</span></div>
+        <div class="game-prog"><i style="width:${(G.i / G.qs.length) * 100}%"></i></div>
+        <div class="game-timer"><i id="game-timer-bar"></i></div>
+        <div class="game-q">${x.q}</div>
+        <div class="game-opts">${x.o.map((t, k) => `<button type="button" class="game-opt" onclick="gameAnswer(${k})"><b>${ARABIC_LETTERS[k]}</b> ${t}</button>`).join('')}</div>
+        <div class="game-fb" id="game-fb" aria-live="polite"></div></div>`;
+      gameTick = setInterval(() => {
+        G.t--;
+        const b = document.getElementById('game-timer-bar');
+        if (b) { b.style.width = (G.t / 2) + '%'; if (G.t < 60) b.classList.add('low'); }
+        if (G.t <= 0) gameAnswer(-1);
+      }, 100);
+    }
+    function gameAnswer(k) {
+      if (!G || G.locked) return;
+      G.locked = true; clearInterval(gameTick);
+      const x = G.qs[G.i], ok = k === x.c;
+      document.querySelectorAll('.game-opt').forEach((b, j) => {
+        b.disabled = true;
+        if (j === x.c) b.classList.add('ok'); else if (j === k) b.classList.add('bad');
+      });
+      let msg, cls;
+      if (ok) {
+        G.streak++; G.right++;
+        const gain = 10 + Math.floor(G.t / 20) + Math.min(G.streak - 1, 5) * 2;
+        G.score += gain;
+        msg = `✅ أحسنت! +${gain} نقطة` + (G.streak >= 3 ? ` · 🔥 تتابع ${G.streak}` : '');
+        cls = 'is-ok';
+      } else {
+        G.streak = 0; G.lives--; G.wrong.push(x);
+        msg = (k < 0 ? '⏰ انتهى الوقت! ' : '❌ ') + `الإجابة الصحيحة: ${x.o[x.c]}`;
+        cls = 'is-err';
+      }
+      const last = G.lives <= 0 || G.i >= G.qs.length - 1;
+      document.getElementById('game-fb').innerHTML = `<div class="qc-feedback ${cls}">${msg}</div>
+        <button type="button" class="btn btn-emerald" onclick="gameNext()">${last ? 'عرض النتيجة' : 'التالي ◀'}</button>`;
+    }
+    function gameNext() { G.i++; gameRender(); }
+    function gameEnd() {
+      const stars = G.right >= 18 ? 3 : G.right >= 14 ? 2 : G.right >= 10 ? 1 : 0;
+      if (gameBest[G.id] === undefined || G.score > gameBest[G.id]) gameBest[G.id] = G.score;
+      const over = G.lives <= 0;
+      const passed = G.right >= 14;
+      if (passed && (!levelCert[G.id] || G.right > levelCert[G.id].right)) levelCert[G.id] = { right: G.right, stars, date: certArabicDate() };
+      const wrongHtml = G.wrong.length ? `<details class="game-review"><summary>راجع أخطاءك (${G.wrong.length})</summary><ul>${G.wrong.map((x) => `<li>${x.q}<br><strong>← ${x.o[x.c]}</strong></li>`).join('')}</ul></details>` : '';
+      document.getElementById('game-modal').innerHTML = `<div class="game-box game-end">
+        <div class="game-bigstars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+        <h3>${over ? 'انتهت القلوب 💔' : 'أكملت التحدي 🎉'}</h3>
+        <p>النقاط: <strong>${G.score}</strong> · الصحيحة: <strong>${G.right}</strong> من ${G.qs.length}</p>
+        <p class="game-sub">${stars === 3 ? 'مستوى ممتاز، أنت جاهز للاختبار!' : stars >= 1 ? 'جيد! أعد المحاولة لتحصل على نجوم أكثر.' : 'لا بأس، راجع القاعدة وحاول مجددًا.'}</p>
+        ${wrongHtml}
+        <div class="game-actions">${passed ? `<button type="button" class="btn btn-primary" onclick="showLevelCert('${G.id}')">🎓 احصل على شهادة المستوى</button>` : ''}<button type="button" class="btn btn-emerald" onclick="startGame('${G.id}')">العب مجددًا 🔁</button>
+        <button type="button" class="btn btn-secondary" onclick="closeGame()">إغلاق</button></div></div>`;
+    }
+    function closeGame() {
+      clearInterval(gameTick);
+      const id = (G && G.id) || certId; G = null; certId = null;
+      const m = document.getElementById('game-modal');
+      if (m) m.style.display = 'none';
+      document.body.style.overflow = '';
+      if (id) refreshPractice(id);
+    }
+
+    /* ===== شهادة إتقان المستوى ===== */
+    const CERT_LOGO = 'data:image/jpeg;base64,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';
+    const levelCert = {};
+    let certId = null, certDataUrl = '', certTimer = null;
+    function certArabicDate() {
+      return new Date().toLocaleDateString('ar-EG-u-nu-arab-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    function ensureGameModal() {
+      let m = document.getElementById('game-modal');
+      if (!m) {
+        m = document.createElement('div');
+        m.id = 'game-modal'; m.className = 'game-modal';
+        m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+        document.body.appendChild(m);
+      }
+      m.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      return m;
+    }
+    function showLevelCert(id) {
+      certId = id; G = null; clearInterval(gameTick);
+      const m = ensureGameModal();
+      m.innerHTML = `<div class="game-box game-end cert-box">
+        <div class="cert-ui cert-fields">
+          <div><label class="field-label" for="cert-lv-name">اسم الطالب / الطالبة</label>
+          <input type="text" id="cert-lv-name" class="text-input" placeholder="اكتب الاسم هنا"></div>
+          <div><label class="field-label" for="cert-lv-track">القسم</label>
+          <select id="cert-lv-track" class="select-input"><option value="boys">قسم البنين</option><option value="girls">قسم البنات</option></select></div>
+        </div>
+        <img id="cert-img" class="cert-img" alt="شهادة إتقان المستوى">
+        <p class="game-sub cert-ui">اضغط على الصورة مطوّلًا لحفظها.</p>
+        <div class="game-actions cert-ui">
+          <button type="button" class="btn btn-secondary" onclick="closeGame()">إغلاق</button>
+        </div></div>`;
+      const n = document.getElementById('cert-lv-name'), t = document.getElementById('cert-lv-track');
+      n.value = appState.studentName || ''; t.value = appState.track || 'boys';
+      n.oninput = () => { updateCertificateName(n.value); clearTimeout(certTimer); certTimer = setTimeout(drawLevelCert, 250); };
+      t.onchange = () => { handleTrackChange(t.value); drawLevelCert(); };
+      drawLevelCert();
+    }
+    async function drawLevelCert() {
+      if (!certId) return;
+      const L = LESSONS_DATA.find((l) => l.id === certId), R = levelCert[certId];
+      const girl = appState.track === 'girls';
+      const short = L.title.replace(/\s*\(.*\)/, '');
+      const name = (appState.studentName || '').trim() || (girl ? 'الطالبة المتميزة' : 'الطالب المتميز');
+      try { await Promise.all([document.fonts.load('700 40px Cairo'), document.fonts.load('700 80px Amiri')]); } catch (e) {}
+      const logo = await new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = CERT_LOGO; });
+      if (!certId) return;
+      const W = 1500, H = 1100, BLUE = '#0b4ea2', GOLD = '#b8860b', ORANGE = '#c9731c', INK = '#2b2b2b';
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const x = c.getContext('2d'); x.direction = 'rtl'; x.textAlign = 'center';
+      const fit = (txt, wt, fam, size, maxW) => { let s = size; do { x.font = `${wt} ${s}px ${fam}`; if (x.measureText(txt).width <= maxW) break; s -= 4; } while (s > 30); };
+      const T = (txt, X, Y, font, col) => { x.font = font; x.fillStyle = col; x.fillText(txt, X, Y); };
+      x.fillStyle = BLUE; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#fffdf6'; x.fillRect(22, 22, W - 44, H - 44);
+      x.strokeStyle = GOLD; x.lineWidth = 4; x.strokeRect(50, 50, W - 100, H - 100);
+      x.fillStyle = GOLD;
+      [[50, 50], [W - 50, 50], [50, H - 50], [W - 50, H - 50]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 16, 0, 7); x.fill(); });
+      if (logo) { x.save(); x.beginPath(); x.arc(W / 2, 170, 72, 0, 7); x.clip(); x.drawImage(logo, W / 2 - 78, 92, 156, 152); x.restore(); }
+      const g = x.createRadialGradient(W - 200, 160, 10, W - 200, 170, 70);
+      g.addColorStop(0, '#f3d98b'); g.addColorStop(1, GOLD);
+      x.fillStyle = g; x.beginPath(); x.arc(W - 200, 170, 66, 0, 7); x.fill();
+      x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.arc(W - 200, 170, 52, 0, 7); x.stroke();
+      T('★', W - 200, 198, '700 72px Cairo', '#fff');
+      T('التاريخ', 200, 135, '600 24px Cairo', '#777'); T(R.date, 200, 175, '600 28px Cairo', '#555');
+      T('مدارس أكاديمية الخبراء', W / 2, 300, '700 46px Cairo', BLUE);
+      const title = `شهادة إتقان ${short}`;
+      fit(title, 700, 'Amiri', 100, 1000);
+      const tw = x.measureText(title).width; T(title, W / 2, 430, x.font, GOLD);
+      x.strokeStyle = GOLD; x.lineWidth = 3; x.beginPath();
+      x.moveTo(110, 410); x.lineTo(W / 2 - tw / 2 - 30, 410); x.moveTo(W / 2 + tw / 2 + 30, 410); x.lineTo(W - 110, 410); x.stroke();
+      T(`تقدم مدارس أكاديمية الخبراء بخالص الشكر والتقدير ${girl ? 'لطالبتنا المتميزة' : 'لطالبنا المتميز'}`, W / 2, 510, '600 32px Cairo', INK);
+      fit(name, 700, 'Amiri', 130, 1100);
+      const nw = x.measureText(name).width; T(name, W / 2, 650, x.font, BLUE);
+      x.strokeStyle = '#d9c9a3'; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - Math.max(nw / 2, 300) - 20, 680); x.lineTo(W / 2 + Math.max(nw / 2, 300) + 20, 680); x.stroke();
+      T('الصف: الرابع الابتدائي', W / 2, 745, '700 32px Cairo', ORANGE);
+      T(`تقديرًا ${girl ? 'لإتقانها' : 'لإتقانه'} مهارات ${short} ${girl ? 'وتفوقها' : 'وتفوقه'}،`, W / 2, 805, '600 30px Cairo', INK);
+      T(`متمنين ${girl ? 'لها' : 'له'} دوام التميز والنجاح ومزيدًا من الإنجازات المشرفة.`, W / 2, 850, '600 30px Cairo', INK);
+      T(`✓ ${girl ? 'اجتازت' : 'اجتاز'} المستوى بـ ${'★'.repeat(R.stars)} (${R.right} من 20)`, W / 2, 905, '700 32px Cairo', ORANGE);
+      const sigs = [[W - 300, 'نورة المنتشري', 'المديرة'], [W / 2, 'هاجر الهنداوي', 'المشرفة التربوية'], [300, girl ? 'نوف الشمري' : 'منى الظفيري', 'معلمة لغتي']];
+      sigs.forEach(([cx, nm, role]) => {
+        x.strokeStyle = '#999'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 170, 965); x.lineTo(cx + 170, 965); x.stroke();
+        T(nm, cx, 1000, '700 30px Cairo', BLUE); T(role, cx, 1032, '600 22px Cairo', '#777');
+      });
+      certDataUrl = c.toDataURL('image/png');
+      const img = document.getElementById('cert-img'); if (img) img.src = certDataUrl;
+    }
+    function downloadLevelCert() {
+      if (!certDataUrl) return;
+      const a = document.createElement('a'); a.href = certDataUrl; a.download = 'شهادة-إتقان-المستوى.png';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    function printLevelCert() {
+      document.body.classList.add('printing-cert');
+      window.addEventListener('afterprint', () => document.body.classList.remove('printing-cert'), { once: true });
+      window.print();
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && (G || certId)) closeGame();
+      if (!G) return;
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= 4) { const x = G.qs[G.i]; if (x && n <= x.o.length) gameAnswer(n - 1); }
+    });
+
+    function renderLessons() {
+      const container = document.getElementById(`lessons-container`);
+      if (!container) return;
+      document.querySelectorAll(`[data-lab-cat]`).forEach((el) => {
+        el.style.display = appState.activeFilter === el.dataset.labCat ? `` : `none`;
+      });
+
+      const filtered = appState.activeFilter === `الكل`
+        ? LESSONS_DATA
+        : LESSONS_DATA.filter((item) => item.category === appState.activeFilter);
+
+      container.innerHTML = filtered.map((lesson) => {
+        const isReviewed = appState.reviewedLessons.includes(lesson.id);
+        const savedPick = appState.quickChecks[lesson.id];
+        const badgeClass = lesson.category === `نحوي`
+          ? `badge-terracotta`
+          : (lesson.category === `إملائي` ? `badge-emerald` : `badge-brass`);
+
+        const examplesHtml = lesson.examples.map((ex) => {
+          return `<li>${ex.text} <span class="example-note">— ${ex.note}</span></li>`;
+        }).join(``);
+
+        const qcOptionsHtml = lesson.quickCheck.options.map((opt, idx) => {
+          let cls = `qc-btn`;
+          if (savedPick !== undefined) {
+            if (idx === lesson.quickCheck.correct) cls += ` is-correct`;
+            else if (idx === savedPick) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuickCheck('${lesson.id}', ${idx})">${opt}</button>`;
+        }).join(``);
+
+        let qcFeedbackText = ``;
+        let qcFeedbackClass = `qc-feedback`;
+        if (savedPick !== undefined) {
+          if (savedPick === lesson.quickCheck.correct) {
+            qcFeedbackText = lesson.quickCheck.explain;
+            qcFeedbackClass += ` is-ok`;
+          } else {
+            qcFeedbackText = `حاول مجددًا! ${lesson.quickCheck.explain}`;
+            qcFeedbackClass += ` is-err`;
+          }
+        }
+
+        return `
+          <article class="lesson-card ${isReviewed ? `is-reviewed` : ``}">
+            <div class="lesson-top">
+              <div>
+                <span class="${badgeClass}">${lesson.category}</span>
+                <h3 class="lesson-title">${lesson.title}</h3>
+              </div>
+              ${isReviewed ? `<span class="badge-emerald">تمت المراجعة</span>` : ``}
+            </div>
+            <p class="lesson-summary">${lesson.summary}</p>
+            <div class="rule-box">
+              <div class="rule-box-title">القاعدة المبسطة</div>
+              <div>${lesson.rule}</div>
+            </div>
+            <ul class="examples-list">${examplesHtml}</ul>
+            <div class="quick-check">
+              <div class="quick-check-q">تحقق سريع: ${lesson.quickCheck.q}</div>
+              <div class="quick-check-options">${qcOptionsHtml}</div>
+              <div class="${qcFeedbackClass}">${qcFeedbackText}</div>
+            </div>
+            ${practiceHtml(lesson.id)}
+            <div class="lesson-footer">
+              <span style="font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 600;">
+                ${isReviewed ? `مكتمل ومستعد للاختبار` : `اقرأ القاعدة وحدد إتمام المراجعة`}
+              </span>
+              <button type="button" class="btn ${isReviewed ? `btn-secondary` : `btn-emerald`}" onclick="toggleLessonReviewed('${lesson.id}')">
+                ${isReviewed ? `إلغاء التحديد` : `تمت المراجعة ✓`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function toggleLessonReviewed(lessonId) {
+      const idx = appState.reviewedLessons.indexOf(lessonId);
+      if (idx === -1) {
+        appState.reviewedLessons.push(lessonId);
+      } else {
+        appState.reviewedLessons.splice(idx, 1);
+      }
+      updateHeroStats();
+      renderLessons();
+      persistState();
+    }
+
+    function answerQuickCheck(lessonId, optionIdx) {
+      appState.quickChecks[lessonId] = optionIdx;
+      const lesson = LESSONS_DATA.find((l) => l.id === lessonId);
+      if (lesson && optionIdx === lesson.quickCheck.correct && !appState.reviewedLessons.includes(lessonId)) {
+        appState.reviewedLessons.push(lessonId);
+      }
+      updateHeroStats();
+      renderLessons();
+      persistState();
+    }
+
+    /* Interactive Labs */
+    function runHamzaLab(index) {
+      const chips = document.querySelectorAll(`#lab-hamza-chips .mini-chip`);
+      chips.forEach((c, i) => c.classList.toggle(`is-selected`, i === index));
+      const out = document.getElementById(`lab-hamza-output`);
+      const item = LAB_HAMZA_CASES[index];
+      if (!out || !item) return;
+      out.innerHTML = `
+        <div class="highlight-word">${item.withWaw}</div>
+        <div style="margin-top: var(--space-xs); font-weight:700;" class="${item.type === `همزة وصل` ? `highlight-emerald` : `highlight-brass`}">
+          النتيجة: ${item.type}
+        </div>
+        <div style="font-size: var(--label-size); color: var(--on-surface-variant);">${item.reason}</div>
+      `;
+    }
+
+    function runEndHamzaLab(key) {
+      const keys = [`kasra`, `damma`, `fatha`, `sukoon`];
+      const chips = document.querySelectorAll(`#lab-end-chips .mini-chip`);
+      chips.forEach((c, i) => c.classList.toggle(`is-selected`, keys[i] === key));
+      const out = document.getElementById(`lab-end-output`);
+      const item = LAB_END_HAMZA[key];
+      if (!out || !item) return;
+      out.innerHTML = `
+        <div class="highlight-word">${item.seat}</div>
+        <div style="margin-top: var(--space-xs); font-weight:700;" class="highlight-emerald">${item.examples}</div>
+        <div style="font-size: var(--label-size); color: var(--on-surface-variant);">${item.rule}</div>
+      `;
+    }
+
+    function runSentenceLab(index) {
+      const chips = document.querySelectorAll(`#lab-sentence-chips .mini-chip`);
+      chips.forEach((c, i) => c.classList.toggle(`is-selected`, i === index));
+      const out = document.getElementById(`lab-sentence-output`);
+      const item = LAB_SENTENCES[index];
+      if (!out || !item) return;
+      out.innerHTML = `
+        <div class="badge-terracotta" style="margin-bottom: var(--space-xs);">${item.type}</div>
+        <div style="line-height: 1.8;">${item.parts}</div>
+      `;
+    }
+
+    /* Exam Simulator */
+    function handleNameInput(val) {
+      appState.studentName = val;
+      const msg = document.getElementById(`setup-message`);
+      if (msg) msg.textContent = ``;
+      const certEditor = document.getElementById(`cert-name-editor`);
+      if (certEditor && certEditor.value !== val) certEditor.value = val;
+      updateCertificateFields();
+      persistState();
+    }
+
+    function handleTrackChange(val) {
+      appState.track = val;
+      const setupTrack = document.getElementById(`student-track-select`);
+      const certTrack = document.getElementById(`cert-track-editor`);
+      if (setupTrack) setupTrack.value = val;
+      if (certTrack) certTrack.value = val;
+      updateCertificateFields();
+      persistState();
+    }
+
+    function updateCertificateName(val) {
+      appState.studentName = val;
+      const setupInput = document.getElementById(`student-name-input`);
+      if (setupInput && setupInput.value !== val) setupInput.value = val;
+      updateCertificateFields();
+      persistState();
+    }
+
+    function startExam() {
+      const nameInput = document.getElementById(`student-name-input`);
+      const msg = document.getElementById(`setup-message`);
+      const timerSelect = document.getElementById(`exam-timer-select`);
+
+      const trimmedName = (nameInput ? nameInput.value : appState.studentName).trim();
+      if (trimmedName.length < 2) {
+        if (msg) msg.textContent = `فضلاً اكتب اسم الطالب / الطالبة أولاً ليُطبع على الشهادة عند النجاح.`;
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      appState.studentName = trimmedName;
+      appState.examTimed = timerSelect ? timerSelect.value === `timed` : true;
+      appState.examPhase = `active`;
+      appState.currentQIndex = 0;
+      appState.answers = {};
+      appState.submittedScore = null;
+      appState.timerSecondsLeft = 20 * 60;
+
+      renderExamView();
+      startTimerIfNeeded();
+      persistState();
+    }
+
+    function startTimerIfNeeded() {
+      stopTimer();
+      const timerDisplay = document.getElementById(`exam-timer-display`);
+      if (!appState.examTimed || appState.examPhase !== `active`) {
+        if (timerDisplay) timerDisplay.style.display = `none`;
+        return;
+      }
+      if (timerDisplay) timerDisplay.style.display = `inline`;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (appState.examPhase !== `active`) {
+          stopTimer();
+          return;
+        }
+        appState.timerSecondsLeft = Math.max(0, appState.timerSecondsLeft - 1);
+        updateTimerDisplay();
+        if (appState.timerSecondsLeft === 0) {
+          stopTimer();
+          finalizeExamScore();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const timerDisplay = document.getElementById(`exam-timer-display`);
+      if (!timerDisplay) return;
+      const mins = Math.floor(appState.timerSecondsLeft / 60);
+      const secs = appState.timerSecondsLeft % 60;
+      const formatted = `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
+      timerDisplay.textContent = `الوقت المتبقي: ${formatted}`;
+    }
+
+    function renderExamView() {
+      const setupView = document.getElementById(`exam-setup-view`);
+      const activeView = document.getElementById(`exam-active-view`);
+      const resultsView = document.getElementById(`exam-results-view`);
+
+      if (setupView) setupView.style.display = appState.examPhase === `setup` ? `block` : `none`;
+      if (activeView) activeView.style.display = appState.examPhase === `active` ? `block` : `none`;
+      if (resultsView) resultsView.style.display = appState.examPhase === `results` ? `grid` : `none`;
+
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput && nameInput.value !== appState.studentName) nameInput.value = appState.studentName;
+      const trackSelect = document.getElementById(`student-track-select`);
+      if (trackSelect) trackSelect.value = appState.track;
+
+      if (appState.examPhase === `active`) {
+        renderCurrentQuestion();
+        startTimerIfNeeded();
+      } else if (appState.examPhase === `results`) {
+        stopTimer();
+        renderResultsView();
+      } else {
+        stopTimer();
+      }
+      refreshIcons();
+    }
+
+    function renderCurrentQuestion() {
+      const q = EXAM_QUESTIONS[appState.currentQIndex];
+      if (!q) return;
+
+      const catEl = document.getElementById(`exam-q-category`);
+      const skillEl = document.getElementById(`exam-q-skill`);
+      const progLabel = document.getElementById(`exam-progress-label`);
+      const progBar = document.getElementById(`exam-progress-bar`);
+      const paletteEl = document.getElementById(`exam-q-palette`);
+      const stemEl = document.getElementById(`exam-q-stem`);
+      const optsEl = document.getElementById(`exam-q-options`);
+      const prevBtn = document.getElementById(`btn-prev-q`);
+      const nextBtn = document.getElementById(`btn-next-q`);
+      const warnEl = document.getElementById(`exam-inline-warning`);
+
+      if (catEl) catEl.textContent = q.category;
+      if (skillEl) skillEl.textContent = q.skill;
+
+      const answeredCount = Object.keys(appState.answers).length;
+      if (progLabel) progLabel.textContent = `السؤال ${appState.currentQIndex + 1} من ${EXAM_QUESTIONS.length} (أجبت عن ${answeredCount})`;
+      if (progBar) progBar.style.width = `${Math.round((answeredCount / EXAM_QUESTIONS.length) * 100)}%`;
+
+      if (paletteEl) {
+        paletteEl.innerHTML = EXAM_QUESTIONS.map((item, idx) => {
+          const isCurrent = idx === appState.currentQIndex;
+          const isAnswered = appState.answers[item.id] !== undefined;
+          let cls = `q-dot`;
+          if (isCurrent) cls += ` is-current`;
+          else if (isAnswered) cls += ` is-answered`;
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx})" aria-label="السؤال ${idx + 1}">${idx + 1}</button>`;
+        }).join(``);
+      }
+
+      if (stemEl) stemEl.textContent = `${appState.currentQIndex + 1}. ${q.question}`;
+
+      if (optsEl) {
+        const currentPick = appState.answers[q.id];
+        optsEl.innerHTML = q.options.map((opt, idx) => {
+          const selected = currentPick === idx;
+          return `
+            <button type="button" class="option-btn ${selected ? `is-selected` : ``}" onclick="selectExamOption(${q.id}, ${idx})">
+              <span class="option-letter">${ARABIC_LETTERS[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.currentQIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentQIndex === EXAM_QUESTIONS.length - 1;
+
+      if (warnEl) warnEl.textContent = ``;
+      const submitBtn = document.getElementById(`btn-submit-exam`);
+      if (submitBtn) {
+        submitBtn.dataset.armed = `false`;
+        submitBtn.innerHTML = `<i data-lucide="check-circle" aria-hidden="true"></i> اعتماد الإجابات وإنهاء الاختبار`;
+      }
+      refreshIcons();
+    }
+
+    function selectExamOption(qId, optionIdx) {
+      appState.answers[qId] = optionIdx;
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx < 0 || idx >= EXAM_QUESTIONS.length) return;
+      appState.currentQIndex = idx;
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function navigateQuestion(delta) {
+      jumpToQuestion(appState.currentQIndex + delta);
+    }
+
+    function submitExam(btn) {
+      const answeredCount = Object.keys(appState.answers).length;
+      const remaining = EXAM_QUESTIONS.length - answeredCount;
+      const warnEl = document.getElementById(`exam-inline-warning`);
+
+      if (remaining > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i> متبقٍّ ${remaining} أسئلة — اضغط مجددًا للتسليم`;
+        if (warnEl) {
+          warnEl.textContent = `تنبيه: لم تُجب عن ${remaining} أسئلة بعد. يمكنك العودة من شريط الأرقام أعلاه أو الضغط مجددًا لتسليم الاختبار.`;
+        }
+        refreshIcons();
+        return;
+      }
+      finalizeExamScore();
+    }
+
+    function finalizeExamScore() {
+      stopTimer();
+      let score = 0;
+      EXAM_QUESTIONS.forEach((q) => {
+        if (appState.answers[q.id] === q.correct) {
+          score += 1;
+        }
+      });
+      appState.submittedScore = score;
+      if (appState.bestScore === null || score > appState.bestScore) {
+        appState.bestScore = score;
+      }
+      appState.examPhase = `results`;
+      appState.completedDate = new Date().toLocaleDateString(`ar-SA`, {
+        year: `numeric`,
+        month: `long`,
+        day: `numeric`
+      });
+
+      updateHeroStats();
+      renderExamView();
+      persistState();
+    }
+
+    function renderResultsView() {
+      const score = appState.submittedScore !== null ? appState.submittedScore : 0;
+      const percent = Math.round((score / EXAM_QUESTIONS.length) * 100);
+      const passed = score >= 12;
+
+      let grammarCorrect = 0;
+      let spellingCorrect = 0;
+      let stylesCorrect = 0;
+
+      EXAM_QUESTIONS.forEach((q) => {
+        const isCorrect = appState.answers[q.id] === q.correct;
+        if (isCorrect) {
+          if (q.category === `نحوي`) grammarCorrect += 1;
+          else if (q.category === `إملائي`) spellingCorrect += 1;
+          else if (q.category === `أساليب`) stylesCorrect += 1;
+        }
+      });
+
+      const statusBadge = document.getElementById(`result-status-badge`);
+      const headline = document.getElementById(`result-headline`);
+      const subtext = document.getElementById(`result-subtext`);
+      const totalEl = document.getElementById(`res-total-score`);
+      const pctEl = document.getElementById(`res-percent`);
+      const gramEl = document.getElementById(`res-grammar-score`);
+      const spelEl = document.getElementById(`res-spelling-score`);
+      const styEl = document.getElementById(`res-styles-score`);
+      const certSec = document.getElementById(`certificate-section`);
+      const printTopBtn = document.getElementById(`btn-print-cert-top`);
+
+      if (statusBadge) {
+        statusBadge.textContent = passed ? `اجتياز وتفوق` : `فرصة للمراجعة`;
+        statusBadge.className = passed ? `badge-emerald` : `badge-terracotta`;
+      }
+      if (headline) {
+        headline.textContent = passed
+          ? `مبارك لك النجاح والتفوق يا ${appState.studentName || `بطل لغتي`}!`
+          : `أحسنت المحاولة يا ${appState.studentName || `بطل لغتي`} — اقتربت من النجاح`;
+      }
+      if (subtext) {
+        subtext.textContent = passed
+          ? `لقد حققت درجة النجاح المطلوبة وتم إصدار شهادتك التفاعلية بالأسفل جاهزةً للطباعة.`
+          : `درجة الاجتياز هي 12 من 20 (60%). راجع الأسئلة الموضحة بالأسفل ثم أعد المحاولة للحصول على شهادتك!`;
+      }
+
+      if (totalEl) totalEl.textContent = `${score} / 20`;
+      if (pctEl) pctEl.innerHTML = `<bdi dir="ltr">${percent}%</bdi>`;
+      if (gramEl) gramEl.textContent = `${grammarCorrect} / 10`;
+      if (spelEl) spelEl.textContent = `${spellingCorrect} / 8`;
+      if (styEl) styEl.textContent = `${stylesCorrect} / 2`;
+
+      if (certSec) certSec.style.display = passed ? `block` : `none`;
+      if (printTopBtn) printTopBtn.style.display = passed ? `inline-flex` : `none`;
+
+      if (passed) {
+        const certEditor = document.getElementById(`cert-name-editor`);
+        const certTrack = document.getElementById(`cert-track-editor`);
+        if (certEditor) certEditor.value = appState.studentName;
+        if (certTrack) certTrack.value = appState.track;
+        updateCertificateFields();
+      }
+
+      const reviewContainer = document.getElementById(`review-answers-container`);
+      if (reviewContainer) {
+        reviewContainer.innerHTML = EXAM_QUESTIONS.map((q, idx) => {
+          const userAns = appState.answers[q.id];
+          const isCorrect = userAns === q.correct;
+          const userText = userAns !== undefined ? q.options[userAns] : `لم تتم الإجابة`;
+          const rightText = q.options[q.correct];
+
+          return `
+            <div class="answer-review-item ${isCorrect ? `` : `is-wrong`}">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+                <strong>${idx + 1}. ${q.question}</strong>
+                <span class="${isCorrect ? `badge-emerald` : `badge-terracotta`}">${isCorrect ? `إجابة صحيحة` : `تحتاج مراجعة`}</span>
+              </div>
+              <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+                إجابتك: <strong>${userText}</strong>
+                ${!isCorrect ? ` · الإجابة الصحيحة: <strong style="color:var(--tertiary);">${rightText}</strong>` : ``}
+              </div>
+              <div style="font-size: var(--label-size); margin-top: var(--space-xs); color: var(--on-surface);">
+                التعليل: ${q.explanation}
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+      refreshIcons();
+    }
+
+    function updateCertificateFields() {
+      const score = appState.submittedScore !== null ? appState.submittedScore : 0;
+      const percent = Math.round((score / EXAM_QUESTIONS.length) * 100);
+      const nameEl = document.getElementById(`cert-display-name`);
+      const scoreEl = document.getElementById(`cert-display-score`);
+      const pctEl = document.getElementById(`cert-display-percent`);
+      const dateEl = document.getElementById(`cert-date-text`);
+      const sigBoys = document.getElementById(`sig-boys`);
+      const sigGirls = document.getElementById(`sig-girls`);
+
+      if (nameEl) nameEl.textContent = (appState.studentName || ``).trim() || `الطالب المتميز`;
+      if (scoreEl) scoreEl.textContent = `${score} من 20`;
+      if (pctEl) pctEl.innerHTML = `<bdi dir="ltr">${percent}%</bdi>`;
+      if (dateEl) dateEl.textContent = `التاريخ: ${appState.completedDate || `الفصل الدراسي الأول`}`;
+      if (sigBoys) sigBoys.classList.toggle(`is-highlighted`, appState.track === `boys`);
+      if (sigGirls) sigGirls.classList.toggle(`is-highlighted`, appState.track === `girls`);
+    }
+
+    function retakeExam() {
+      appState.examPhase = `setup`;
+      appState.answers = {};
+      appState.currentQIndex = 0;
+      appState.submittedScore = null;
+      updateHeroStats();
+      renderExamView();
+      persistState();
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i> اضغط مجددًا لتأكيد التصفير`;
+        refreshIcons();
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> بدء رحلة جديدة`;
+      stopTimer();
+      appState = {
+        workspace: `review`,
+        activeFilter: `الكل`,
+        reviewedLessons: [],
+        quickChecks: {},
+        studentName: ``,
+        track: `boys`,
+        examPhase: `setup`,
+        currentQIndex: 0,
+        answers: {},
+        submittedScore: null,
+        bestScore: null,
+        timerSecondsLeft: 20 * 60,
+        examTimed: true,
+        completedDate: ``
+      };
+      filterLessons(`الكل`);
+      switchWorkspace(`review`);
+      updateHeroStats();
+      renderExamView();
+      persistState();
+      refreshIcons();
+    }
+
+    async function initApp() {
+      try {
+        const ls = localStorage.getItem(LS_KEY);
+        if (ls) { const sv = JSON.parse(ls); if (sv && typeof sv === 'object') appState = Object.assign({}, appState, sv); }
+      } catch (e) {}
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Proceed with default clean state
+      }
+
+      runHamzaLab(0);
+      runEndHamzaLab(`kasra`);
+      runSentenceLab(0);
+
+      filterLessons(appState.activeFilter || `الكل`);
+      updateHeroStats();
+      switchWorkspace(appState.workspace || `review`);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
