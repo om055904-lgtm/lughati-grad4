@@ -258,7 +258,10 @@ details.rules li{margin:3px 0}
 .cert-in h3 .cert-subtitle{display:block;font-size:clamp(1.05rem,3.2vw,1.4rem);color:#b8860b}
 .cert-in .cert-intro{margin:8px 0 2px;color:#22303a;font-weight:700;font-size:clamp(.98rem,2.8vw,1.1rem)}
 .cert-in .who{font-family:"Baloo Bhaijaan 2","Almarai",sans-serif;font-weight:800;color:#144a8a;
-  font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.35;margin:2px 0}
+  font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.35;margin:2px 0;min-height:1.35em}
+.cert-in .who-empty{display:flex;align-items:flex-end;justify-content:center}
+.cert-in .who-line{display:block;width:min(420px,82%);height:.72em;
+  border-bottom:3px dotted #c9a13b}
 .cert-in .cert-class{color:#c2620a;font-weight:800;font-size:clamp(1.05rem,3vw,1.25rem);margin:0}
 .cert-in .cert-body{max-width:38em;margin:8px auto 0;color:#22303a;font-size:clamp(.98rem,2.8vw,1.08rem)}
 .cert-in .cert-achieve{color:#c2620a;font-weight:800;margin:10px 0 0;font-size:1.02rem}
@@ -272,6 +275,11 @@ details.rules li{margin:3px 0}
 .preview-tag{display:inline-block;background:#fff3d6;color:#8a5b00;border:1px dashed var(--amber);
   border-radius:999px;padding:2px 16px;font-weight:800;font-size:.9rem}
 @media (prefers-color-scheme:dark){.preview-tag{background:#3d2f0d;color:#ffd166}}
+.preview-name{margin-top:14px;text-align:start}
+.preview-name label{display:block;font-weight:800;margin:0 0 6px}
+.preview-name input{width:100%;border:2px solid var(--line);border-radius:12px;
+  padding:9px 14px;background:var(--surface);color:var(--ink);font-size:1rem}
+.preview-name input:focus{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
 .cert-switch-label{font-weight:800;margin:14px 0 6px}
 .cert-switch{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .cert-switch button{flex:1;min-width:150px;background:var(--surface2);color:var(--muted);
@@ -1165,7 +1173,9 @@ function certHTML(o){
       "<h3>"+title+"<span class='cert-subtitle'>"+subtitle+"</span></h3>"+
       "<span class='dot'></span><span class='line'></span></div>"+
     "<p class='cert-intro'>تتقدم مدارس أكاديمية الخبراء بخالص الشكر والتقدير إلى</p>"+
-    "<div class='who'>"+escapeHTML(o.name)+"</div>"+
+    ((o.name||"").trim()
+      ?"<div class='who'>"+escapeHTML(o.name)+"</div>"
+      :"<div class='who who-empty' aria-label='اسم الطالب فارغ'><span class='who-line'></span></div>")+
     "<p class='cert-class'>الصف: الخامس الابتدائي</p>"+
     "<p class='cert-body'>"+praise+" حيث كانت النتيجة <b>"+o.right+" من "+o.total+"</b> ("+o.pct+"٪). "+wishes+"</p>"+
     "<p class='cert-achieve'>✓ "+achieve+"</p>"+
@@ -1187,12 +1197,13 @@ var CERT_PREVIEW_CASES=[
   {right:17,pct:57,label:"بطاقة محاولة شجاعة (أقل من 70٪)"}
 ];
 function openCertPreview(){
-  var name=($("studentName").value||"").trim()||"سارة محمد";
   var today=certDateStr();
   var root=$("modalRoot");
   root.innerHTML="<div class='modal-bg'><div class='modal wide' role='dialog' aria-modal='true' aria-label='معاينة الشهادة'>"+
     "<h3>معاينة الشهادة 🏆</h3>"+
     "<span class='preview-tag'>نموذج للمعاينة فقط</span>"+
+    "<div class='preview-name'><label for='previewStudentName'>اسم الطالب</label>"+
+    "<input id='previewStudentName' type='text' value='' autocomplete='off' aria-label='اسم الطالب'></div>"+
     "<p class='cert-switch-label'>شهادة أيّ فصل؟</p>"+
     "<div class='cert-switch types' role='group' aria-label='اختيار شهادة الفصل أو الاختبار النهائي'>"+
       CERT_PREVIEW_TYPES.map(function(t,i){
@@ -1208,16 +1219,17 @@ function openCertPreview(){
     "<div id='certPreviewBox'></div>"+
     "<p class='preview-note'>هذا نموذج لشكل الشهادة بنتيجة افتراضية، ولا يُحتسب نتيجة. "+
     "لكل فصل من الفصول الستة شهادته باسمه عند إنهاء تدريبه، وللاختبار النهائي شهادته عند إنهاء المحاكي المركزي. "+
-    "الاسم الظاهر هو الاسم المكتوب في خانة الاسم، أو اسم نموذجي إن كانت فارغة.</p>"+
+    "سطر اسم الطالب فارغ في البداية؛ اكتب الاسم في خانة «اسم الطالب» بالأعلى ليظهر على الشهادة مباشرة.</p>"+
     "<div class='row' style='margin-top:14px'><button class='btn btn-teal' id='closePreviewBtn'>إغلاق والعودة</button></div>"+
     "</div></div>";
   var box=$("certPreviewBox");
+  var previewNameInput=$("previewStudentName");
   var typeButtons=root.querySelectorAll("[data-cert-type]");
   var caseButtons=root.querySelectorAll("[data-cert-case]");
   var selType=0,selCase=0;
   function showCert(){
     var t=CERT_PREVIEW_TYPES[selType],c=CERT_PREVIEW_CASES[selCase];
-    box.innerHTML=certHTML({name:name,right:c.right,total:30,pct:c.pct,
+    box.innerHTML=certHTML({name:previewNameInput.value,right:c.right,total:30,pct:c.pct,
       kind:t.kind,chapter:t.chapter,dateStr:today});
     typeButtons.forEach(function(b,j){
       b.classList.toggle("on",j===selType);
@@ -1234,6 +1246,7 @@ function openCertPreview(){
   caseButtons.forEach(function(b,i){
     b.addEventListener("click",function(){selCase=i;showCert();});
   });
+  previewNameInput.addEventListener("input",showCert);
   showCert();
   $("closePreviewBtn").addEventListener("click",closeModal);
   root.querySelector(".modal-bg").addEventListener("click",function(e){
