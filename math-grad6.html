@@ -259,6 +259,12 @@ details.rules li{margin:3px 0}
 .cert-in .cert-intro{margin:8px 0 2px;color:#22303a;font-weight:700;font-size:clamp(.98rem,2.8vw,1.1rem)}
 .cert-in .who{font-family:"Baloo Bhaijaan 2","Almarai",sans-serif;font-weight:800;color:#144a8a;
   font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.35;margin:2px 0}
+.cert-in .who.empty{width:min(420px,82%);min-height:1.35em;margin:6px auto 10px;
+  border-bottom:2px dashed rgba(201,161,59,.75);border-radius:2px}
+.preview-name{margin:14px 0 2px}
+.preview-name label{display:block;font-weight:800;margin:0 0 6px}
+.preview-name input{width:100%;border:2px solid var(--line);border-radius:12px;
+  padding:9px 14px;background:var(--surface);color:var(--ink);font-weight:700}
 .cert-in .cert-class{color:#c2620a;font-weight:800;font-size:clamp(1.05rem,3vw,1.25rem);margin:0}
 .cert-in .cert-body{max-width:38em;margin:8px auto 0;color:#22303a;font-size:clamp(.98rem,2.8vw,1.08rem)}
 .cert-in .cert-achieve{color:#c2620a;font-weight:800;margin:10px 0 0;font-size:1.02rem}
@@ -1383,7 +1389,9 @@ function certHTML(o){
       "<h3>"+title+"<span class='cert-subtitle'>"+subtitle+"</span></h3>"+
       "<span class='dot'></span><span class='line'></span></div>"+
     "<p class='cert-intro'>تتقدم مدارس أكاديمية الخبراء بخالص الشكر والتقدير إلى</p>"+
-    "<div class='who'>"+escapeHTML(o.name)+"</div>"+
+    ((o.name||"").trim()
+      ?"<div class='who'>"+escapeHTML(o.name.trim())+"</div>"
+      :"<div class='who empty' role='img' aria-label='سطر اسم الطالب فارغ'></div>")+
     "<p class='cert-class'>الصف: السادس الابتدائي</p>"+
     "<p class='cert-body'>"+praise+" حيث كانت النتيجة <b>"+o.right+" من "+o.total+"</b> ("+o.pct+"٪). "+wishes+"</p>"+
     "<p class='cert-achieve'>✓ "+achieve+"</p>"+
@@ -1405,12 +1413,13 @@ var CERT_PREVIEW_CASES=[
   {right:17,pct:57,label:"بطاقة محاولة شجاعة (أقل من 70٪)"}
 ];
 function openCertPreview(){
-  var name=($("studentName").value||"").trim()||"سارة محمد";
   var today=certDateStr();
   var root=$("modalRoot");
   root.innerHTML="<div class='modal-bg'><div class='modal wide' role='dialog' aria-modal='true' aria-label='معاينة الشهادة'>"+
     "<h3>معاينة الشهادة 🏆</h3>"+
     "<span class='preview-tag'>نموذج للمعاينة فقط</span>"+
+    "<div class='preview-name'><label for='previewNameInput'>اسم الطالب</label>"+
+    "<input id='previewNameInput' type='text' placeholder='اكتبي اسم الطالب ليظهر على الشهادة' autocomplete='off'></div>"+
     "<p class='cert-switch-label'>شهادة أيّ فصل؟</p>"+
     "<div class='cert-switch types' role='group' aria-label='اختيار شهادة الفصل أو الاختبار النهائي'>"+
       CERT_PREVIEW_TYPES.map(function(t,i){
@@ -1426,7 +1435,7 @@ function openCertPreview(){
     "<div id='certPreviewBox'></div>"+
     "<p class='preview-note'>هذا نموذج لشكل الشهادة بنتيجة افتراضية، ولا يُحتسب نتيجة. "+
     "لكل فصل من الفصول الخمسة شهادته باسمه عند إنهاء تدريبه، وللاختبار النهائي شهادته عند إنهاء المحاكي المركزي. "+
-    "الاسم الظاهر هو الاسم المكتوب في خانة الاسم، أو اسم نموذجي إن كانت فارغة.</p>"+
+    "سطر اسم الطالب فارغ في البداية؛ اكتبي الاسم في خانة «اسم الطالب» أعلاه ليظهر على الشهادة مباشرة.</p>"+
     "<div class='row' style='margin-top:14px'><button class='btn btn-teal' id='closePreviewBtn'>إغلاق والعودة</button></div>"+
     "</div></div>";
   var box=$("certPreviewBox");
@@ -1435,7 +1444,7 @@ function openCertPreview(){
   var selType=0,selCase=0;
   function showCert(){
     var t=CERT_PREVIEW_TYPES[selType],c=CERT_PREVIEW_CASES[selCase];
-    box.innerHTML=certHTML({name:name,right:c.right,total:30,pct:c.pct,
+    box.innerHTML=certHTML({name:$("previewNameInput").value,right:c.right,total:30,pct:c.pct,
       kind:t.kind,chapter:t.chapter,dateStr:today});
     typeButtons.forEach(function(b,j){
       b.classList.toggle("on",j===selType);
@@ -1452,6 +1461,7 @@ function openCertPreview(){
   caseButtons.forEach(function(b,i){
     b.addEventListener("click",function(){selCase=i;showCert();});
   });
+  $("previewNameInput").addEventListener("input",showCert);
   showCert();
   $("closePreviewBtn").addEventListener("click",closeModal);
   root.querySelector(".modal-bg").addEventListener("click",function(e){
