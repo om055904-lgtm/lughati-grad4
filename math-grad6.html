@@ -226,6 +226,24 @@ details.rules li{margin:3px 0}
 .cert-in h3{margin:2px 0;font-size:1.5rem}
 .cert-in .who{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.7rem;font-weight:800;color:var(--teal-d)}
 .cert-in p{margin:4px 0;color:var(--muted)}
+.cert-school{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:12px}
+.cert-school b{font-family:"Baloo Bhaijaan 2","Almarai",sans-serif;font-size:1.4rem;color:var(--navy);line-height:1.3}
+.cert-school .rule{width:72px;height:3px;border-radius:999px;
+  background:linear-gradient(90deg,var(--amber),var(--coral))}
+.cert-sign{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);text-align:center;
+  color:var(--muted);font-weight:700}
+.cert-sign b{font-family:"Baloo Bhaijaan 2","Almarai",sans-serif;font-size:1.35rem;color:var(--teal-d);
+  margin-inline-start:6px}
+.modal.wide{max-width:720px;max-height:calc(100dvh - 36px);overflow-y:auto}
+.modal.wide .cert{margin-top:6px}
+.preview-tag{display:inline-block;background:#fff3d6;color:#8a5b00;border:1px dashed var(--amber);
+  border-radius:999px;padding:2px 16px;font-weight:800;font-size:.9rem}
+@media (prefers-color-scheme:dark){.preview-tag{background:#3d2f0d;color:#ffd166}}
+.cert-switch{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+.cert-switch button{flex:1;min-width:150px;background:var(--surface2);color:var(--muted);
+  border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:800}
+.cert-switch button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.preview-note{color:var(--muted);font-size:.92rem;margin:12px 0 0;text-align:center}
 .review-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
 .review-tools .btn{flex:1;min-width:140px}
 .rev-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;
@@ -297,6 +315,7 @@ details.rules li{margin:3px 0}
           <label for="studentName">اسمك (يظهر في شهادة التفوّق)</label>
           <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
           <button class="btn btn-coral" id="startExamBtn">ابدأ المحاكي الآن</button>
+          <button class="btn btn-ghost" id="previewCertBtn">معاينة الشهادة 🏆</button>
           <button class="btn btn-ghost" id="goTrainBtn">أو تدرّب على فصل أولاً</button>
         </div>
       </div>
@@ -1261,6 +1280,74 @@ function gradeOf(pct){
   if(pct>=50)return{t:"مقبول — بداية طيبة",m:"تدرّب فصلاً فصلاً مع قراءة التعليل، ثم جرّب المحاكي مرة أخرى."};
   return{t:"لا تستسلم — كل بطل بدأ من هنا",m:"ابدأ بالتدريب الفصلي وقواعد كل فصل، وستتحسن نتيجتك بسرعة."};
 }
+/* بناء الشهادة: دالة مشتركة بين النتيجة الحقيقية ومعاينة الشهادة
+   حتى يبقى الشكلان متطابقين دائماً */
+function certTitleOf(pct){
+  return pct>=85?"شهادة تفوّق":(pct>=70?"شهادة إنجاز":"بطاقة محاولة شجاعة");
+}
+function certHTML(name,right,total,pct,modeName,dateStr){
+  return "<div class='cert'><div class='cert-in'>"+
+    "<div class='cert-school'>"+
+      "<svg width='54' height='54' viewBox='0 0 48 48' role='img' aria-label='شعار أكاديمية الخبراء'>"+
+        "<path d='M24 3 L40 8 V22 C40 33 33 41 24 45 C15 41 8 33 8 22 V8 Z' fill='#075e66' stroke='#ffb703' stroke-width='2'/>"+
+        "<path d='M24 7.2 L24.7 9.4 L27 9.7 L25.3 11.2 L25.8 13.5 L24 12.3 L22.2 13.5 L22.7 11.2 L21 9.7 L23.3 9.4 Z' fill='#ffb703'/>"+
+        "<path d='M14 19 C18 16.5 21 16.5 24 19 C27 16.5 30 16.5 34 19 V32 C30 29.5 27 29.5 24 32 C21 29.5 18 29.5 14 32 Z' fill='#ffffff'/>"+
+        "<path d='M24 19 V32' stroke='#0b7a7d' stroke-width='1.8'/>"+
+        "<path d='M16.5 21.5 C19 20.2 21 20.2 22.5 21.2 M16.5 25.5 C19 24.2 21 24.2 22.5 25.2 M25.5 21.2 C27 20.2 29 20.2 31.5 21.5 M25.5 25.2 C27 24.2 29 24.2 31.5 25.5' stroke='#9db8c2' stroke-width='1.4' fill='none' stroke-linecap='round'/>"+
+      "</svg>"+
+      "<b>أكاديمية الخبراء</b><span class='rule'></span>"+
+    "</div>"+
+    "<div class='seal'><svg width='34' height='34' viewBox='0 0 24 24' fill='currentColor'><path d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z'/></svg></div>"+
+    "<h3>"+certTitleOf(pct)+"</h3>"+
+    "<p>في رياضيات الصف السادس الابتدائي — الفصل الدراسي الأول</p>"+
+    "<div class='who'>"+escapeHTML(name)+"</div>"+
+    "<p>حصل على <b>"+right+" من "+total+"</b> ("+pct+"٪) في "+modeName+"<br>"+dateStr+"</p>"+
+    "<div class='cert-sign'>معلمة المادة:<b>هيفاء الشمري</b></div>"+
+  "</div></div>";
+}
+/* معاينة الشهادة: نموذج موسوم للاطّلاع فقط، لا يُحتسب نتيجة ولا يغيّر حالة اللعب */
+var CERT_PREVIEW_CASES=[
+  {right:27,pct:90,label:"شهادة تفوّق (85٪ فأعلى)"},
+  {right:23,pct:77,label:"شهادة إنجاز (من 70٪)"},
+  {right:17,pct:57,label:"بطاقة محاولة شجاعة (أقل من 70٪)"}
+];
+function openCertPreview(){
+  var name=($("studentName").value||"").trim()||"سارة محمد";
+  var today=new Date().toLocaleDateString("ar-SA-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  var root=$("modalRoot");
+  root.innerHTML="<div class='modal-bg'><div class='modal wide' role='dialog' aria-modal='true' aria-label='معاينة الشهادة'>"+
+    "<h3>معاينة الشهادة 🏆</h3>"+
+    "<span class='preview-tag'>نموذج للمعاينة فقط</span>"+
+    "<div class='cert-switch' role='group' aria-label='اختيار حالة الشهادة'>"+
+      CERT_PREVIEW_CASES.map(function(c,i){
+        return "<button type='button' data-cert-case='"+i+"' aria-pressed='"+(i===0)+"'>"+c.label+"</button>";
+      }).join("")+
+    "</div>"+
+    "<div id='certPreviewBox'></div>"+
+    "<p class='preview-note'>هذا نموذج لشكل الشهادة بنتيجة افتراضية في المحاكي المركزي، ولا يُحتسب نتيجة. "+
+    "الاسم الظاهر هو الاسم المكتوب في خانة الاسم، أو اسم نموذجي إن كانت فارغة.</p>"+
+    "<div class='row' style='margin-top:14px'><button class='btn btn-teal' id='closePreviewBtn'>إغلاق والعودة</button></div>"+
+    "</div></div>";
+  var box=$("certPreviewBox");
+  var buttons=root.querySelectorAll("[data-cert-case]");
+  function showCase(i){
+    var c=CERT_PREVIEW_CASES[i];
+    box.innerHTML=certHTML(name,c.right,30,c.pct,"المحاكي المركزي",today);
+    buttons.forEach(function(b,j){
+      b.classList.toggle("on",j===i);
+      b.setAttribute("aria-pressed",String(j===i));
+    });
+  }
+  buttons.forEach(function(b,i){
+    b.addEventListener("click",function(){showCase(i);});
+  });
+  showCase(0);
+  $("closePreviewBtn").addEventListener("click",closeModal);
+  root.querySelector(".modal-bg").addEventListener("click",function(e){
+    if(e.target===this)closeModal();
+  });
+  $("closePreviewBtn").focus({preventScroll:true});
+}
 function finishQuiz(timeUp){
   stopTimer();
   var total=S.qs.length;
@@ -1294,7 +1381,6 @@ function finishQuiz(timeUp){
         "<span class='val'>"+okL+"/"+inL.length+"</span></div>";
   });
 
-  var certTitle=pct>=85?"شهادة تفوّق":(pct>=70?"شهادة إنجاز":"بطاقة محاولة شجاعة");
   var today=new Date().toLocaleDateString("ar-SA-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 
   $("resultWrap").innerHTML=
@@ -1309,13 +1395,7 @@ function finishQuiz(timeUp){
     "</div>"+
     "<div class='breakdown'><h3 style='margin:0 0 8px'>تحليل الأداء حسب الفصل</h3>"+bd+
       "<h3 style='margin:16px 0 8px'>تحليل الأداء حسب مستوى الصعوبة</h3>"+bdDiff+"</div>"+
-    "<div class='cert'><div class='cert-in'>"+
-      "<div class='seal'><svg width='34' height='34' viewBox='0 0 24 24' fill='currentColor'><path d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z'/></svg></div>"+
-      "<h3>"+certTitle+"</h3>"+
-      "<p>في رياضيات الصف السادس الابتدائي — الفصل الدراسي الأول</p>"+
-      "<div class='who'>"+escapeHTML(name)+"</div>"+
-      "<p>حصل على <b>"+right+" من "+total+"</b> ("+pct+"٪) في "+modeName+"<br>"+today+"</p>"+
-    "</div></div>"+
+    certHTML(name,right,total,pct,modeName,today)+
     "<div class='review-tools'>"+
       "<button class='btn btn-teal' id='againBtn'>محاولة جديدة</button>"+
       "<button class='btn btn-soft' id='copyBtn'>نسخ النتيجة</button>"+
@@ -1426,6 +1506,10 @@ function confetti(){
 
 /* ================= الربط والبدء ================= */
 $("startExamBtn").addEventListener("click",startExam);
+$("previewCertBtn").addEventListener("click",openCertPreview);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("modalRoot").innerHTML)closeModal();
+});
 document.querySelectorAll(".mode-exam").forEach(function(b){b.addEventListener("click",startExam);});
 $("startQuickBtn").addEventListener("click",startQuick);
 function scrollToChapters(){
