@@ -119,6 +119,29 @@ details.rules li{margin:3px 0}
 .how li{margin:5px 0}
 .foot{color:var(--muted);font-size:.88rem;text-align:center;margin-top:34px}
 
+/* ---------- central exam links ---------- */
+.central-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;align-items:start}
+.central-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow)}
+.central-card h3{margin:0 0 4px;font-size:1.22rem;display:flex;align-items:center;gap:9px}
+.central-card h3 .dot{width:13px;height:13px;border-radius:50%;flex:none}
+.central-card .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.link-list a{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:48px;
+  background:var(--surface2);border:2px solid var(--line);border-radius:14px;
+  padding:9px 14px;color:var(--ink);text-decoration:none;font-weight:800;line-height:1.5;
+  transition:border-color .15s,background .15s}
+.link-list a:hover{border-color:var(--teal)}
+.link-list a .tag{margin-inline-start:auto;background:var(--green-bg);color:var(--green);
+  border-radius:999px;padding:0 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.link-list a .tag.train{background:#fff3d6;color:#8a5b00}
+@media (prefers-color-scheme:dark){.link-list a .tag.train{background:#3d2f0d;color:#ffd166}}
+.link-list a .ext{color:var(--muted);flex:none}
+.central-note{margin-top:16px;background:var(--surface);border:1px dashed var(--line);
+  border-radius:var(--radius);padding:14px 18px;color:var(--muted);font-size:.94rem}
+.central-note b{color:var(--ink)}
+@media (max-width:900px){.central-grid{grid-template-columns:1fr}}
+
 /* ---------- quiz / exam ---------- */
 .quiz-head{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
 .qh-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -390,6 +413,7 @@ details.rules li{margin:3px 0}
           <button class="btn btn-coral" id="startExamBtn">ابدأ المحاكي الآن</button>
           <button class="btn btn-ghost" id="previewCertBtn">معاينة الشهادة 🏆</button>
           <button class="btn btn-ghost" id="goTrainBtn">أو تدرّب على فصل أولاً</button>
+          <a class="btn btn-ghost" href="#centralExams">نماذج الاختبارات المركزية 📝</a>
         </div>
       </div>
     </div>
@@ -440,6 +464,47 @@ details.rules li{margin:3px 0}
         <li><b>راجع أخطاءك:</b> بعد النتيجة ستجد تحليلاً لكل فصل ومراجعة كاملة مع تعليل كل إجابة.</li>
       </ol>
     </div>
+    <div class="sec-head" id="centralExams"><h2>نماذج الاختبارات المركزية — الصف الرابع</h2><p>نماذج مناطق المملكة المنشورة لعام 1447هـ في الرياضيات ولغتي والعلوم، مصنّفة حسب المنطقة. اضغط أي نموذج لفتحه في صفحة جديدة.</p></div>
+    <div class="central-grid">
+      <article class="central-card">
+        <h3><span class="dot" style="background:#0b7a7d"></span>الرياضيات</h3>
+        <p class="sub">الفصل الأول · 1447هـ</p>
+        <ul class="link-list">
+          <li><a href="https://almanahj.com/download_grade_sa/4/bc0b41ff0efb968e726d4283d8888da8/1768841638.pdf?v=1" target="_blank" rel="noopener noreferrer">منطقة تبوك<span class="tag">PDF</span></a></li>
+          <li><a href="https://almanahj.com/download_grade_sa/4/e67883bf0f0bbb43e95186b26639125f/1767592427.pdf" target="_blank" rel="noopener noreferrer">منطقة عسير<span class="tag">PDF</span></a></li>
+          <li><a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%ad%d8%a7%d8%a6%d9%84/" target="_blank" rel="noopener noreferrer">منطقة حائل<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer">المنطقة الشرقية<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://www.hisatii.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d9%85%d8%b1%d9%83%d8%b2%d9%8a-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-%d8%a7%d9%84%d9%81/" target="_blank" rel="noopener noreferrer">تجميعي «حصتي»<span class="tag">تجميعي</span></a></li>
+          <li><a href="https://www.nmadhji.net/fcie/" target="_blank" rel="noopener noreferrer">نموذج تدريبي<span class="tag train">تدريبي مع الحل</span></a></li>
+        </ul>
+      </article>
+      <article class="central-card">
+        <h3><span class="dot" style="background:#e85d8a"></span>لغتي الجميلة</h3>
+        <p class="sub">الفصل الأول · 1447هـ</p>
+        <ul class="link-list">
+          <li><a href="https://estaed.com/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D9%84%D8%BA%D8%AA%D9%8A-%D8%B1%D8%A7%D8%A8%D8%B9-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%D8%A6%D9%8A-1447-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6/" target="_blank" rel="noopener noreferrer">منطقة الرياض<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d9%84%d8%ba%d8%aa%d9%8a-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d9%85%d9%83%d8%a9-%d8%a7%d9%84%d9%85%d9%83%d8%b1%d9%85%d8%a9/" target="_blank" rel="noopener noreferrer">منطقة مكة المكرمة<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d9%84%d8%ba%d8%aa%d9%8a-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%ac%d8%af%d8%a9/" target="_blank" rel="noopener noreferrer">محافظة جدة<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d9%84%d8%ba%d8%aa%d9%8a-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d9%82%d8%b5%d9%8a%d9%85/" target="_blank" rel="noopener noreferrer">منطقة القصيم<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d9%84%d8%ba%d8%aa%d9%8a-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%a8%d8%a7%d8%ad%d8%a9/" target="_blank" rel="noopener noreferrer">منطقة الباحة<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://almanahj.com/download_grade_sa/4/e112e8fd0ba2104c83bebd49a0a4ee9d/1767790987.pdf" target="_blank" rel="noopener noreferrer">منطقة عسير<span class="tag">PDF</span></a></li>
+          <li><a href="https://almanahj.com/download_grade_sa/4/858c4a98f01bec0f0cc1fc7f8954690a/1767691151.pdf" target="_blank" rel="noopener noreferrer">منطقة تبوك<span class="tag">PDF</span></a></li>
+          <li><a href="https://almanahj.com/sa/4arabic1/exams" target="_blank" rel="noopener noreferrer">منطقة حائل<span class="tag">تجميعي</span></a></li>
+        </ul>
+      </article>
+      <article class="central-card">
+        <h3><span class="dot" style="background:#1a9e6b"></span>العلوم</h3>
+        <p class="sub">الفصل الأول · 1447هـ</p>
+        <ul class="link-list">
+          <li><a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b9%d9%84%d9%88%d9%85-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer">المنطقة الشرقية<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b9%d9%84%d9%88%d9%85-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%ad%d8%a7%d8%a6%d9%84/" target="_blank" rel="noopener noreferrer">منطقة حائل<span class="tag">مع الحل</span></a></li>
+          <li><a href="https://estaed.com/%d8%b9%d9%84%d9%88%d9%85-%d8%b1%d8%a7%d8%a8%d8%b9-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%ad%d8%af%d9%88%d8%af-%d8%a7%d9%84%d8%b4%d9%85%d8%a7%d9%84%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer">منطقة الحدود الشمالية<span class="tag">مع الإجابة</span></a></li>
+          <li><a href="https://almanahj.com/sa/4science1/مركزي" target="_blank" rel="noopener noreferrer">تبوك وعسير وحائل المدمجة<span class="tag">تجميعي</span></a></li>
+        </ul>
+      </article>
+    </div>
+    <p class="central-note"><b>ملاحظة:</b> هذه النماذج من اختبارات عام 1447هـ، لأن اختبارات 1448هـ لم تُعقد بعد. وليست كل المناطق منشورة، وبعض إدارات التعليم لا تشمل الصف الرابع في الاختبار المركزي أصلاً. الروابط من مواقع تعليمية تجميعية، وأوراق النماذج الرسمية تحمل ترويسة إدارة التعليم بالمنطقة.</p>
+
     <p class="foot">بنك من 180 سؤالاً جمع أفكار نماذج وتجميعات الاختبارات المركزية والفترية المنشورة لرياضيات رابع ابتدائي — الفصل الأول، بأسلوبها نفسه مع إعادة صياغة الأفكار بأرقام وسياقات جديدة للتدريب، وكل سؤال مصنّف: سهل أو متوسط أو صعب.</p>
   </main>
 </div>

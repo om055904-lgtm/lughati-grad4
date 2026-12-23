@@ -119,6 +119,26 @@ details.rules li{margin:3px 0}
 .how li{margin:5px 0}
 .foot{color:var(--muted);font-size:.88rem;text-align:center;margin-top:34px}
 
+/* ---------- central exam models ---------- */
+.central-note{background:var(--surface2);border:1px dashed var(--line);border-radius:16px;
+  padding:14px 18px;margin-top:14px;color:var(--muted);font-size:.95rem}
+.central-note b{color:var(--ink)}
+.central-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.central-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow)}
+.central-card h3{margin:0 0 2px;font-size:1.22rem;display:flex;align-items:center;gap:10px}
+.central-card h3 .dot{width:14px;height:14px;border-radius:5px;flex:none}
+.central-card .sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.central-links{display:flex;flex-direction:column;gap:8px}
+.central-links a{display:flex;align-items:center;gap:10px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:13px;padding:9px 14px;color:var(--ink);
+  text-decoration:none;font-weight:800;min-height:48px;transition:border-color .15s,background .15s}
+.central-links a:hover{border-color:var(--teal)}
+.central-links a .tag{margin-inline-start:auto;font-size:.78rem;font-weight:800;color:var(--teal-d);
+  background:var(--green-bg);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.central-links a .ext{color:var(--muted);font-weight:800;flex:none}
+@media (max-width:820px){.central-grid{grid-template-columns:1fr}}
+
 /* ---------- quiz / exam ---------- */
 .quiz-head{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
 .qh-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -372,6 +392,7 @@ details.rules li{margin:3px 0}
           <button class="btn btn-coral" id="startExamBtn">ابدأ المحاكي الآن</button>
           <button class="btn btn-ghost" id="previewCertBtn">معاينة الشهادة 🏆</button>
           <button class="btn btn-ghost" id="goTrainBtn">أو تدرّب على فصل أولاً</button>
+          <a class="btn btn-ghost" href="#centralExams">نماذج الاختبارات المركزية للصف السادس 📝</a>
         </div>
       </div>
     </div>
@@ -411,6 +432,64 @@ details.rules li{margin:3px 0}
 
     <div class="sec-head" id="chaptersHead"><h2>فصول المنهج الخمسة</h2><p>افتح «أهم القواعد» للمراجعة السريعة، ثم تدرّب على أسئلة الفصل مرتّبة من السهل إلى الصعب.</p></div>
     <div class="chapters" id="chaptersGrid"></div>
+
+    <div class="sec-head" id="centralExams"><h2>نماذج الاختبارات المركزية 📝</h2><p>نماذج الصف السادس من مناطق المملكة، مصنّفة بالمادة، وتفتح في تبويب جديد.</p></div>
+    <div class="central-note"><b>تنبيه:</b> النماذج الرسمية المنشورة من عام <b>1447هـ</b> لأن اختبارات 1448 لم تُعقد بعد، وما يظهر بعنوان 1448 نماذج تدريبية محاكية. الروابط من مواقع تعليمية تجميعية، لكن أوراق النماذج الرسمية تحمل ترويسة إدارة التعليم بالمنطقة. ونماذج إنجليزية 1447 على منهج Top Goal 2 بينما 1448 على Top Goal 3، فتفيد لشكل الورقة والمهارات أكثر من تطابق المحتوى.</div>
+    <div class="central-grid">
+      <article class="central-card">
+        <h3><span class="dot" style="background:#0b7a7d"></span>رياضيات الصف السادس</h3>
+        <p class="sub">نماذج المناطق 1447هـ — مع الإجابة غالباً</p>
+        <div class="central-links">
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%ac%d8%af%d8%a9/" target="_blank" rel="noopener noreferrer">جدة<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer">الشرقية<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%aa%d8%a8%d9%88%d9%83/" target="_blank" rel="noopener noreferrer">تبوك<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%b9%d8%b3%d9%8a%d8%b1/" target="_blank" rel="noopener noreferrer">عسير<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d9%86%d8%ac%d8%b1%d8%a7%d9%86/" target="_blank" rel="noopener noreferrer">نجران<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%ac%d9%88%d9%81/" target="_blank" rel="noopener noreferrer">الجوف<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/sa/id=24233" target="_blank" rel="noopener noreferrer">حائل<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/sa/6math1/بمنطقة" target="_blank" rel="noopener noreferrer">صفحة تجميعية<span class="tag">فيها جازان</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://www.nmadhji.net/dbaiwq/" target="_blank" rel="noopener noreferrer">نموذج تدريبي<span class="tag">مع الحل</span><span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="central-card">
+        <h3><span class="dot" style="background:#6c5ce7"></span>لغتي الجميلة — الصف السادس</h3>
+        <p class="sub">نماذج المناطق 1447هـ</p>
+        <div class="central-links">
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d9%84%d8%ba%d8%aa%d9%8a-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer">الشرقية<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d9%84%d8%ba%d8%aa%d9%8a-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%a8%d8%a7%d8%ad%d8%a9/" target="_blank" rel="noopener noreferrer">الباحة<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/b58813d96fbaf686d0ffc028eccc9b03/1767621973.pdf?v=1" target="_blank" rel="noopener noreferrer">جدة<span class="tag">نموذج الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/3a9733088a216a08bff9604fe469937c/1767621747.pdf" target="_blank" rel="noopener noreferrer">الحدود الشمالية<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/9cdee4a1a273291640f827bc5c0f68ce/1767690879.pdf" target="_blank" rel="noopener noreferrer">تبوك<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/sa/6arabic1/exams" target="_blank" rel="noopener noreferrer">صفحة تجميعية<span class="tag">عسير والأحساء والشرقية</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://www.nmadhji.net/sbaiqd/" target="_blank" rel="noopener noreferrer">نموذج نماذجي<span class="tag">محلول</span><span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="central-card">
+        <h3><span class="dot" style="background:#e85d8a"></span>العلوم — الصف السادس</h3>
+        <p class="sub">نماذج المناطق 1447هـ</p>
+        <div class="central-links">
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b9%d9%84%d9%88%d9%85-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%b4%d8%b1%d9%82%d9%8a%d8%a9/" target="_blank" rel="noopener noreferrer">الشرقية<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b9%d9%84%d9%88%d9%85-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%ac%d8%af%d8%a9/" target="_blank" rel="noopener noreferrer">جدة<span class="tag">مع الحل</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/7bfff93a510a5b98844754af5c0de93a/1767690230.pdf?v=1" target="_blank" rel="noopener noreferrer">الحدود الشمالية<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b9%d9%84%d9%88%d9%85-%d8%b3%d8%a7%d8%af%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%ad%d8%a7%d8%a6%d9%84-%d9%85%d8%af%d9%85%d8%ac%d8%a9/" target="_blank" rel="noopener noreferrer">حائل المدمجة<span class="tag">مع الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/sa/6science1/بمنطقة" target="_blank" rel="noopener noreferrer">صفحة تجميعية<span class="tag">تبوك والجوف وعسير والطائف والباحة</span><span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="central-card">
+        <h3><span class="dot" style="background:#d97706"></span>اللغة الإنجليزية — الصف السادس</h3>
+        <p class="sub">نماذج المناطق 1447هـ</p>
+        <div class="central-links">
+          <a href="https://almanahj.com/download_grade_sa/6/501815ff97db4832398b6ac5f09a3a49/1768838572.pdf" target="_blank" rel="noopener noreferrer">عسير<span class="tag">نموذج إجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/3579a645c88588665a0af350329fd8d3/1767777273.pdf?v=1" target="_blank" rel="noopener noreferrer">جدة<span class="tag">نموذج الإجابة</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/dd86d8b53d647e134d550c1b7c868644/1768838806.pdf" target="_blank" rel="noopener noreferrer">القصيم<span class="tag">مع الحل</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/e856ce07a14c1e4e24ec2020b39a58e3/1767628437.pdf?v=1" target="_blank" rel="noopener noreferrer">تبوك<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/361c12b30e853f005cbf59e44d1bd43c/1767793194.pdf?v=1" target="_blank" rel="noopener noreferrer">الباحة<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/download_grade_sa/6/e5d9a3d71ba20cd9a045b9a98181ce72/1768845875.pdf" target="_blank" rel="noopener noreferrer">الجوف<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://almanahj.com/sa/6english1/exams" target="_blank" rel="noopener noreferrer">تجميعي المناهج<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://www.kovaclass.com/sa/blog/central-exams-grade-6-english-saudi/" target="_blank" rel="noopener noreferrer">محاكاة 1448<span class="tag">تدريبي</span><span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
 
     <div class="sec-head"><h2>كيف يعمل المحاكي؟</h2></div>
     <div class="how">

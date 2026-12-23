@@ -118,6 +118,34 @@ details.rules li{margin:3px 0}
 .how ol{margin:6px 0;padding-inline-start:22px}
 .how li{margin:5px 0}
 .foot{color:var(--muted);font-size:.88rem;text-align:center;margin-top:34px}
+.hero-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#fff;color:#075e66;
+  font-weight:800;text-decoration:none;border-radius:999px;padding:9px 20px;min-height:44px;
+  box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.hero-link:hover{background:#fff3d6}
+.exams-note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 20px;box-shadow:var(--shadow);margin-top:14px;color:var(--muted)}
+.exams-note b{color:var(--ink)}
+.exams-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;align-items:start}
+.exam-subject{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--shadow)}
+.exam-subject h3{margin:0;font-size:1.22rem;display:flex;align-items:center;gap:10px}
+.exam-subject .sub{color:var(--muted);font-size:.9rem;margin:4px 0 14px}
+.exam-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.exam-links{display:flex;flex-direction:column;gap:10px}
+.exam-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:11px 14px;
+  font-weight:800;min-height:52px;transition:border-color .15s,background .15s}
+.exam-link:hover{border-color:var(--teal)}
+.exam-link .region{flex:1;min-width:0}
+.exam-link .tag{flex:none;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 10px;
+  background:#e2f5ec;color:#147a50}
+.exam-link .tag.train{background:#fff3d6;color:#8a5b00}
+.exam-link .arr{flex:none;color:var(--teal);font-weight:800}
+@media (prefers-color-scheme:dark){
+  .exam-link .tag{background:#123b2c;color:#5fd6a5}
+  .exam-link .tag.train{background:#3d2f0d;color:#ffd166}
+}
+@media (max-width:900px){.exams-grid{grid-template-columns:1fr}}
 
 /* ---------- quiz / exam ---------- */
 .quiz-head{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
@@ -365,6 +393,7 @@ details.rules li{margin:3px 0}
             <span class="pill diff diff-2">المستوى ٢: متوسط</span>
             <span class="pill diff diff-3">المستوى ٣: صعب — التحدّي</span>
           </div>
+          <a class="hero-link" href="#centralExams">📝 نماذج الاختبارات المركزية 1447هـ — رياضيات ولغتي وعلوم ↓</a>
         </div>
         <div class="hero-card">
           <h2>ابدأ المحاكي المركزي</h2>
@@ -413,6 +442,38 @@ details.rules li{margin:3px 0}
 
     <div class="sec-head" id="chaptersHead"><h2>فصول المنهج الستة</h2><p>افتح «أهم القواعد» للمراجعة السريعة، ثم تدرّب على أسئلة الفصل مرتّبة من السهل إلى الصعب.</p></div>
     <div class="chapters" id="chaptersGrid"></div>
+
+    <div class="sec-head" id="centralExams"><h2>نماذج الاختبارات المركزية 📝</h2><p>نماذج الصف الخامس مصنّفة بالمادة والمنطقة — اضغط أي نموذج لفتحه في تبويب جديد.</p></div>
+    <div class="exams-note"><b>تنبيه مهم:</b> النماذج الرسمية المنشورة من عام <b>1447هـ</b>، لأن اختبارات 1448هـ لم تُعقد بعد. الصف الخامس نماذجه أقل من غيره لأن كثيراً من إدارات التعليم لا تشمله في الاختبار المركزي، و<b>لغتي خامس لا يوجد لها نموذج رسمي منشور</b> فالمتاح لها نماذج تدريبية محاكية. الروابط من مواقع تعليمية تجميعية، لكن أوراق النماذج الرسمية نفسها تحمل ترويسة إدارة التعليم بالمنطقة.</div>
+    <div class="exams-grid">
+      <article class="exam-subject">
+        <h3><span class="exam-ic" style="background:#e0f2f2;color:#075e66"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14M6 6l12 12M18 6L6 18" opacity="0"/><path d="M5 8h14M5 16h14M8 5v14M16 5v14"/></svg></span>رياضيات — الصف الخامس</h3>
+        <p class="sub">نماذج مركزية 1447هـ من المناطق المنشورة</p>
+        <div class="exam-links">
+          <a class="exam-link" href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%ae%d8%a7%d9%85%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%b7%d8%a7%d8%a6%d9%81-%d9%86%d9%85%d9%88%d8%b0%d8%ac-1/" target="_blank" rel="noopener noreferrer"><span class="region">الطائف</span><span class="tag">مع الإجابة</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="exam-link" href="https://estaed.com/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%8a%d8%a7%d8%b6%d9%8a%d8%a7%d8%aa-%d8%ae%d8%a7%d9%85%d8%b3-%d8%a7%d8%a8%d8%aa%d8%af%d8%a7%d8%a6%d9%8a-1447-%d8%a7%d9%84%d8%a8%d8%a7%d8%ad%d8%a9/" target="_blank" rel="noopener noreferrer"><span class="region">الباحة</span><span class="tag">مع الإجابة</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="exam-link" href="https://almanahj.com/download_grade_sa/5/4fc53f40cd7a4f7f7cf086a1016eb4c2/1767460888.pdf?v=1" target="_blank" rel="noopener noreferrer"><span class="region">حائل</span><span class="tag">PDF</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="exam-link" href="https://www.nmadhji.net/tfnarq/" target="_blank" rel="noopener noreferrer"><span class="region">نموذج تدريبي مع الحل</span><span class="tag train">تدريبي</span><span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="exam-subject">
+        <h3><span class="exam-ic" style="background:#ffe9e2;color:#d94f2b"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>لغتي الجميلة — الصف الخامس</h3>
+        <p class="sub">لا نموذج رسمي منشور — المتاح تدريبي محاكٍ للمركزي</p>
+        <div class="exam-links">
+          <a class="exam-link" href="https://sa.afedne.com/library/file/2371/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1_%D9%85%D8%A7%D8%AF%D8%A9_%D9%84%D8%BA%D8%AA%D9%8A_%D9%85%D8%AD%D8%A7%D9%83%D9%8A_%D9%84%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A_%D9%84%D9%84%D8%B5%D9%81_%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3_%D9%81%D8%B5%D9%84_%D8%A3%D9%88%D9%84" target="_blank" rel="noopener noreferrer"><span class="region">أفدني — اختبار محاكٍ للمركزي</span><span class="tag train">تدريبي</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="exam-link" href="https://www.nmadhji.net/tgkatq/" target="_blank" rel="noopener noreferrer"><span class="region">نماذجي — نموذج محلول</span><span class="tag train">تدريبي</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="exam-link" href="https://almanahj.com/sa/id=23989" target="_blank" rel="noopener noreferrer"><span class="region">دليل الاختبار المركزي وتدريباته</span><span class="tag train">دليل</span><span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="exam-subject">
+        <h3><span class="exam-ic" style="background:#e2f5ec;color:#147a50"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>العلوم — الصف الخامس</h3>
+        <p class="sub">النموذج الرسمي المنشور من الحدود الشمالية، مع تدريبي</p>
+        <div class="exam-links">
+          <a class="exam-link" href="https://almanahj.com/sa/5science1/مركزي" target="_blank" rel="noopener noreferrer"><span class="region">تجميعي — الحدود الشمالية</span><span class="tag">رسمي 1447هـ</span><span class="arr" aria-hidden="true">↗</span></a>
+          <a class="exam-link" href="https://www.nmadhji.net/tavoqr/" target="_blank" rel="noopener noreferrer"><span class="region">نماذجي — نموذج تدريبي</span><span class="tag train">تدريبي</span><span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
 
     <div class="sec-head"><h2>كيف يعمل المحاكي؟</h2></div>
     <div class="how">
