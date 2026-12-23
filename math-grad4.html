@@ -69,6 +69,17 @@ input{font-family:inherit;min-height:44px}
 .hero-card label{display:block;font-weight:800;margin:14px 0 6px;font-size:.95rem}
 .hero-card input{width:100%;border:2px solid #d8e6ea;border-radius:12px;padding:9px 14px;
   font-size:1rem;background:#f4f9fa;color:#12303c}
+/* شريط اسم الطالب في أعلى الصفحة */
+.name-bar{background:rgba(255,255,255,.97);color:#12303c;border-radius:22px;
+  padding:16px 20px;margin-bottom:24px;box-shadow:0 18px 40px rgba(0,0,0,.22);
+  display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.name-bar label{font-family:"Baloo Bhaijaan 2","Almarai",sans-serif;font-weight:800;
+  font-size:1.2rem;line-height:1.4}
+.name-bar input{flex:1;min-width:min(260px,100%);border:2px solid #d8e6ea;border-radius:12px;
+  padding:10px 14px;font-size:1.08rem;font-weight:700;background:#f4f9fa;color:#12303c}
+.name-bar input:focus{outline:3px solid var(--amber);outline-offset:1px;border-color:var(--teal)}
+.name-bar .name-hint{flex-basis:100%;margin:0;color:#5b7682;font-size:.92rem}
+.name-bar .name-hint b{color:#075e66}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
   padding:11px 22px;font-weight:800;font-size:1rem;transition:transform .15s,box-shadow .15s;text-decoration:none}
 .btn:active{transform:scale(.98)}
@@ -395,6 +406,11 @@ details.rules li{margin:3px 0}
       <span class="chip" style="top:44%;inset-inline-end:44%;animation-delay:1.6s;font-size:1.5rem">٪</span>
     </div>
     <div class="wrap">
+      <div class="name-bar">
+        <label for="studentName">اكتب اسمك ليظهر في شهادتك</label>
+        <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name" maxlength="60" enterkeyhint="done">
+        <p class="name-hint" id="nameHint">اكتبه مرة واحدة هنا في البداية، وسيظهر تلقائياً في شهادات الرياضيات ولغتي الجميلة والعلوم في النهاية دون أن تعيد كتابته.</p>
+      </div>
       <div class="hero-grid">
         <div>
           <span class="eyebrow">الصف الرابع الابتدائي · الفصل الدراسي الأول · رياضيات ولغتي الجميلة والعلوم</span>
@@ -415,8 +431,6 @@ details.rules li{margin:3px 0}
         <div class="hero-card">
           <h2>ابدأ المحاكي المركزي</h2>
           <p>30 سؤالاً موزّعة بالتساوي على الفصول الستة (5 أسئلة لكل فصل) ومتدرجة في الصعوبة: تبدأ بالسهل ثم المتوسط ثم الصعب، بمؤقّت ولوحة تنقّل بين الأسئلة مثل الاختبار الحقيقي.</p>
-          <label for="studentName">اسمك (يظهر في الشهادة)</label>
-          <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
           <span class="class-label" id="classLabel">اختر فصلك (تظهر معلمتك في الشهادة)</span>
           <div class="class-switch" role="group" aria-labelledby="classLabel">
             <button type="button" data-class-option="boys-a" aria-pressed="true">رابع بنين (أ)<small>العنود الشمري</small></button>
@@ -1450,15 +1464,55 @@ function showView(name){
   });
   window.scrollTo({top:0,behavior:"auto"});
 }
-function startTraining(chNum,subject){
+/* اسم الطالب: يُكتب مرة واحدة في أعلى الصفحة ويُستخدم في كل الشهادات */
+function currentStudentName(){return ($("studentName").value||"").trim();}
+function refreshNameHint(){
+  var name=currentStudentName();
+  $("nameHint").innerHTML=name
+    ?"أهلاً بك يا <b>"+escapeHTML(name)+"</b>! سيظهر هذا الاسم تلقائياً في شهادات الرياضيات ولغتي الجميلة والعلوم."
+    :"اكتبه مرة واحدة هنا في البداية، وسيظهر تلقائياً في شهادات الرياضيات ولغتي الجميلة والعلوم في النهاية دون أن تعيد كتابته.";
+}
+/* تذكير لطيف قبل البدء دون اسم، مع إمكانية المتابعة بدون اسم */
+function remindName(proceed){
+  var root=$("modalRoot");
+  root.innerHTML="<div class='modal-bg'><div class='modal' role='dialog' aria-modal='true' aria-label='اكتب اسمك ليظهر في شهادتك'>"+
+    "<h3>قبل أن تبدأ 🏆</h3>"+
+    "<p>اكتب اسمك ليظهر في شهادتك في النهاية. يمكنك أيضاً المتابعة بدون اسم واللعب مباشرة.</p>"+
+    "<div class='preview-name' style='margin:0 0 16px'><label for='remindStudentName'>اسمك</label>"+
+    "<input id='remindStudentName' type='text' value='' placeholder='مثال: سارة محمد' autocomplete='name' maxlength='60' enterkeyhint='done'></div>"+
+    "<div class='row'><button class='btn btn-teal' id='remindSaveBtn'>حفظ الاسم والبدء</button>"+
+    "<button class='btn btn-soft' id='remindSkipBtn'>البدء بدون اسم</button></div>"+
+    "</div></div>";
+  var input=$("remindStudentName");
+  function saveAndStart(){
+    var name=(input.value||"").trim();
+    if(name){$("studentName").value=name;refreshNameHint();}
+    closeModal();proceed();
+  }
+  $("remindSaveBtn").addEventListener("click",saveAndStart);
+  $("remindSkipBtn").addEventListener("click",function(){closeModal();proceed();});
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveAndStart();}});
+  root.querySelector(".modal-bg").addEventListener("click",function(e){
+    if(e.target===this)closeModal();
+  });
+  input.focus({preventScroll:true});
+}
+function guardName(confirmed,restart){
+  if(confirmed||currentStudentName())return false;
+  remindName(restart);
+  return true;
+}
+function startTraining(chNum,subject,confirmed){
   subject=subject||"math";
+  if(guardName(confirmed,function(){startTraining(chNum,subject,true);}))return;
   var qs=prepareQuestions(gradedOrder(bankOf(subject).filter(function(q){return q.ch===chNum;})));
   S={mode:"train",subject:subject,chapter:chNum,title:"تدريب متدرج (سهل ← صعب): "+groupOf(subject,chNum).title+subjectSuffix(subject),qs:qs,answers:new Array(qs.length).fill(null),
      flags:new Array(qs.length).fill(false),cur:0,locked:new Array(qs.length).fill(false),timer:null};
   openQuiz();
 }
-function startExam(subject){
+function startExam(subject,confirmed){
   subject=subject||"math";
+  if(guardName(confirmed,function(){startExam(subject,true);}))return;
   var picked=[];
   if(subject!=="math"){
     /* 30 سؤالاً متدرجة موزعة بالتساوي على المجموعات الثلاث (10 لكل مجموعة):
@@ -1494,8 +1548,9 @@ function startExam(subject){
      seconds:45*60,timer:null};
   openQuiz();startTimer();
 }
-function startQuick(subject){
+function startQuick(subject,confirmed){
   subject=subject||"math";
+  if(guardName(confirmed,function(){startQuick(subject,true);}))return;
   /* متدرج أيضاً: 4 سهلة ثم 3 متوسطة ثم 3 صعبة */
   var picked=shuffle(pickBalanced(1,4,subject)).concat(shuffle(pickBalanced(2,3,subject)),shuffle(pickBalanced(3,3,subject)));
   var qs=prepareQuestions(picked);
@@ -1813,7 +1868,7 @@ function openCertPreview(subject){
       :(subject==="science"
         ?"لكل وحدة من وحدات العلوم الثلاث شهادتها باسمها عند إنهاء تدريبها، وللاختبار النهائي شهادته عند إنهاء محاكي العلوم المركزي. "
         :"لكل فصل من الفصول الستة شهادته باسمه عند إنهاء تدريبه، وللاختبار النهائي شهادته عند إنهاء المحاكي المركزي. "))+
-    "سطر اسم الطالب فارغ في البداية؛ اكتب الاسم في خانة «اسم الطالب» بالأعلى ليظهر على الشهادة مباشرة.</p>"+
+    "سطر اسم الطالب فارغ في بداية المعاينة؛ اكتب الاسم في خانة «اسم الطالب» أعلاه ليظهر على الشهادة مباشرة. أما شهادتك الحقيقية بعد اللعب فتأخذ اسمك من خانة «اكتب اسمك ليظهر في شهادتك» في أعلى الصفحة.</p>"+
     "<div class='row' style='margin-top:14px'><button class='btn btn-teal' id='closePreviewBtn'>إغلاق والعودة</button></div>"+
     "</div></div>";
   var box=$("certPreviewBox");
@@ -1868,7 +1923,7 @@ function finishQuiz(timeUp){
   var right=S.qs.filter(function(q,i){return S.answers[i]===q.a;}).length;
   var pct=Math.round(right/total*100);
   var g=gradeOf(pct,S.subject);
-  var name=($("studentName").value||"").trim()||(S.subject==="lughati"?"بطل لغتي الجميلة":(S.subject==="science"?"بطل العلوم":"بطل الرياضيات"));
+  var name=currentStudentName()||(S.subject==="lughati"?"بطل لغتي الجميلة":(S.subject==="science"?"بطل العلوم":"بطل الرياضيات"));
   var modeName=S.mode==="exam"?"الاختبار النهائي (المحاكي المركزي)"+subjectSuffix(S.subject)
     :(S.mode==="quick"?"تحدّي السرعة"+subjectSuffix(S.subject)
     :(S.subject!=="math"
@@ -2026,6 +2081,7 @@ function confetti(){
 }
 
 /* ================= الربط والبدء ================= */
+$("studentName").addEventListener("input",refreshNameHint);
 $("startExamBtn").addEventListener("click",function(){startExam("math");});
 $("previewCertBtn").addEventListener("click",function(){openCertPreview("math");});
 $("startLughatiExamBtn").addEventListener("click",function(){startExam("lughati");});

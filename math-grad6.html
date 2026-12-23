@@ -69,6 +69,25 @@ input{font-family:inherit;min-height:44px}
 .hero-card label{display:block;font-weight:800;margin:14px 0 6px;font-size:.95rem}
 .hero-card input{width:100%;border:2px solid #d8e6ea;border-radius:12px;padding:9px 14px;
   font-size:1rem;background:#f4f9fa;color:#12303c}
+.name-bar{background:rgba(255,255,255,.97);color:#12303c;border-radius:22px;
+  padding:18px 20px;margin-bottom:24px;box-shadow:0 18px 40px rgba(0,0,0,.22);
+  display:grid;grid-template-columns:minmax(220px,.9fr) 1.4fr;gap:8px 22px;align-items:center}
+.name-bar label{font-family:"Baloo Bhaijaan 2","Almarai",sans-serif;font-weight:800;
+  font-size:clamp(1.25rem,3.4vw,1.6rem);line-height:1.4}
+.name-bar .name-hint{grid-column:1;color:#5b7682;font-size:.93rem;margin:0}
+.name-bar input{grid-column:2;grid-row:1/span 2;width:100%;border:3px solid #ffb703;
+  border-radius:14px;padding:12px 16px;font-size:1.15rem;font-weight:700;
+  background:#fffdf4;color:#12303c}
+.name-bar input::placeholder{color:#8aa0aa;font-weight:400}
+.name-bar.attention{outline:4px solid var(--amber);outline-offset:3px}
+.name-status{font-weight:800;color:#147a50}
+.name-note{color:#5b7682;font-size:.92rem;margin:10px 0 0}
+.lughati-panel .name-note{color:#e9e4ff}
+.science-panel .name-note{color:#e2f5ec}
+@media (max-width:820px){
+  .name-bar{grid-template-columns:1fr}
+  .name-bar .name-hint,.name-bar input{grid-column:1;grid-row:auto}
+}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
   padding:11px 22px;font-weight:800;font-size:1rem;transition:transform .15s,box-shadow .15s;text-decoration:none}
 .btn:active{transform:scale(.98)}
@@ -387,6 +406,11 @@ details.rules li{margin:3px 0}
       <span class="chip" style="top:44%;inset-inline-end:44%;animation-delay:1.6s;font-size:1.5rem">٪</span>
     </div>
     <div class="wrap">
+      <div class="name-bar" id="nameBar">
+        <label for="studentName">اكتب اسمك ليظهر في شهادتك 🏆</label>
+        <p class="name-hint">اسم واحد يكفي لكل الشهادات: الرياضيات ولغتي والعلوم. <span class="name-status" id="nameStatus" aria-live="polite"></span></p>
+        <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
+      </div>
       <div class="hero-grid">
         <div>
           <span class="eyebrow">الصف السادس الابتدائي · الفصل الدراسي الأول · رياضيات ولغتي وعلوم</span>
@@ -407,8 +431,6 @@ details.rules li{margin:3px 0}
         <div class="hero-card">
           <h2>ابدأ المحاكي المركزي</h2>
           <p>30 سؤالاً موزّعة بالتساوي على الفصول الخمسة ومتدرجة في الصعوبة: تبدأ بالسهل ثم المتوسط ثم الصعب، بمؤقّت ولوحة تنقّل بين الأسئلة مثل الاختبار الحقيقي.</p>
-          <label for="studentName">اسمك (يظهر في الشهادة)</label>
-          <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
           <button class="btn btn-coral" id="startExamBtn">ابدأ المحاكي الآن</button>
           <button class="btn btn-ghost" id="previewCertBtn">معاينة الشهادة 🏆</button>
           <button class="btn btn-ghost" id="goTrainBtn">أو تدرّب على فصل أولاً</button>
@@ -471,12 +493,7 @@ details.rules li{margin:3px 0}
         <div class="hstat"><b>30</b><span>سؤالاً في المحاكي</span></div>
         <div class="hstat"><b>45</b><span>دقيقة للمحاكي</span></div>
       </div>
-      <div class="lughati-row">
-        <div class="lughati-name">
-          <label for="lughatiName">اسمك (يظهر في شهادة لغتي)</label>
-          <input id="lughatiName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
-        </div>
-      </div>
+      <p class="name-note">شهادتك ستظهر بالاسم الذي كتبته في أعلى الصفحة، دون الحاجة لكتابة الاسم مرة أخرى.</p>
       <div class="lughati-actions">
         <button class="btn btn-light" id="lughatiExamBtn">ابدأ محاكي لغتي المركزي</button>
         <button class="btn btn-outline-light" id="lughatiQuickBtn">تحدّي سرعة لغتي — 10 أسئلة</button>
@@ -503,12 +520,7 @@ details.rules li{margin:3px 0}
         <div class="hstat"><b>30</b><span>سؤالاً في المحاكي</span></div>
         <div class="hstat"><b>45</b><span>دقيقة للمحاكي</span></div>
       </div>
-      <div class="lughati-row">
-        <div class="lughati-name">
-          <label for="scienceName">اسمك (يظهر في شهادة العلوم)</label>
-          <input id="scienceName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
-        </div>
-      </div>
+      <p class="name-note">شهادتك ستظهر بالاسم الذي كتبته في أعلى الصفحة، دون الحاجة لكتابة الاسم مرة أخرى.</p>
       <div class="lughati-actions">
         <button class="btn btn-light" id="scienceExamBtn">ابدأ محاكي العلوم المركزي</button>
         <button class="btn btn-outline-light" id="scienceQuickBtn">تحدّي سرعة العلوم — 10 أسئلة</button>
@@ -1449,8 +1461,8 @@ function fmtText(s){
 }
 var SUBJECT_INFO={
   math:{name:"الرياضيات",course:"رياضيات الصف السادس الابتدائي",unit:"الفصل",units:"الفصول",unitsCount:"الخمسة",bare:"فصل",hero:"بطل الرياضيات",teacher:"هيفاء الشمري",teacherRole:"معلمة الرياضيات",examTitle:"المحاكي المركزي المتدرج",quickTitle:"تحدّي السرعة المتدرج",nameInput:"studentName"},
-  lughati:{name:"لغتي الجميلة",course:"لغتي الجميلة للصف السادس الابتدائي",unit:"المحور",units:"المحاور",unitsCount:"الثلاثة",bare:"محور",hero:"بطل لغتي",teacher:"ريم المنتشري",teacherRole:"معلمة لغتي الجميلة",examTitle:"محاكي لغتي المركزي المتدرج",quickTitle:"تحدّي سرعة لغتي المتدرج",nameInput:"lughatiName"},
-  science:{name:"العلوم",course:"علوم الصف السادس الابتدائي",unit:"الوحدة",units:"الوحدات",unitsCount:"الثلاث",bare:"وحدة",hero:"بطل العلوم",teacher:"طيف العنزي",teacherRole:"معلمة العلوم",examTitle:"محاكي العلوم المركزي المتدرج",quickTitle:"تحدّي سرعة العلوم المتدرج",nameInput:"scienceName"}
+  lughati:{name:"لغتي الجميلة",course:"لغتي الجميلة للصف السادس الابتدائي",unit:"المحور",units:"المحاور",unitsCount:"الثلاثة",bare:"محور",hero:"بطل لغتي",teacher:"ريم المنتشري",teacherRole:"معلمة لغتي الجميلة",examTitle:"محاكي لغتي المركزي المتدرج",quickTitle:"تحدّي سرعة لغتي المتدرج",nameInput:"studentName"},
+  science:{name:"العلوم",course:"علوم الصف السادس الابتدائي",unit:"الوحدة",units:"الوحدات",unitsCount:"الثلاث",bare:"وحدة",hero:"بطل العلوم",teacher:"طيف العنزي",teacherRole:"معلمة العلوم",examTitle:"محاكي العلوم المركزي المتدرج",quickTitle:"تحدّي سرعة العلوم المتدرج",nameInput:"studentName"}
 };
 function normSubject(subject){return SUBJECT_INFO[subject]?subject:"math";}
 function subjectInfo(subject){return SUBJECT_INFO[normSubject(subject)];}
@@ -1605,8 +1617,39 @@ function showView(name){
   });
   window.scrollTo({top:0,behavior:"auto"});
 }
+/* اسم الطالب: يُكتب مرة واحدة في أعلى الصفحة ويبقى في حقلِه طوال الجلسة
+   أثناء التنقل بين المواد والأوضاع، ويُستخدم في كل الشهادات الحقيقية.
+   معاينات الشهادات مستقلة وتبقى تفتح واسم الطالب فيها فارغاً. */
+var nameReminderAccepted=false;
+function studentNameValue(){return ($("studentName").value||"").trim();}
+/* تذكير لطيف قبل البدء دون اسم، مع خيار البدء مباشرة حتى لا يتعطّل اللعب.
+   يعيد true إن عُرض التذكير وأُجّل البدء. */
+function guardStudentName(retry){
+  if(studentNameValue()||nameReminderAccepted)return false;
+  showModal("قبل أن تبدأ 🏆",
+    "لم تكتب اسمك بعد. اكتبه في أعلى الصفحة ليظهر في شهادتك في النهاية، أو ابدأ اللعب الآن وأكمل اسمك لاحقاً من الصفحة الرئيسية.",
+    [
+      {label:"اكتب اسمي الآن",cls:"btn-teal",fn:function(){
+        closeModal();
+        showView("homeView");
+        var bar=$("nameBar");
+        bar.classList.add("attention");
+        bar.scrollIntoView({behavior:"smooth",block:"center"});
+        setTimeout(function(){$("studentName").focus({preventScroll:true});},350);
+      }},
+      {label:"ابدأ الآن بدون اسم",cls:"btn-soft",fn:function(){
+        nameReminderAccepted=true;
+        closeModal();
+        retry();
+      }}
+    ]);
+  var firstBtn=document.querySelector("#modalRoot .modal .row .btn");
+  if(firstBtn)firstBtn.focus({preventScroll:true});
+  return true;
+}
 function startTraining(chNum,subject){
   subject=normSubject(subject);
+  if(guardStudentName(function(){startTraining(chNum,subject);}))return;
   var qs=prepareQuestions(gradedOrder(subjectBank(subject).filter(function(q){return q.ch===chNum;})));
   S={subject:subject,mode:"train",chapter:chNum,
      title:"تدريب متدرج (سهل ← صعب): "+chapterOf(chNum,subject).title,qs:qs,
@@ -1616,6 +1659,7 @@ function startTraining(chNum,subject){
 }
 function startExam(subject){
   subject=normSubject(subject);
+  if(guardStudentName(function(){startExam(subject);}))return;
   /* 30 سؤالاً متدرجة: 10 سهلة ثم 10 متوسطة ثم 10 صعبة،
      موزّعة بالتساوي على الفصول أو المحاور في كل مستوى
      (الرياضيات: سؤالان من كل فصل، لغتي والعلوم: 4+3+3 بالتناوب فيكون المجموع 10 لكل محور/وحدة) */
@@ -1640,6 +1684,7 @@ function startExam(subject){
 }
 function startQuick(subject){
   subject=normSubject(subject);
+  if(guardStudentName(function(){startQuick(subject);}))return;
   /* متدرج أيضاً: 4 سهلة ثم 3 متوسطة ثم 3 صعبة */
   var picked=shuffle(pickBalanced(1,4,subject)).concat(
     shuffle(pickBalanced(2,3,subject)),shuffle(pickBalanced(3,3,subject)));
@@ -2114,13 +2159,10 @@ $("lughatiPreviewBtn").addEventListener("click",function(){openCertPreview("lugh
 $("scienceExamBtn").addEventListener("click",function(){startExam("science");});
 $("scienceQuickBtn").addEventListener("click",function(){startQuick("science");});
 $("sciencePreviewBtn").addEventListener("click",function(){openCertPreview("science");});
-["studentName","lughatiName","scienceName"].forEach(function(id){
-  $(id).addEventListener("input",function(){
-    var v=this.value;
-    ["studentName","lughatiName","scienceName"].forEach(function(other){
-      if(other!==id)$(other).value=v;
-    });
-  });
+$("studentName").addEventListener("input",function(){
+  var name=studentNameValue();
+  $("nameStatus").textContent=name?("✓ سيظهر «"+name+"» في شهاداتك."):"";
+  if(name)$("nameBar").classList.remove("attention");
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&$("modalRoot").innerHTML)closeModal();

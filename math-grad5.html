@@ -69,6 +69,22 @@ input{font-family:inherit;min-height:44px}
 .hero-card label{display:block;font-weight:800;margin:14px 0 6px;font-size:.95rem}
 .hero-card input{width:100%;border:2px solid #d8e6ea;border-radius:12px;padding:9px 14px;
   font-size:1rem;background:#f4f9fa;color:#12303c}
+/* شريط اسم الطالب: حقل واحد في أعلى الصفحة يغذّي شهادات المواد الثلاث */
+.name-bar{background:rgba(255,255,255,.97);color:#12303c;border-radius:22px;padding:18px 22px;
+  box-shadow:0 18px 40px rgba(0,0,0,.22);margin-bottom:24px;
+  display:grid;grid-template-columns:1fr minmax(260px,.9fr);gap:8px 26px;align-items:center}
+.name-bar label{display:block;font-family:"Baloo Bhaijaan 2","Almarai",sans-serif;font-weight:800;
+  font-size:clamp(1.25rem,3.4vw,1.55rem);line-height:1.4}
+.name-bar .name-hint{margin:2px 0 0;color:#5b7682;font-size:.95rem}
+.name-bar input{width:100%;border:3px solid #0b7a7d;border-radius:14px;padding:12px 16px;
+  font-size:1.15rem;font-weight:700;background:#f4f9fa;color:#12303c}
+.name-bar input:focus{outline:3px solid var(--amber);outline-offset:1px}
+.name-bar .name-echo{margin:6px 2px 0;color:#075e66;font-weight:800;font-size:.95rem;min-height:1.6em}
+.name-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface2);
+  border:1px dashed var(--line);border-radius:14px;padding:10px 16px;font-weight:700}
+.name-note .name-echo-text{color:var(--teal-d);font-weight:800}
+.name-note .btn{margin-inline-start:auto;padding:7px 16px;font-size:.92rem}
+@media (max-width:820px){.name-bar{grid-template-columns:1fr;padding:16px 18px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
   padding:11px 22px;font-weight:800;font-size:1rem;transition:transform .15s,box-shadow .15s;text-decoration:none}
 .btn:active{transform:scale(.98)}
@@ -413,6 +429,16 @@ details.rules li{margin:3px 0}
       <span class="chip" style="top:44%;inset-inline-end:44%;animation-delay:1.6s;font-size:1.5rem">٪</span>
     </div>
     <div class="wrap">
+      <div class="name-bar">
+        <div>
+          <label for="studentName">اكتب اسمك ليظهر في شهادتك ✏️</label>
+          <p class="name-hint">اكتبه مرة واحدة فقط هنا، وسيظهر تلقائياً في شهاداتك في الرياضيات ولغتي والعلوم عند إنهاء أي تدريب أو اختبار.</p>
+        </div>
+        <div>
+          <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
+          <p class="name-echo" id="nameEcho" aria-live="polite"></p>
+        </div>
+      </div>
       <div class="hero-grid">
         <div>
           <span class="eyebrow">الصف الخامس الابتدائي · الفصل الدراسي الأول · رياضيات ولغتي وعلوم</span>
@@ -435,9 +461,7 @@ details.rules li{margin:3px 0}
         </div>
         <div class="hero-card">
           <h2>ابدأ المحاكي المركزي</h2>
-          <p>30 سؤالاً موزّعة بالتساوي على الفصول الستة (5 أسئلة لكل فصل) ومتدرجة في الصعوبة: تبدأ بالسهل ثم المتوسط ثم الصعب، بمؤقّت ولوحة تنقّل بين الأسئلة مثل الاختبار الحقيقي.</p>
-          <label for="studentName">اسمك (يظهر في الشهادة)</label>
-          <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
+          <p>30 سؤالاً موزّعة بالتساوي على الفصول الستة (5 أسئلة لكل فصل) ومتدرجة في الصعوبة: تبدأ بالسهل ثم المتوسط ثم الصعب، بمؤقّت ولوحة تنقّل بين الأسئلة مثل الاختبار الحقيقي، وشهادة الاختبار النهائي باسمك الذي كتبته في الأعلى.</p>
           <button class="btn btn-coral" id="startExamBtn">ابدأ المحاكي الآن</button>
           <button class="btn btn-ghost" id="previewCertBtn">معاينة الشهادة 🏆</button>
           <button class="btn btn-ghost" id="goTrainBtn">أو تدرّب على فصل أولاً</button>
@@ -501,8 +525,10 @@ details.rules li{margin:3px 0}
     </div>
 
     <div class="ar-controls">
-      <label for="arStudentName">اسمك (يظهر في شهادة لغتي)</label>
-      <input id="arStudentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
+      <div class="name-note">
+        <span>🏆 شهادة لغتي ستُكتب باسم: <span class="name-echo-text">لم يُكتب الاسم بعد</span></span>
+        <button type="button" class="btn btn-soft" data-go-name>اكتب اسمك في الأعلى</button>
+      </div>
       <p class="cert-switch-label" style="margin-top:16px">اختر فصلك — تُكتب شهادة لغتي باسم معلمة فصلك</p>
       <div class="class-switch" role="group" aria-label="اختيار فصل لغتي">
         <button type="button" data-ar-class="boys" aria-pressed="true">خامس بنين<small>معلمة لغتي: ريم المنتشري</small></button>
@@ -569,8 +595,10 @@ details.rules li{margin:3px 0}
     </div>
 
     <div class="ar-controls">
-      <label for="scStudentName">اسمك (يظهر في شهادة العلوم)</label>
-      <input id="scStudentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name">
+      <div class="name-note">
+        <span>🏆 شهادة العلوم ستُكتب باسم: <span class="name-echo-text">لم يُكتب الاسم بعد</span></span>
+        <button type="button" class="btn btn-soft" data-go-name>اكتب اسمك في الأعلى</button>
+      </div>
       <p class="cert-switch-label" style="margin-top:16px">اختر فصلك — يظهر في سطر الصف بشهادة العلوم، ومعلمة العلوم للفصلين: طيف العنزي</p>
       <div class="class-switch" role="group" aria-label="اختيار فصل العلوم">
         <button type="button" data-sc-class="boys" aria-pressed="true">خامس بنين<small>معلمة العلوم: طيف العنزي</small></button>
@@ -1567,6 +1595,39 @@ function renderScChapters(){
   });
 }
 
+/* ================= اسم الطالب =================
+   حقل واحد في أعلى الصفحة يغذّي كل الشهادات الحقيقية للمواد الثلاث،
+   ويبقى الاسم أثناء التنقل بين الألعاب والأوضاع في نفس الجلسة.
+   معاينات الشهادات مستقلة وتبقى تفتح واسم الطالب فيها فارغاً. */
+var studentNameState="";
+var nameReminderShown=false;
+function studentNameValue(){
+  studentNameState=($("studentName").value||"").trim();
+  return studentNameState;
+}
+function syncNameEcho(){
+  var n=studentNameValue();
+  $("nameEcho").textContent=n?("أهلاً يا "+n+"! 🏆 شهاداتك في المواد الثلاث ستُكتب باسمك."):"";
+  document.querySelectorAll(".name-echo-text").forEach(function(el){
+    el.textContent=n||"لم يُكتب الاسم بعد";
+  });
+}
+function goToNameField(){
+  showView("homeView");
+  var inp=$("studentName");
+  inp.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(function(){inp.focus({preventScroll:true});},450);
+}
+/* تذكير لطيف قبل البدء دون اسم، مرة واحدة في الجلسة، دون تعطيل اللعب */
+function guardNameThen(startFn){
+  if(studentNameValue()||nameReminderShown){startFn();return;}
+  nameReminderShown=true;
+  showModal("قبل أن تبدأ ✏️",
+    "لم تكتب اسمك بعد. اكتبه الآن في أعلى الصفحة ليظهر في شهادتك في النهاية، أو ابدأ اللعب الآن دون اسم — الخيار لك.",
+    [{label:"اكتب اسمي الآن",cls:"btn-teal",fn:function(){closeModal();goToNameField();}},
+     {label:"ابدأ اللعب الآن",cls:"btn-coral",fn:function(){closeModal();startFn();}}]);
+}
+
 /* ================= محرك الاختبار والتدريب ================= */
 var S=null; /* حالة الجلسة */
 var DIFF={1:"سهل",2:"متوسط",3:"صعب"};
@@ -1609,6 +1670,9 @@ function showView(name){
   window.scrollTo({top:0,behavior:"auto"});
 }
 function startTraining(chNum,subject){
+  guardNameThen(function(){startTrainingNow(chNum,subject);});
+}
+function startTrainingNow(chNum,subject){
   subject=subject||"math";
   var qs=prepareQuestions(gradedOrder(bankOf(subject).filter(function(q){return q.ch===chNum;})));
   S={subject:subject,mode:"train",chapter:chNum,title:"تدريب متدرج (سهل ← صعب) — "+subjShort(subject)+": "+axisOf(subject,chNum).title,qs:qs,answers:new Array(qs.length).fill(null),
@@ -1616,6 +1680,9 @@ function startTraining(chNum,subject){
   openQuiz();
 }
 function startExam(subject){
+  guardNameThen(function(){startExamNow(subject);});
+}
+function startExamNow(subject){
   subject=subject||"math";
   /* 30 سؤالاً متدرجة: 10 سهلة ثم 10 متوسطة ثم 10 صعبة،
      موزعة بالتساوي على الفصول الستة (5 أسئلة لكل فصل):
@@ -1643,6 +1710,9 @@ function startExam(subject){
   openQuiz();startTimer();
 }
 function startQuick(subject){
+  guardNameThen(function(){startQuickNow(subject);});
+}
+function startQuickNow(subject){
   subject=subject||"math";
   /* متدرج أيضاً: 4 سهلة ثم 3 متوسطة ثم 3 صعبة */
   var picked=shuffle(pickBalanced(1,4,subject)).concat(shuffle(pickBalanced(2,3,subject)),shuffle(pickBalanced(3,3,subject)));
@@ -1988,7 +2058,7 @@ function finishQuiz(timeUp){
   var arabic=S.subject==="arabic";
   var science=S.subject==="science";
   var g=gradeOf(pct,S.subject);
-  var name=((arabic?$("arStudentName"):(science?$("scStudentName"):$("studentName"))).value||"").trim()
+  var name=studentNameValue()
     ||(arabic?"بطل لغتي الجميلة":(science?"بطل العلوم":"بطل الرياضيات"));
   var modeName=S.mode==="exam"?"الاختبار النهائي (المحاكي المركزي)"+(S.subject==="math"?"":" في "+subjFull(S.subject))
     :(S.mode==="quick"?"تحدّي السرعة"+(S.subject==="math"?"":" في "+subjFull(S.subject))
@@ -2203,6 +2273,11 @@ $("goArAxesBtn").addEventListener("click",function(){
 $("goScChaptersBtn").addEventListener("click",function(){
   $("scChaptersHead").scrollIntoView({behavior:"smooth",block:"start"});
 });
+$("studentName").addEventListener("input",syncNameEcho);
+document.querySelectorAll("[data-go-name]").forEach(function(b){
+  b.addEventListener("click",goToNameField);
+});
+syncNameEcho();
 renderChapters();
 renderArAxes();
 renderScChapters();
