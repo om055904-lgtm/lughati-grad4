@@ -41,6 +41,7 @@ input{font-family:inherit;min-height:44px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-weight:800}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .35em}
 .frac>span:last-child{padding:0 .35em}
+.m sup,sup{font-size:.72em;line-height:0}
 
 /* ---------- hero ---------- */
 .hero{
@@ -434,7 +435,7 @@ details.rules li{margin:3px 0}
           <h2>اختر المادة</h2>
           <p>اضغط على المادة التي تريد التدرب عليها، وستظهر لعبتها وحدها في الأسفل.</p>
           <div class="subject-picker" role="group" aria-label="اختيار المادة">
-            <button type="button" class="subject-btn" data-subject-select="math" aria-pressed="true"><span class="sb-ic" aria-hidden="true">÷</span>الرياضيات<small>5 فصول · 150 سؤالاً</small></button>
+            <button type="button" class="subject-btn" data-subject-select="math" aria-pressed="true"><span class="sb-ic" aria-hidden="true">÷</span>الرياضيات<small>٥ فصول · ١٥٠ سؤالاً</small></button>
             <button type="button" class="subject-btn" data-subject-select="lughati" aria-pressed="false"><span class="sb-ic" aria-hidden="true">ض</span>لغتي الخالدة<small>3 محاور · 90 سؤالاً</small></button>
             <button type="button" class="subject-btn" data-subject-select="science" aria-pressed="false"><span class="sb-ic" aria-hidden="true">⚛</span>العلوم<small>6 فصول · 180 سؤالاً</small></button>
           </div>
@@ -449,12 +450,12 @@ details.rules li{margin:3px 0}
     <div class="sec-head"><h2>لعبة الرياضيات التفاعلية ➗</h2><p>الصف الثاني المتوسط — الفصل الدراسي الأول: الأعداد النسبية، الأعداد الحقيقية وفيثاغورس، التناسب والتشابه، النسبة المئوية، الهندسة والاستدلال المكاني.</p></div>
     <section class="lughati-panel math-panel" aria-label="بدء لعبة الرياضيات">
       <h3>جاهز تتحدّى الرياضيات؟</h3>
-      <p>بنك من 150 سؤالاً بأفكار الاختبارات المركزية في الفصول الخمسة، مرتّبة متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة، وشهادة باسم كل فصل عند إنهائه، وشهادة للاختبار النهائي.</p>
+      <p>بنك من ١٥٠ سؤالاً بأفكار الاختبارات المركزية في الفصول الخمسة، مرتّبة متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة، وشهادة باسم كل فصل عند إنهائه، وشهادة للاختبار النهائي.</p>
       <div class="hero-stats">
-        <div class="hstat"><b>5</b><span>فصول كاملة</span></div>
-        <div class="hstat"><b>150</b><span>سؤالاً من أفكار المركزي</span></div>
-        <div class="hstat"><b>30</b><span>سؤالاً في المحاكي</span></div>
-        <div class="hstat"><b>45</b><span>دقيقة للمحاكي</span></div>
+        <div class="hstat"><b>٥</b><span>فصول كاملة</span></div>
+        <div class="hstat"><b>١٥٠</b><span>سؤالاً من أفكار المركزي</span></div>
+        <div class="hstat"><b>٣٠</b><span>سؤالاً في المحاكي</span></div>
+        <div class="hstat"><b>٤٥</b><span>دقيقة للمحاكي</span></div>
       </div>
       <div class="lughati-actions">
         <button class="btn btn-light" id="startExamBtn">ابدأ محاكي الرياضيات المركزي</button>
@@ -469,8 +470,8 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
         </div>
         <h3>المحاكي المركزي</h3>
-        <p>اختبار كامل متدرج الصعوبة: أول 10 أسئلة سهلة، ثم 10 متوسطة، ثم 10 صعبة، موزّعة على الفصول الخمسة في كل مستوى. بمؤقّت ولوحة أسئلة وتعليم للمراجعة، ثم نتيجة مفصّلة حسب الفصل والمستوى، وشهادة الاختبار النهائي باسمك.</p>
-        <div class="meta"><span class="pill">30 سؤالاً</span><span class="pill">45 دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
+        <p>اختبار كامل متدرج الصعوبة: أول ١٠ أسئلة سهلة، ثم ١٠ متوسطة، ثم ١٠ صعبة، موزّعة على الفصول الخمسة في كل مستوى. بمؤقّت ولوحة أسئلة وتعليم للمراجعة، ثم نتيجة مفصّلة حسب الفصل والمستوى، وشهادة الاختبار النهائي باسمك.</p>
+        <div class="meta"><span class="pill">٣٠ سؤالاً</span><span class="pill">٤٥ دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
         <button class="btn btn-teal mode-exam">ابدأ المحاكي</button>
       </article>
       <article class="mode">
@@ -478,8 +479,8 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
         </div>
         <h3>تحدّي السرعة</h3>
-        <p>10 أسئلة من المنهج كله في 8 دقائق، متدرجة أيضاً: 4 سهلة ثم 3 متوسطة ثم 3 صعبة. مثالي لمراجعة سريعة قبل الاختبار أو تحدّي بين الأصدقاء.</p>
-        <div class="meta"><span class="pill">10 أسئلة</span><span class="pill">8 دقائق</span><span class="pill">من السهل إلى الصعب</span></div>
+        <p>١٠ أسئلة من المنهج كله في ٨ دقائق، متدرجة أيضاً: ٤ سهلة ثم ٣ متوسطة ثم ٣ صعبة. مثالي لمراجعة سريعة قبل الاختبار أو تحدّي بين الأصدقاء.</p>
+        <div class="meta"><span class="pill">١٠ أسئلة</span><span class="pill">٨ دقائق</span><span class="pill">من السهل إلى الصعب</span></div>
         <button class="btn btn-amber" id="startQuickBtn">ابدأ التحدّي</button>
       </article>
       <article class="mode">
@@ -487,8 +488,8 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
         </div>
         <h3>التدريب الفصلي</h3>
-        <p>30 سؤالاً لكل فصل مرتّبة من السهل إلى المتوسط إلى الصعب، مع تصحيح فوري وتعليل بعد كل سؤال، وقواعد مختصرة تفتحها قبل أن تبدأ، وشهادة باسم الفصل عند إنهائه.</p>
-        <div class="meta"><span class="pill">30 سؤالاً / فصل</span><span class="pill">تصحيح فوري</span><span class="pill">بدون مؤقّت</span></div>
+        <p>٣٠ سؤالاً لكل فصل مرتّبة من السهل إلى المتوسط إلى الصعب، مع تصحيح فوري وتعليل بعد كل سؤال، وقواعد مختصرة تفتحها قبل أن تبدأ، وشهادة باسم الفصل عند إنهائه.</p>
+        <div class="meta"><span class="pill">٣٠ سؤالاً / فصل</span><span class="pill">تصحيح فوري</span><span class="pill">بدون مؤقّت</span></div>
         <button class="btn btn-soft" id="goTrainBtn2">اختر فصلاً</button>
       </article>
     </div>
@@ -558,9 +559,9 @@ details.rules li{margin:3px 0}
     <div class="central-grid">
       <article class="central-card">
         <h3><span class="dot" style="background:#0b7a7d"></span>رياضيات الثاني المتوسط</h3>
-        <p class="sub">أوراق اختبار 1447هـ وتدريبي محاكٍ — PDF مباشرة</p>
+        <p class="sub">أوراق اختبار ١٤٤٧هـ وتدريبي محاكٍ — PDF مباشرة</p>
         <div class="central-links">
-          <a href="https://estaed.com/wp-content/uploads/2026/11/math-intermediate2-final-exam-term1-1447-albaha.pdf" target="_blank" rel="noopener noreferrer">الباحة<span class="tag">ورقة الاختبار 1447هـ</span><span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://estaed.com/wp-content/uploads/2026/11/math-intermediate2-final-exam-term1-1447-albaha.pdf" target="_blank" rel="noopener noreferrer">الباحة<span class="tag">ورقة الاختبار ١٤٤٧هـ</span><span class="ext" aria-hidden="true">↗</span></a>
           <a href="https://almanahj.com/download_grade_sa/8/05a652839fecceeab2375d6361657be3/1767615131.pdf?v=1" target="_blank" rel="noopener noreferrer">جازان<span class="tag">الاختبار المركزي</span><span class="ext" aria-hidden="true">↗</span></a>
           <a href="https://almanahj.com/download_grade_sa/8/ada903770b59d77ba87e0c26ab51ea0e/1768841768.pdf?v=1" target="_blank" rel="noopener noreferrer">حائل<span class="tag">مركزي المدارس المدمجة</span><span class="ext" aria-hidden="true">↗</span></a>
           <a href="https://www.nmadhji.net/wp-content/uploads/2026/12/اختبار_مركزي_رياضيات_ثاني_متوسط_1448-موقع-نماذجي.pdf" target="_blank" rel="noopener noreferrer">نموذج مركزي تدريبي<span class="tag">ورقة الاختبار PDF</span><span class="ext" aria-hidden="true">↗</span></a>
@@ -597,7 +598,7 @@ details.rules li{margin:3px 0}
         <li><b>راجع أخطاءك:</b> بعد النتيجة ستجد تحليلاً لكل فصل ومراجعة كاملة مع تعليل كل إجابة.</li>
       </ol>
     </div>
-    <p class="foot">بنوك أسئلة بأفكار نماذج وتجميعات الاختبارات المركزية والفترية المنشورة للصف الثاني المتوسط — الفصل الدراسي الأول، بأسلوبها نفسه مع إعادة صياغة الأفكار بأرقام وسياقات جديدة للتدريب: رياضيات 150 سؤالاً في خمسة فصول، ولغتي الخالدة 90 سؤالاً في دلالات الألفاظ والظواهر اللغوية والظواهر الإملائية، وعلوم 180 سؤالاً في ستة فصول. كل سؤال مصنّف سهل أو متوسط أو صعب، ولكل مادة محاكي مركزي وتدريب وتحدّي سرعة وشهادات.</p>
+    <p class="foot">بنوك أسئلة بأفكار نماذج وتجميعات الاختبارات المركزية والفترية المنشورة للصف الثاني المتوسط — الفصل الدراسي الأول، بأسلوبها نفسه مع إعادة صياغة الأفكار بأرقام وسياقات جديدة للتدريب: رياضيات ١٥٠ سؤالاً في خمسة فصول، ولغتي الخالدة 90 سؤالاً في دلالات الألفاظ والظواهر اللغوية والظواهر الإملائية، وعلوم 180 سؤالاً في ستة فصول. كل سؤال مصنّف سهل أو متوسط أو صعب، ولكل مادة محاكي مركزي وتدريب وتحدّي سرعة وشهادات.</p>
   </main>
 </div>
 
@@ -688,7 +689,25 @@ function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
      ثم علامة المقارنة معكوسة بصرياً (رأسها نحو الأصغر وفتحتها نحو الأكبر)،
      ثم الطرف الثاني يساراً؛ فعبارة «-2 أصغر من -1» تظهر برمز رأسه نحو -2 يميناً.
    وكل عدد بمفرده معزول LTR حتى لا تنعكس إشارة السالب أو الكسر أو الجذر. */
-function fmtText(s){
+/* أرقام الرياضيات تُعرض بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩
+   (مع الفاصلة العشرية العربية ٫ والأسس مرفوعة بأرقام عربية)،
+   بينما تبقى البيانات الداخلية بالأرقام الغربية حتى لا تتأثر
+   الإجابات ولا منطق الترتيب والمقارنة من اليمين */
+var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
+function arDigits(s){
+  return String(s).replace(/[0-9]/g,function(d){return AR_DIGITS[+d];});
+}
+function dispNum(subject,v){return subject==="math"?arDigits(v):String(v);}
+function dispText(subject,s){return subject==="math"?arDigits(s):s;}
+function arabicDigitsHTML(html){
+  var supMap={"⁰":"٠","¹":"١","²":"٢","³":"٣","⁴":"٤","⁵":"٥","⁶":"٦","⁷":"٧","⁸":"٨","⁹":"٩","⁻":"-"};
+  return arDigits(html
+    .replace(/([0-9])\.([0-9])/g,"$1٫$2")
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,function(m){
+      return "<sup>"+m.split("").map(function(c){return supMap[c];}).join("")+"</sup>";
+    }));
+}
+function fmtText(s,subject){
   var holds=[];
   function hold(html){holds.push(html);return "\u0001"+(holds.length-1)+"\u0002";}
   function iso(m){return hold("<bdi dir='ltr' class='m'>"+m.replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</bdi>");}
@@ -710,7 +729,8 @@ function fmtText(s){
   out=out.replace(/(^|[^\d\/.\u0001])(-√\d+|-\d+(?:\.\d+)?(?:\/\d+)?)/g,function(_,p1,m){
     return p1+iso(m);
   });
-  return out.replace(/\u0001(\d+)\u0002/g,function(_,i){return holds[+i];});
+  var restored=out.replace(/\u0001(\d+)\u0002/g,function(_,i){return holds[+i];});
+  return subject==="math"?arabicDigitsHTML(restored):restored;
 }
 var SUBJECT_INFO={
   math:{name:"الرياضيات",course:"رياضيات الصف الثاني المتوسط",unit:"الفصل",units:"الفصول",unitsCount:"الخمسة",bare:"فصل",hero:"بطل الرياضيات",examTitle:"المحاكي المركزي المتدرج",quickTitle:"تحدّي السرعة المتدرج"},
@@ -796,13 +816,13 @@ function beep(ok){
 }
 
 /* ================= رسم التمثيلات ================= */
-function vizHTML(viz){
+function vizHTML(viz,subject){
   if(!viz)return "";
   if(viz.type==="table"){
     var h="<div class='viz'><table><tr>";
-    viz.head.forEach(function(c){h+="<th>"+fmtText(c)+"</th>";});
+    viz.head.forEach(function(c){h+="<th>"+fmtText(c,subject)+"</th>";});
     h+="</tr>";
-    viz.rows.forEach(function(r){h+="<tr>";r.forEach(function(c,i){h+=(i===0?"<th>":"<td>")+fmtText(c)+(i===0?"</th>":"</td>");});h+="</tr>";});
+    viz.rows.forEach(function(r){h+="<tr>";r.forEach(function(c,i){h+=(i===0?"<th>":"<td>")+fmtText(c,subject)+(i===0?"</th>":"</td>");});h+="</tr>";});
     return h+"</table></div>";
   }
   if(viz.type==="bars"){
@@ -810,7 +830,7 @@ function vizHTML(viz){
     var h2="<div class='viz'><div class='bars'>";
     viz.data.forEach(function(d){
       var ht=Math.round(28+ (d[1]/max)*112);
-      h2+="<div class='bar-col'><div class='bar' style='height:"+ht+"px'>"+d[1]+"</div><span>"+d[0]+"</span></div>";
+      h2+="<div class='bar-col'><div class='bar' style='height:"+ht+"px'>"+dispNum(subject,d[1])+"</div><span>"+dispText(subject,d[0])+"</span></div>";
     });
     return h2+"</div></div>";
   }
@@ -819,7 +839,7 @@ function vizHTML(viz){
     viz.data.forEach(function(d){
       h3+="<div class='dot-col'><div class='dot-stack'>";
       for(var i=0;i<d[1];i++)h3+="<div class='dot'></div>";
-      h3+="</div><span>"+d[0]+"</span></div>";
+      h3+="</div><span>"+dispText(subject,d[0])+"</span></div>";
     });
     return h3+"</div></div>";
   }
@@ -834,17 +854,17 @@ function vizHTML(viz){
     for(var g=0;g<=4;g++){
       var val=Math.round(maxV*g/4), yy=Y(val);
       s+="<line x1='"+padL+"' y1='"+yy+"' x2='"+(W-padR)+"' y2='"+yy+"' stroke='var(--line)' stroke-width='1'/>";
-      s+="<text x='"+(padL-8)+"' y='"+(yy+4)+"' text-anchor='end' font-size='12' fill='var(--muted)'>"+val+"</text>";
+      s+="<text x='"+(padL-8)+"' y='"+(yy+4)+"' text-anchor='end' font-size='12' fill='var(--muted)'>"+dispNum(subject,val)+"</text>";
     }
     s+="<line x1='"+padL+"' y1='"+padT+"' x2='"+padL+"' y2='"+(H-padB)+"' stroke='var(--muted)' stroke-width='2'/>";
     s+="<line x1='"+padL+"' y1='"+(H-padB)+"' x2='"+(W-padR)+"' y2='"+(H-padB)+"' stroke='var(--muted)' stroke-width='2'/>";
     s+="<polyline points='"+pts+"' fill='none' stroke='#0b7a7d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/>";
     viz.points.forEach(function(v,i){
       s+="<circle cx='"+X(i)+"' cy='"+Y(v)+"' r='5.5' fill='#ff6b4a' stroke='#fff' stroke-width='2'/>";
-      s+="<text x='"+X(i)+"' y='"+(Y(v)-12)+"' text-anchor='middle' font-size='13' font-weight='bold' fill='var(--ink)'>"+v+"</text>";
-      s+="<text x='"+X(i)+"' y='"+(H-padB+22)+"' text-anchor='middle' font-size='12' fill='var(--muted)'>الأسبوع "+viz.labels[i]+"</text>";
+      s+="<text x='"+X(i)+"' y='"+(Y(v)-12)+"' text-anchor='middle' font-size='13' font-weight='bold' fill='var(--ink)'>"+dispNum(subject,v)+"</text>";
+      s+="<text x='"+X(i)+"' y='"+(H-padB+22)+"' text-anchor='middle' font-size='12' fill='var(--muted)'>الأسبوع "+dispText(subject,viz.labels[i])+"</text>";
     });
-    s+="<text x='"+padL+"' y='13' font-size='12' font-weight='bold' fill='var(--muted)'>"+(viz.ylabel||"")+"</text>";
+    s+="<text x='"+padL+"' y='13' font-size='12' font-weight='bold' fill='var(--muted)'>"+dispText(subject,viz.ylabel||"")+"</text>";
     return s+"</svg></div>";
   }
   return "";
@@ -858,13 +878,13 @@ function renderCards(gridId,subject){
     var count=bank.filter(function(q){return q.ch===c.n;}).length;
     var el=document.createElement("article");el.className="chapter";
     el.innerHTML=
-      "<div class='ch-top'><div class='ch-num' style='background:"+c.color+"'>"+c.n+"</div>"+
+      "<div class='ch-top'><div class='ch-num' style='background:"+c.color+"'>"+dispNum(subject,c.n)+"</div>"+
       "<div><h3>"+unitWord(subject)+" "+ordinalWord(subject,c.n)+"</h3>"+
-      "<div class='sub'>"+c.title+"</div></div></div>"+
-      "<div class='lessons'>"+c.lessons.map(function(l){return "<span>"+l+"</span>";}).join("")+"</div>"+
+      "<div class='sub'>"+dispText(subject,c.title)+"</div></div></div>"+
+      "<div class='lessons'>"+c.lessons.map(function(l){return "<span>"+dispText(subject,l)+"</span>";}).join("")+"</div>"+
       "<details class='rules'><summary>"+(subject==="science"?"ملخص مختصر قبل التدريب":"أهم القواعد قبل التدريب")+"</summary><ul>"+
-      c.rules.map(function(r){return "<li>"+fmtText(r)+"</li>";}).join("")+"</ul></details>"+
-      "<button class='btn' style='background:"+c.color+";color:#fff' data-train='"+c.n+"' data-subject='"+subject+"'>تدرّب على "+count+" سؤالاً</button>";
+      c.rules.map(function(r){return "<li>"+fmtText(r,subject)+"</li>";}).join("")+"</ul></details>"+
+      "<button class='btn' style='background:"+c.color+";color:#fff' data-train='"+c.n+"' data-subject='"+subject+"'>تدرّب على "+dispNum(subject,count)+" سؤالاً</button>";
     grid.appendChild(el);
   });
   grid.querySelectorAll("[data-train]").forEach(function(b){
@@ -1035,7 +1055,7 @@ function startQuick(subject){
 }
 function openQuiz(){
   showView("quizView");
-  $("quizTitle").textContent=S.title;
+  $("quizTitle").textContent=dispText(S.subject,S.title);
   var timed=S.mode!=="train";
   $("timerBox").classList.toggle("hidden",!timed);
   $("navigatorBox").classList.toggle("hidden",!timed);
@@ -1055,30 +1075,30 @@ function startTimer(){
 function updateTimer(){
   var m=Math.floor(S.seconds/60),s=S.seconds%60;
   var box=$("timerBox");
-  box.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  box.textContent=dispNum(S.subject,(m<10?"0":"")+m+":"+(s<10?"0":"")+s);
   box.classList.toggle("low",S.seconds<=120);
 }
 function answeredTotal(){return S.answers.filter(function(a){return a!==null;}).length;}
 function renderQuestion(){
   var q=S.qs[S.cur],c=chapterOf(q.ch,S.subject);
-  $("qCounter").textContent="السؤال "+(S.cur+1)+" من "+S.qs.length;
+  $("qCounter").textContent="السؤال "+dispNum(S.subject,S.cur+1)+" من "+dispNum(S.subject,S.qs.length);
   var chPill=$("qChapter");
-  chPill.textContent=unitWord(S.subject)+" "+q.ch+": "+
-    (S.subject==="math"?c.title.split(":")[0].replace("الجبر","الجبر والدوال"):c.title);
+  chPill.textContent=unitWord(S.subject)+" "+dispNum(S.subject,q.ch)+": "+
+    dispText(S.subject,(S.subject==="math"?c.title.split(":")[0].replace("الجبر","الجبر والدوال"):c.title));
   chPill.style.background=c.color;
-  $("qSkill").textContent=q.skill;
+  $("qSkill").textContent=dispText(S.subject,q.skill);
   var diffPill=$("qDiff");
   diffPill.textContent="المستوى: "+DIFF[q.d];
   diffPill.className="pill diff diff-"+q.d;
-  $("qViz").innerHTML=vizHTML(q.viz);
-  $("qText").innerHTML=fmtText(q.q);
+  $("qViz").innerHTML=vizHTML(q.viz,S.subject);
+  $("qText").innerHTML=fmtText(q.q,S.subject);
   var answered=answeredTotal();
   $("progressBar").style.width=(S.mode==="train"
       ? (S.cur/S.qs.length*100)
       : (answered/S.qs.length*100))+"%";
   if(S.mode==="train"){
     var right=S.qs.filter(function(qq,i){return S.answers[i]===qq.a;}).length;
-    $("trainScore").textContent="نقاطي: "+right+" / "+answered;
+    $("trainScore").textContent="نقاطي: "+dispNum(S.subject,right)+" / "+dispNum(S.subject,answered);
   }
   var flagBtn=$("flagBtn");
   flagBtn.classList.toggle("on",S.flags[S.cur]);
@@ -1088,7 +1108,7 @@ function renderQuestion(){
   q.opts.forEach(function(opt,i){
     var b=document.createElement("button");
     b.className="opt";b.type="button";
-    b.innerHTML="<span class='letter'>"+LETTERS[i]+"</span><span>"+fmtText(opt)+"</span>";
+    b.innerHTML="<span class='letter'>"+LETTERS[i]+"</span><span>"+fmtText(opt,S.subject)+"</span>";
     if(S.mode==="train"&&S.locked[S.cur]){
       b.disabled=true;
       if(i===q.a)b.classList.add("right");
@@ -1105,7 +1125,7 @@ function renderQuestion(){
     var ok=S.answers[S.cur]===q.a;
     fb.innerHTML="<div class='feedback "+(ok?"ok":"no")+"'><b>"+
       (ok?"أحسنت! إجابة صحيحة":"ليست الإجابة الصحيحة — الإجابة هي ("+LETTERS[q.a]+")")+
-      "</b>"+fmtText(q.why)+"</div>";
+      "</b>"+fmtText(q.why,S.subject)+"</div>";
   }
   $("prevBtn").disabled=S.cur===0;
   $("prevBtn").style.opacity=S.cur===0?.45:1;
@@ -1121,13 +1141,13 @@ function renderNavigator(){
   S.qs.forEach(function(_,i){
     var b=document.createElement("button");
     b.className="nav-dot d"+S.qs[i].d+(S.answers[i]!==null?" done":"")+(i===S.cur?" cur":"")+(S.flags[i]?" flagged":"");
-    b.textContent=i+1;b.type="button";
-    b.title="السؤال "+(i+1)+" — "+DIFF[S.qs[i].d];
-    b.setAttribute("aria-label","الانتقال إلى السؤال "+(i+1)+"، مستواه "+DIFF[S.qs[i].d]);
+    b.textContent=dispNum(S.subject,i+1);b.type="button";
+    b.title="السؤال "+dispNum(S.subject,i+1)+" — "+DIFF[S.qs[i].d];
+    b.setAttribute("aria-label","الانتقال إلى السؤال "+dispNum(S.subject,i+1)+"، مستواه "+DIFF[S.qs[i].d]);
     b.addEventListener("click",function(){S.cur=i;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});});
     grid.appendChild(b);
   });
-  $("answeredCount").textContent="أجبت عن "+answeredTotal()+" من "+S.qs.length;
+  $("answeredCount").textContent="أجبت عن "+dispNum(S.subject,answeredTotal())+" من "+dispNum(S.subject,S.qs.length);
 }
 function choose(i){
   if(S.mode==="train"){
@@ -1145,7 +1165,7 @@ $("nextBtn").addEventListener("click",function(){
   if(S.cur<S.qs.length-1){S.cur++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
   else if(S.mode==="train"){
     var un=S.answers.filter(function(a){return a===null;}).length;
-    if(un>0){toast("بقي "+un+" سؤالاً دون إجابة — أكملها أولاً.");return;}
+    if(un>0){toast("بقي "+dispNum(S.subject,un)+" سؤالاً دون إجابة — أكملها أولاً.");return;}
     finishQuiz(false);
   }
 });
@@ -1156,7 +1176,7 @@ $("submitBtn").addEventListener("click",function(){
   var un=S.qs.length-answeredTotal();
   if(un>0){
     showModal("تسليم الاختبار؟",
-      "بقي "+un+" سؤالاً دون إجابة. يمكنك العودة لإكمالها، أو التسليم الآن وستُحسب الأسئلة الفارغة غير صحيحة.",
+      "بقي "+dispNum(S.subject,un)+" سؤالاً دون إجابة. يمكنك العودة لإكمالها، أو التسليم الآن وستُحسب الأسئلة الفارغة غير صحيحة.",
       [{label:"عودة للإكمال",cls:"btn-soft",fn:closeModal},
        {label:"تسليم الآن",cls:"btn-coral",fn:function(){closeModal();finishQuiz(false);}}]);
   }else{
@@ -1208,17 +1228,17 @@ function certHTML(o){
     title=(o.pct>=70?"شهادة "+level+" "+unit+" "+ord:"بطاقة محاولة شجاعة في "+unit+" "+ord);
     subtitle=subject==="math"?c.title:(info.bare+" "+c.title+" — "+courseName+" — الفصل الدراسي الأول");
     subjectText="مهارات "+unit+" "+ord+": "+c.title+" في "+courseName+" — الفصل الدراسي الأول";
-    achieve="إتمام أسئلة "+unit+" "+ord+" ("+o.total+" سؤالاً)"+(o.pct>=70?" بنجاح":"");
+    achieve="إتمام أسئلة "+unit+" "+ord+" ("+dispNum(subject,o.total)+" سؤالاً)"+(o.pct>=70?" بنجاح":"");
   }else if(o.kind==="final"){
     title=(o.pct>=70?"شهادة "+level+" الاختبار النهائي":"بطاقة محاولة شجاعة في الاختبار النهائي");
     subtitle=courseName+" — الفصل الدراسي الأول (المحاكي المركزي)";
     subjectText="مهارات "+courseName+" — الفصل الدراسي الأول في الاختبار النهائي (المحاكي المركزي)";
-    achieve="إتمام الاختبار النهائي ("+o.total+" سؤالاً)"+(o.pct>=70?" بنجاح":"");
+    achieve="إتمام الاختبار النهائي ("+dispNum(subject,o.total)+" سؤالاً)"+(o.pct>=70?" بنجاح":"");
   }else{
     title=(o.pct>=70?"شهادة "+level+" تحدّي السرعة":"بطاقة محاولة شجاعة في تحدّي السرعة");
     subtitle=courseName+" — الفصل الدراسي الأول";
     subjectText="مهارات "+courseName+" — الفصل الدراسي الأول في تحدّي السرعة";
-    achieve="إتمام تحدّي السرعة ("+o.total+" أسئلة)"+(o.pct>=70?" بنجاح":"");
+    achieve="إتمام تحدّي السرعة ("+dispNum(subject,o.total)+" أسئلة)"+(o.pct>=70?" بنجاح":"");
   }
   var praise=o.pct>=85?"تقديراً لإتقان "+subjectText+"،"
     :(o.pct>=70?"تقديراً للتميّز في "+subjectText+"،"
@@ -1246,7 +1266,7 @@ function certHTML(o){
       ?"<div class='who'>"+escapeHTML(o.name.trim())+"</div>"
       :"<div class='who empty' role='img' aria-label='سطر اسم الطالب فارغ'></div>")+
     "<p class='cert-class'>الصف: الثاني المتوسط</p>"+
-    "<p class='cert-body'>"+praise+" حيث كانت النتيجة <b>"+o.right+" من "+o.total+"</b> ("+o.pct+"٪). "+wishes+"</p>"+
+    "<p class='cert-body'>"+praise+" حيث كانت النتيجة <b>"+dispNum(subject,o.right)+" من "+dispNum(subject,o.total)+"</b> ("+dispNum(subject,o.pct)+"٪). "+wishes+"</p>"+
     "<p class='cert-achieve'>✓ "+achieve+"</p>"+
     "<div class='cert-signs'>"+
       "<div class='cert-sign'><b>نورة المنشري</b><span>المديرة</span></div>"+
@@ -1286,7 +1306,7 @@ function openCertPreview(subject){
     "<p class='cert-switch-label'>مستوى النتيجة</p>"+
     "<div class='cert-switch' role='group' aria-label='اختيار مستوى الشهادة'>"+
       CERT_PREVIEW_CASES.map(function(c,i){
-        return "<button type='button' data-cert-case='"+i+"' aria-pressed='"+(i===0)+"'>"+c.label+"</button>";
+        return "<button type='button' data-cert-case='"+i+"' aria-pressed='"+(i===0)+"'>"+dispText(subject,c.label)+"</button>";
       }).join("")+
     "</div>"+
     "<div id='certPreviewBox'></div>"+
@@ -1344,9 +1364,9 @@ function finishQuiz(timeUp){
     if(!inCh.length)return;
     var ok=inCh.filter(function(x){return S.answers[x.i]===x.q.a;}).length;
     var p=Math.round(ok/inCh.length*100);
-    bd+="<div class='bd-row'><span class='nm'>"+unitWord(S.subject)+" "+c.n+": "+c.title.split(":")[0]+"</span>"+
+    bd+="<div class='bd-row'><span class='nm'>"+unitWord(S.subject)+" "+dispNum(S.subject,c.n)+": "+dispText(S.subject,c.title.split(":")[0])+"</span>"+
         "<div class='bd-bar'><i style='width:"+p+"%;background:"+c.color+"'></i></div>"+
-        "<span class='val'>"+ok+"/"+inCh.length+"</span></div>";
+        "<span class='val'>"+dispNum(S.subject,ok)+"/"+dispNum(S.subject,inCh.length)+"</span></div>";
   });
 
   var bdDiff="";
@@ -1358,7 +1378,7 @@ function finishQuiz(timeUp){
     var col=level===1?"#1a9e6b":(level===2?"#ffb703":"#ff6b4a");
     bdDiff+="<div class='bd-row'><span class='nm'>المستوى "+["الأول","الثاني","الثالث"][level-1]+": "+DIFF[level]+"</span>"+
         "<div class='bd-bar'><i style='width:"+pL+"%;background:"+col+"'></i></div>"+
-        "<span class='val'>"+okL+"/"+inL.length+"</span></div>";
+        "<span class='val'>"+dispNum(S.subject,okL)+"/"+dispNum(S.subject,inL.length)+"</span></div>";
   });
 
   var today=certDateStr();
@@ -1370,7 +1390,7 @@ function finishQuiz(timeUp){
         "<circle cx='84' cy='84' r='74' fill='none' stroke='var(--line)' stroke-width='14'/>"+
         "<circle cx='84' cy='84' r='74' fill='none' stroke='"+(pct>=70?"#1a9e6b":(pct>=50?"#ffb703":"#ff6b4a"))+
         "' stroke-width='14' stroke-linecap='round' stroke-dasharray='"+circ+"' stroke-dashoffset='"+(circ*(1-pct/100))+"'/></svg>"+
-        "<div class='pct'><div><b>"+pct+"٪</b><span>"+right+" من "+total+" إجابة صحيحة</span></div></div></div>"+
+        "<div class='pct'><div><b>"+dispNum(S.subject,pct)+"٪</b><span>"+dispNum(S.subject,right)+" من "+dispNum(S.subject,total)+" إجابة صحيحة</span></div></div></div>"+
       "<div class='grade'>"+g.t+"</div><p style='color:var(--muted);margin:0'>"+g.m+"</p>"+
     "</div>"+
     "<div class='breakdown'><h3 style='margin:0 0 8px'>تحليل الأداء حسب "+unitWord(S.subject)+"</h3>"+bd+
@@ -1387,7 +1407,7 @@ function finishQuiz(timeUp){
     "<div class='sec-head'><h2>مراجعة الإجابات</h2><p>اقرأ التعليل خاصة في الأسئلة التي أخطأت فيها.</p></div>"+
     "<div class='review-tools' style='margin-top:6px'>"+
       "<button class='btn btn-soft' id='showAllBtn'>كل الأسئلة</button>"+
-      "<button class='btn btn-soft' id='showWrongBtn'>أخطائي فقط ("+(total-right)+")</button>"+
+      "<button class='btn btn-soft' id='showWrongBtn'>أخطائي فقط ("+dispNum(S.subject,total-right)+")</button>"+
     "</div>"+
     "<div id='reviewList'></div>";
 
@@ -1404,7 +1424,7 @@ function finishQuiz(timeUp){
   $("showAllBtn").addEventListener("click",function(){renderReview(false);});
   $("showWrongBtn").addEventListener("click",function(){renderReview(true);});
   $("copyBtn").addEventListener("click",function(){
-    var text="نتيجتي في "+modeName+" — "+subjectInfo(S.subject).course+" — الفصل الأول: "+right+" من "+total+" ("+pct+"٪) — "+g.t;
+    var text="نتيجتي في "+modeName+" — "+subjectInfo(S.subject).course+" — الفصل الأول: "+dispNum(S.subject,right)+" من "+dispNum(S.subject,total)+" ("+dispNum(S.subject,pct)+"٪) — "+g.t;
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){toast("تم نسخ النتيجة.");},
         function(){toast(text);});
@@ -1426,19 +1446,19 @@ function renderReview(wrongOnly){
     var c=chapterOf(q.ch,S.subject);
     var mine=S.answers[i]===null
       ?"<span class='blank'>لم تُجب عن هذا السؤال</span>"
-      :"<span class='"+(ok?"mine-ok":"mine-no")+"'>إجابتك: ("+LETTERS[S.answers[i]]+") "+fmtText(q.opts[S.answers[i]])+"</span>";
+      :"<span class='"+(ok?"mine-ok":"mine-no")+"'>إجابتك: ("+LETTERS[S.answers[i]]+") "+fmtText(q.opts[S.answers[i]],S.subject)+"</span>";
     var el=document.createElement("article");el.className="rev-item";
     el.innerHTML=
-      "<div class='qmeta'><span class='pill'>السؤال "+(i+1)+"</span>"+
-      "<span class='badge' style='background:"+c.color+"'>"+unitWord(S.subject)+" "+q.ch+"</span>"+
-      "<span class='pill'>"+q.skill+"</span>"+
+      "<div class='qmeta'><span class='pill'>السؤال "+dispNum(S.subject,i+1)+"</span>"+
+      "<span class='badge' style='background:"+c.color+"'>"+unitWord(S.subject)+" "+dispNum(S.subject,q.ch)+"</span>"+
+      "<span class='pill'>"+dispText(S.subject,q.skill)+"</span>"+
       "<span class='pill diff diff-"+q.d+"'>"+DIFF[q.d]+"</span>"+
       "<span class='badge' style='background:"+(ok?"#1a9e6b":"#d64545")+"'>"+(ok?"صحيحة ✓":"خاطئة ✕")+"</span></div>"+
-      vizHTML(q.viz)+
-      "<p class='qtext'>"+fmtText(q.q)+"</p>"+
+      vizHTML(q.viz,S.subject)+
+      "<p class='qtext'>"+fmtText(q.q,S.subject)+"</p>"+
       "<div class='rev-ans'>"+mine+
-      (ok?"":"<span class='correct'>الصحيحة: ("+LETTERS[q.a]+") "+fmtText(q.opts[q.a])+"</span>")+"</div>"+
-      "<div class='rev-why'><b>التعليل:</b> "+fmtText(q.why)+"</div>";
+      (ok?"":"<span class='correct'>الصحيحة: ("+LETTERS[q.a]+") "+fmtText(q.opts[q.a],S.subject)+"</span>")+"</div>"+
+      "<div class='rev-why'><b>التعليل:</b> "+fmtText(q.why,S.subject)+"</div>";
     list.appendChild(el);
   });
   if(!shown)list.innerHTML="<div class='rev-item' style='text-align:center'><b>لا أخطاء — علامة كاملة! أحسنت.</b></div>";
