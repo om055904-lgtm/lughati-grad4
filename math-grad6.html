@@ -1454,9 +1454,16 @@ var SCIENCE_BANK = [
 function $(id){return document.getElementById(id);}
 function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function fmtText(s){
-  return s.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
+  var out=s.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
     return "<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span>";
   });
+  /* تسلسلات الأعداد والكسور (الترتيب التصاعدي/التنازلي، الأنماط، البيانات)
+     تُعرض بترتيبها المنطقي من اليسار إلى اليمين حتى لا تنعكس بصرياً
+     داخل الصفحة العربية: التصاعدي من الصغير إلى الكبير، والتنازلي عكسه */
+  var item="(?:<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
+           "|<span class='m' dir='ltr'>[^<]*</span>|\\d+(?:\\.\\d+)?)";
+  var seq=new RegExp(item+"(?:\\s*،\\s*"+item+")+(?:\\s*،\\s*…)?","g");
+  return out.replace(seq,function(m){return "<span dir='ltr'>"+m+"</span>";});
 }
 var SUBJECT_INFO={
   math:{name:"الرياضيات",course:"رياضيات الصف السادس الابتدائي",unit:"الفصل",units:"الفصول",unitsCount:"الخمسة",bare:"فصل",hero:"بطل الرياضيات",teacher:"هيفاء الشمري",teacherRole:"معلمة الرياضيات",examTitle:"المحاكي المركزي المتدرج",quickTitle:"تحدّي السرعة المتدرج",nameInput:"studentName"},
