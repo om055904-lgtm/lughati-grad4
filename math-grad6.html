@@ -660,7 +660,7 @@ var CHAPTERS = [
   {n:1,color:"#0b7a7d",title:"الجبر: الأنماط العددية والدوال",
    lessons:["العوامل الأولية","القوى والأسس","ترتيب العمليات","المتغيرات والعبارات","الدوال","المعادلات"],
    rules:["العدد الأولي له قاسمان فقط: 1 ونفسه. والتحليل إلى العوامل الأولية يُكتب غالباً باستعمال الأسس.",
-          "ترتيب العمليات: الأقواس أولاً، ثم القوى، ثم الضرب والقسمة من اليمين، ثم الجمع والطرح.",
+          "ترتيب العمليات: الأقواس أولاً، ثم القوى، ثم الضرب والقسمة من اليسار إلى اليمين، ثم الجمع والطرح.",
           "العبارة الجبرية فيها متغير بلا إشارة مساواة، أما المعادلة فهي جملة تحتوي إشارة (=).",
           "الدالة علاقة تعطي مخرجة واحدة فقط لكل مدخلة، وقاعدتها تربط المدخلة بالمخرجة."]},
   {n:2,color:"#6c5ce7",title:"الإحصاء والتمثيلات البيانية",
@@ -808,9 +808,9 @@ var BANK = [
 {ch:3,d:1,skill:"تقريب كسر عشري",q:"أيّ الكسور العشرية الآتية عند تقريبه إلى أقرب عدد كلي يكون الناتج 8؟",
  opts:["<span class='m' dir='ltr'>7.42</span>","<span class='m' dir='ltr'>8.62</span>","<span class='m' dir='ltr'>7.58</span>","<span class='m' dir='ltr'>7.08</span>"],a:2,
  why:"في 7.58 رقم الأعشار 5، فنرفع العدد الكلي إلى 8. أما 7.42 و7.08 فيقرَّبان إلى 7، و8.62 إلى 9."},
-{ch:3,d:3,skill:"تقدير بالتقريب",q:"يبلغ ارتفاع بيت سالم <span class='m' dir='ltr'>9.6</span> متر، ويزيد ارتفاع بيت جاره عليه بمقدار <span class='m' dir='ltr'>0.7</span> متر. ما التقدير المناسب لارتفاع بيت الجار بالتقريب إلى أقرب متر؟",
+{ch:3,d:3,skill:"تقدير بالتقريب",q:"يبلغ ارتفاع بيت سالم <span class='m' dir='ltr'>9.4</span> متر، ويزيد ارتفاع بيت جاره عليه بمقدار <span class='m' dir='ltr'>0.7</span> متر. ما التقدير المناسب لارتفاع بيت الجار بالتقريب إلى أقرب متر؟",
  opts:["9 أمتار","10 أمتار","11 متراً","17 متراً"],a:1,
- why:"ارتفاع بيت الجار = 9.6 + 0.7 = 10.3 متر، ويقرَّب إلى 10 أمتار."},
+ why:"ارتفاع بيت الجار = 9.4 + 0.7 = 10.1 متر، ويقرَّب إلى 10 أمتار. وبتقريب العددين أولاً: 9 + 1 = 10 أمتار أيضاً."},
 {ch:3,d:2,skill:"جمع الكسور العشرية",q:"اشترت ريم كتابين، ثمن الأول <span class='m' dir='ltr'>34.50</span> ريالاً، وثمن الثاني <span class='m' dir='ltr'>19.75</span> ريالاً. كم ريالاً دفعت ثمن الكتابين معاً؟",
  opts:["<span class='m' dir='ltr'>53.25</span>","<span class='m' dir='ltr'>54.25</span>","<span class='m' dir='ltr'>55.25</span>","<span class='m' dir='ltr'>44.25</span>"],a:1,
  why:"نحاذي الفاصلة ونجمع: 34.50 + 19.75 = 54.25 ريالاً."},
@@ -960,7 +960,7 @@ var BANK = [
  why:"90 = 9 × 10 = (3×3) × (2×5) = 2 × 3² × 5."},
 {ch:1,d:2,skill:"ترتيب العمليات",q:"قيمة العبارة <span class='m' dir='ltr'>48 ÷ (2 + 6) × 4 − 3</span> هي:",
  opts:["3","21","27","45"],a:1,
- why:"الأقواس أولاً: 2+6=8، ثم القسمة والضرب من اليمين: 48÷8=6، و6×4=24، ثم الطرح: 24−3=21."},
+ why:"الأقواس أولاً: 2+6=8، ثم القسمة والضرب من اليسار إلى اليمين: 48÷8=6، و6×4=24، ثم الطرح: 24−3=21."},
 {ch:1,d:2,skill:"قيمة عبارة بمتغيرين",q:"إذا كانت <span class='m'>س = 9</span> و<span class='m'>ص = 7</span>، فما قيمة العبارة <span class='m'>3س − ص</span>؟",
  opts:["16","20","27","34"],a:1,
  why:"نعوّض: 3 × 9 − 7 = 27 − 7 = 20."},
@@ -1579,9 +1579,44 @@ function renderChapters(){
 /* ================= محرك الاختبار والتدريب ================= */
 var S=null; /* حالة الجلسة */
 var DIFF={1:"سهل",2:"متوسط",3:"صعب"};
-function prepareQuestions(list){
+/* ذاكرة المحاولة السابقة داخل الجلسة فقط: عند إعادة أي مرحلة/فصل/محاكٍ
+   تُخلط الأسئلة والخيارات من جديد، وتُسحب مجموعة مختلفة حيث يسمح البنك،
+   ولا تتكرر نفس المجموعة والترتيب في المحاولة التالية مباشرة. */
+var LAST_ATTEMPT={};
+var LAST_OPT_ORDER={};
+function questionId(subject,q){return subjectBank(subject).indexOf(q);}
+function pickDifferentAttempt(subject,mode,chapter,makeList,requireNewSet){
+  var key=subject+"|"+mode+"|"+(chapter||"");
+  var prev=LAST_ATTEMPT[key]||null;
+  var best=null,bestScore=Infinity;
+  for(var t=0;t<60;t++){
+    var list=makeList();
+    var ids=list.map(function(q){return questionId(subject,q);});
+    var sig=ids.join(",");
+    if(!prev){best={list:list,ids:ids,sig:sig};break;}
+    var prevSet={};
+    prev.ids.forEach(function(id){prevSet[id]=1;});
+    var overlap=ids.filter(function(id){return prevSet[id];}).length;
+    var sameOrder=(sig===prev.sig);
+    var score=(sameOrder?1000:0)+overlap;
+    if(score<bestScore){bestScore=score;best={list:list,ids:ids,sig:sig};}
+    /* نقبل فوراً إذا اختلف الترتيب، وفي المحاكي/التحدي إذا كان نصف
+       الأسئلة على الأقل جديداً عن المحاولة السابقة مباشرة */
+    if(!sameOrder&&(!requireNewSet||overlap<=Math.floor(ids.length/2)))break;
+  }
+  LAST_ATTEMPT[key]={ids:best.ids,sig:best.sig};
+  return best.list;
+}
+function prepareQuestions(list,subject){
   return list.map(function(q){
     var order=shuffle([0,1,2,3]);
+    if(subject){
+      var id=subject+":"+questionId(subject,q),tries=0;
+      while(LAST_OPT_ORDER[id]===order.join(",")&&tries<20){
+        order=shuffle([0,1,2,3]);tries++;
+      }
+      LAST_OPT_ORDER[id]=order.join(",");
+    }
     return {ch:q.ch,d:q.d||2,skill:q.skill,q:q.q,viz:q.viz,why:q.why,
             opts:order.map(function(i){return q.opts[i];}),
             a:order.indexOf(q.a)};
@@ -1649,7 +1684,12 @@ function guardStudentName(retry){
 function startTraining(chNum,subject){
   subject=normSubject(subject);
   if(guardStudentName(function(){startTraining(chNum,subject);}))return;
-  var qs=prepareQuestions(gradedOrder(subjectBank(subject).filter(function(q){return q.ch===chNum;})));
+  /* تدريب الفصل يشمل أسئلته كلها، فتختلف الإعادة في ترتيب الأسئلة
+     داخل كل مستوى وفي ترتيب الخيارات عن المحاولة السابقة مباشرة */
+  var picked=pickDifferentAttempt(subject,"train",chNum,function(){
+    return gradedOrder(subjectBank(subject).filter(function(q){return q.ch===chNum;}));
+  },false);
+  var qs=prepareQuestions(picked,subject);
   S={subject:subject,mode:"train",chapter:chNum,
      title:"تدريب متدرج (سهل ← صعب): "+chapterOf(chNum,subject).title,qs:qs,
      answers:new Array(qs.length).fill(null),
@@ -1663,20 +1703,25 @@ function startExam(subject){
      موزّعة بالتساوي على الفصول أو المحاور في كل مستوى
      (الرياضيات: سؤالان من كل فصل، لغتي والعلوم: 4+3+3 بالتناوب فيكون المجموع 10 لكل محور/وحدة) */
   var chapters=subjectChapters(subject),bank=subjectBank(subject);
-  var blocks=[[],[],[]];
-  [1,2,3].forEach(function(level){
-    var base=Math.floor(10/chapters.length),rem=10-base*chapters.length;
-    chapters.forEach(function(c,ci){
-      var take=base+(((ci-(level-1))%chapters.length+chapters.length)%chapters.length<rem?1:0);
-      var pool=shuffle(bank.filter(function(q){return q.ch===c.n&&(q.d||2)===level;}));
-      blocks[level-1]=blocks[level-1].concat(pool.slice(0,take));
+  /* كل محاولة تسحب مجموعة مختلفة من البنك: نصف الأسئلة على الأقل
+     جديد عن المحاولة السابقة مباشرة، بترتيب وخيارات مخلوطة */
+  var picked=pickDifferentAttempt(subject,"exam",null,function(){
+    var blocks=[[],[],[]];
+    [1,2,3].forEach(function(level){
+      var base=Math.floor(10/chapters.length),rem=10-base*chapters.length;
+      chapters.forEach(function(c,ci){
+        var take=base+(((ci-(level-1))%chapters.length+chapters.length)%chapters.length<rem?1:0);
+        var pool=shuffle(bank.filter(function(q){return q.ch===c.n&&(q.d||2)===level;}));
+        blocks[level-1]=blocks[level-1].concat(pool.slice(0,take));
+      });
     });
-  });
-  var picked=[];
-  blocks.forEach(function(b){picked=picked.concat(shuffle(b));});
+    var out=[];
+    blocks.forEach(function(b){out=out.concat(shuffle(b));});
+    return out;
+  },true);
   S={subject:subject,mode:"exam",
      title:subjectInfo(subject).examTitle+" — يبدأ بالسهل",
-     qs:prepareQuestions(picked),answers:new Array(30).fill(null),
+     qs:prepareQuestions(picked,subject),answers:new Array(30).fill(null),
      flags:new Array(30).fill(false),cur:0,locked:new Array(30).fill(false),
      seconds:45*60,timer:null};
   openQuiz();startTimer();
@@ -1684,10 +1729,13 @@ function startExam(subject){
 function startQuick(subject){
   subject=normSubject(subject);
   if(guardStudentName(function(){startQuick(subject);}))return;
-  /* متدرج أيضاً: 4 سهلة ثم 3 متوسطة ثم 3 صعبة */
-  var picked=shuffle(pickBalanced(1,4,subject)).concat(
-    shuffle(pickBalanced(2,3,subject)),shuffle(pickBalanced(3,3,subject)));
-  var qs=prepareQuestions(picked);
+  /* متدرج أيضاً: 4 سهلة ثم 3 متوسطة ثم 3 صعبة، وكل محاولة مجموعة
+     مختلفة: نصف الأسئلة على الأقل جديد عن المحاولة السابقة مباشرة */
+  var picked=pickDifferentAttempt(subject,"quick",null,function(){
+    return shuffle(pickBalanced(1,4,subject)).concat(
+      shuffle(pickBalanced(2,3,subject)),shuffle(pickBalanced(3,3,subject)));
+  },true);
+  var qs=prepareQuestions(picked,subject);
   S={subject:subject,mode:"quick",
      title:subjectInfo(subject).quickTitle+" — يبدأ بالسهل",
      qs:qs,answers:new Array(10).fill(null),flags:new Array(10).fill(false),
