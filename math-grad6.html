@@ -39,6 +39,7 @@ input{font-family:inherit;min-height:44px}
 .hidden{display:none!important}
 .m{font-weight:800;unicode-bidi:isolate;white-space:nowrap}
 .seq{unicode-bidi:isolate}
+.expr{font-weight:800}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-weight:800}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .35em}
 .frac>span:last-child{padding:0 .35em}
@@ -696,7 +697,7 @@ var CHAPTERS = [
   {n:1,color:"#0b7a7d",title:"الجبر: الأنماط العددية والدوال",
    lessons:["الخطوات الأربع لحل المسألة","العوامل الأولية","القوى والأسس","ترتيب العمليات","المتغيرات والعبارات","الدوال","التخمين والتحقق","المعادلات"],
    rules:["العدد الأولي له قاسمان فقط: 1 ونفسه. والتحليل إلى العوامل الأولية يُكتب غالباً باستعمال الأسس.",
-          "ترتيب العمليات: الأقواس أولاً، ثم القوى، ثم الضرب والقسمة من اليسار إلى اليمين، ثم الجمع والطرح.",
+          "ترتيب العمليات: الأقواس أولاً، ثم القوى، ثم الضرب والقسمة من اليمين إلى اليسار، ثم الجمع والطرح من اليمين إلى اليسار.",
           "العبارة الجبرية فيها متغير بلا إشارة مساواة، أما المعادلة فهي جملة تحتوي إشارة (=).",
           "الدالة علاقة تعطي مخرجة واحدة فقط لكل مدخلة، وقاعدتها تربط المدخلة بالمخرجة.",
           "الخطوات الأربع لحل المسألة: افهم، خطّط، حلّ، تحقّق. وانتبه للمعلومات الزائدة التي لا تحتاجها. والعدد 1 ليس أولياً ولا غير أولي."]},
@@ -871,15 +872,15 @@ var BANK = [
 {ch:3,d:2,skill:"القسمة على كسر عشري",q:"ناتج قسمة <span class='m' dir='ltr'>7.2 ÷ 0.8</span> يساوي:",
  opts:["<span class='m' dir='ltr'>0.9</span>","<span class='m' dir='ltr'>9</span>","<span class='m' dir='ltr'>90</span>","<span class='m' dir='ltr'>8</span>"],a:1,
  why:"نحرّك الفاصلة منزلة واحدة في العددين: 72 ÷ 8 = 9."},
-{ch:3,d:2,skill:"تقدير ناتج الضرب",q:"التقدير الأنسب لناتج <span class='m' dir='ltr'>4.9 × 6.2</span> هو:",
+{ch:3,d:2,skill:"تقدير ناتج الضرب",q:"التقدير الأنسب لناتج <span class='m' dir='ltr'>4.9 × 6.2</span> بالتقريب إلى أقرب عدد كلي هو:",
  opts:["<span class='m' dir='ltr'>24</span>","<span class='m' dir='ltr'>30</span>","<span class='m' dir='ltr'>36</span>","<span class='m' dir='ltr'>11</span>"],a:1,
  why:"نقرّب إلى أقرب عدد كلي: 5 × 6 = 30، وهو تقدير مناسب."},
 {ch:3,d:1,skill:"تمثيل الكسور العشرية",q:"يُكتب العدد «أربعة وسبعون من مئة» بالصيغة القياسية على الصورة:",
  opts:["<span class='m' dir='ltr'>74.0</span>","<span class='m' dir='ltr'>7.4</span>","<span class='m' dir='ltr'>0.74</span>","<span class='m' dir='ltr'>0.074</span>"],a:2,
  why:"«من مئة» تعني أن آخر منزلة هي أجزاء المئة، فالعدد 0.74."},
-{ch:3,d:2,skill:"تقدير ناتج القسمة",q:"التقدير الأنسب لناتج <span class='m' dir='ltr'>47.8 ÷ 6.1</span> هو:",
+{ch:3,d:2,skill:"تقدير ناتج القسمة",q:"التقدير الأنسب لناتج <span class='m' dir='ltr'>47.8 ÷ 6.1</span> بالتقريب إلى أقرب عدد كلي هو:",
  opts:["6","7","8","9"],a:2,
- why:"نقرّب العددين إلى أعداد يسهل قسمتها: 47.8 ≈ 48 و6.1 ≈ 6، و48 ÷ 6 = 8."},
+ why:"نقرّب العددين إلى أقرب عدد كلي: 47.8 ≈ 48 و6.1 ≈ 6، و48 ÷ 6 = 8."},
 
 /* ---------- الفصل 4 ---------- */
 {ch:4,d:2,skill:"القواسم المشتركة",q:"العدد الذي لا يُعتبر قاسماً مشتركاً للعددين 42 و 28 هو:",
@@ -998,7 +999,7 @@ var BANK = [
  why:"في خطوة «افهم» نحدّد المعطيات اللازمة: 48 كتاباً و6 رفوف والتوزيع بالتساوي. أما عمر الأمين فمعلومة زائدة لا تؤثر في الحل."},
 {ch:1,d:2,skill:"ترتيب العمليات",q:"قيمة العبارة <span class='m' dir='ltr'>48 ÷ (2 + 6) × 4 − 3</span> هي:",
  opts:["3","21","27","45"],a:1,
- why:"الأقواس أولاً: 2+6=8، ثم القسمة والضرب من اليسار إلى اليمين: 48÷8=6، و6×4=24، ثم الطرح: 24−3=21."},
+ why:"الأقواس أولاً: 2+6=8، ثم القسمة والضرب من اليمين إلى اليسار: 48÷8=6، و6×4=24، ثم الطرح: 24−3=21."},
 {ch:1,d:2,skill:"قيمة عبارة بمتغيرين",q:"إذا كانت <span class='m'>س = 9</span> و<span class='m'>ص = 7</span>، فما قيمة العبارة <span class='m'>3س − ص</span>؟",
  opts:["16","20","27","34"],a:1,
  why:"نعوّض: 3 × 9 − 7 = 27 − 7 = 20."},
@@ -1098,7 +1099,7 @@ var BANK = [
  opts:["<span class='m' dir='ltr'>4.5</span>","<span class='m' dir='ltr'>0.45</span>","<span class='m' dir='ltr'>0.045</span>","<span class='m' dir='ltr'>45.0</span>"],a:1,
  why:"المظلل 45 من 100، أي 45/100، ويُكتب عشرياً 0.45."},
 {ch:3,d:2,skill:"تقريب كسر عشري",q:"تقريب الكسر العشري <span class='m' dir='ltr'>15.476</span> إلى أقرب جزء من عشرة هو:",
- opts:["<span class='m' dir='ltr'>15.4</span>","<span class='m' dir='ltr'>15.5</span>","<span class='m' dir='ltr'>15.48</span>","<span class='m' dir='ltr'>16</span>"],a:1,
+ opts:["<span class='m' dir='ltr'>15.4</span>","<span class='m' dir='ltr'>15.5</span>","<span class='m' dir='ltr'>15.6</span>","<span class='m' dir='ltr'>16</span>"],a:1,
  why:"رقم أجزاء المئة هو 7، وهو 5 فأكثر، فنرفع رقم الأعشار من 4 إلى 5: الناتج 15.5."},
 {ch:3,d:2,skill:"الضرب في قوى العشرة",q:"ناتج ضرب <span class='m' dir='ltr'>43.765 × 10</span> يساوي:",
  opts:["<span class='m' dir='ltr'>4.3765</span>","<span class='m' dir='ltr'>437.65</span>","<span class='m' dir='ltr'>4376.5</span>","<span class='m' dir='ltr'>43.7650</span>"],a:1,
@@ -1121,7 +1122,7 @@ var BANK = [
 {ch:3,d:3,skill:"ترتيب الكميات العشرية",q:"أطوال أربع شتلات بالسنتمتر: <span class='m' dir='ltr'>3.53 ، 3.23 ، 3.35 ، 3.30</span>. أيّ ترتيب لها من الأكبر إلى الأصغر صحيح؟",
  opts:["3.53 ، 3.35 ، 3.30 ، 3.23","3.23 ، 3.30 ، 3.35 ، 3.53","3.53 ، 3.30 ، 3.35 ، 3.23","3.35 ، 3.53 ، 3.30 ، 3.23"],a:0,
  why:"نقارن منزلة أجزاء العشرة ثم أجزاء المئة: الأكبر 3.53، ثم 3.35، ثم 3.30، ثم الأصغر 3.23. ويُقرأ الترتيب من اليمين فيبدأ بالأكبر."},
-{ch:3,d:3,skill:"التحقق من معقولية الإجابة",q:"قال طالب إن ناتج <span class='m' dir='ltr'>9.8 × 5.2</span> يساوي <span class='m' dir='ltr'>5.096</span>. لماذا لا تُعدّ إجابته معقولة؟",
+{ch:3,d:3,skill:"التحقق من معقولية الإجابة",q:"قال طالب إن ناتج <span class='m' dir='ltr'>9.8 × 5.2</span> يساوي <span class='m' dir='ltr'>5.096</span>. بالتقريب إلى أقرب عدد كلي، لماذا لا تُعدّ إجابته معقولة؟",
  opts:["لأن الناتج يجب أن يكون أصغر من 5","لأن 9.8 × 5.2 قريب من 10 × 5 = 50","لأن ضرب كسرين عشريين يعطي دائماً عدداً كلياً","لأن 9.8 أكبر من 5.2"],a:1,
  why:"بالتقدير: 9.8 ≈ 10 و5.2 ≈ 5، فالناتج قريب من 50، لا من 5.096. يبدو أن الطالب أخطأ في موضع الفاصلة العشرية."},
 
@@ -1240,7 +1241,7 @@ var BANK = [
  why:"48=16×3=2⁴×3، والعدد 4 في البديل الأخير ليس أولياً."},
 {ch:1,d:2,skill:"ترتيب العمليات",q:"قيمة العبارة <span class='m' dir='ltr'>18 + 6 ÷ 3 × 2</span> هي:",
  opts:["34","20","22","16"],a:2,
- why:"القسمة والضرب قبل الجمع ومن اليسار إلى اليمين: 6÷3=2 ثم 2×2=4 ثم 18+4=22."},
+ why:"القسمة والضرب قبل الجمع ومن اليمين إلى اليسار: 6÷3=2 ثم 2×2=4 ثم 18+4=22."},
 {ch:1,d:2,skill:"كتابة عبارة جبرية",q:"عمر ليلى <span class='m'>س</span> سنة، وعمر أختها يقلّ عن مثلي عمر ليلى بـ 3 سنوات. أيّ عبارة تمثّل عمر الأخت؟",
  opts:["<span class='m'>2س + 3</span>","<span class='m'>س − 3</span>","<span class='m'>3س − 2</span>","<span class='m'>2س − 3</span>"],a:3,
  why:"مثلا عمر ليلى = 2س، ويقلّ عمر الأخت عنهما بـ 3، فنطرح 3: 2س−3."},
@@ -1321,7 +1322,7 @@ var BANK = [
  opts:["0.6","0.58","0.605","0.59"],a:2,
  why:"بمحاذاة الفاصلة: 0.605 أكبر من 0.600 و0.590 و0.580."},
 {ch:3,d:1,skill:"تقريب كسر عشري",q:"تقريب العدد 6.847 إلى أقرب جزء من عشرة هو:",
- opts:["6.9","6.8","6.85","7"],a:1,
+ opts:["6.9","6.8","6.7","7"],a:1,
  why:"الرقم بعد منزلة الأعشار هو 4، وهو أصغر من 5، فيبقى الرقم 8 كما هو: 6.8."},
 {ch:3,d:1,skill:"جمع الكسور العشرية",q:"ناتج <span class='m' dir='ltr'>3.45 + 2.7</span> يساوي:",
  opts:["5.52","6.15","6.52","5.15"],a:1,
@@ -1341,7 +1342,7 @@ var BANK = [
 {ch:3,d:2,skill:"ترتيب الكسور العشرية",q:"الترتيب التصاعدي الصحيح للأعداد 2.9 ، 2.09 ، 2.99 ، 2.19 هو:",
  opts:["2.09 ، 2.19 ، 2.9 ، 2.99","2.99 ، 2.9 ، 2.19 ، 2.09","2.9 ، 2.99 ، 2.09 ، 2.19","2.19 ، 2.09 ، 2.99 ، 2.9"],a:0,
  why:"التصاعدي يبدأ بالأصغر: 2.09 ثم 2.19 ثم 2.90 ثم 2.99."},
-{ch:3,d:2,skill:"تقدير ناتج الضرب",q:"أفضل تقدير لناتج <span class='m' dir='ltr'>4.9 × 6.1</span> هو:",
+{ch:3,d:2,skill:"تقدير ناتج الضرب",q:"أفضل تقدير لناتج <span class='m' dir='ltr'>4.9 × 6.1</span> بالتقريب إلى أقرب عدد كلي هو:",
  opts:["24","30","36","42"],a:1,
  why:"نقرّب: 4.9≈5 و6.1≈6، والتقدير 5×6=30."},
 {ch:3,d:3,skill:"القسمة على كسر عشري",q:"ناتج <span class='m' dir='ltr'>12.6 ÷ 0.35</span> يساوي:",
@@ -1356,7 +1357,7 @@ var BANK = [
 {ch:3,d:3,skill:"تكوين عدد عشري",q:"أكبر عدد عشري يمكن تكوينه من الأرقام 5 ، 2 ، 8 ، 1 إذا كانت الفاصلة بعد رقمين هو:",
  opts:["85.21","58.21","85.12","21.85"],a:0,
  why:"نضع أكبر رقمين في الجزء الصحيح مرتبين تنازلياً 85، ثم أكبر الباقي في الأعشار: 85.21."},
-{ch:3,d:3,skill:"التحقق من معقولية الإجابة",q:"قال طالب إن ناتج <span class='m' dir='ltr'>0.98 × 5.2</span> يساوي 50.96. الحكم الصحيح على إجابته:",
+{ch:3,d:3,skill:"التحقق من معقولية الإجابة",q:"قال طالب إن ناتج <span class='m' dir='ltr'>0.98 × 5.2</span> يساوي 50.96. بالتقريب إلى أقرب عدد كلي، الحكم الصحيح على إجابته:",
  opts:["صحيحة تماماً","غير معقولة؛ فالناتج قريب من 5 لأن 0.98 قريب من 1","غير معقولة؛ فالناتج قريب من 0.5","صحيحة لأن الضرب يكبّر دائماً"],a:1,
  why:"0.98 قريب من 1، فيكون الناتج قريباً من 5.2، وموضع الفاصلة في إجابته خطأ."},
 {ch:4,d:1,skill:"تبسيط الكسور",q:"أبسط صورة للكسر {12/18} هي:",
@@ -1459,7 +1460,7 @@ BANK = BANK.concat([
 [1, 1, "اختيار من متعدد: الأعداد الأولية", "أيّ الأعداد الآتية يعدّ عدداً أولياً؟", ["39", "49", "53", "57"], 2, "53 لا يقبل القسمة إلا على 1 وعلى نفسه، أما 39 و57 فيقبلان القسمة على 3، و49 = 7 × 7."],
 [1, 1, "إكمال فراغ: قيمة عبارة جبرية", "إذا كانت <span class='m'>س = 6</span>، فأكمل الفراغ: قيمة العبارة <span class='m'>5س − 4</span> تساوي ........", ["26", "34", "30", "14"], 0, "نعوّض: 5 × 6 − 4 = 30 − 4 = 26."],
 [1, 1, "إكمال فراغ: حل معادلة", "أكمل الفراغ: حلّ المعادلة <span class='m'>ص + 13 = 31</span> هو ص = ........", ["44", "18", "28", "19"], 1, "نطرح 13 من الطرفين: ص = 31 − 13 = 18."],
-[1, 2, "مسألة مقالية قصيرة: ترتيب العمليات", "أوجد قيمة العبارة: <span class='m' dir='ltr'>18 + 6 ÷ 3 × 2</span>", ["16", "22", "24", "12"], 1, "القسمة والضرب قبل الجمع، ومن اليسار إلى اليمين: 6 ÷ 3 = 2، ثم 2 × 2 = 4، ثم 18 + 4 = 22."],
+[1, 2, "مسألة مقالية قصيرة: ترتيب العمليات", "أوجد قيمة العبارة: <span class='m' dir='ltr'>18 + 6 ÷ 3 × 2</span>", ["16", "22", "24", "12"], 1, "القسمة والضرب قبل الجمع، ومن اليمين إلى اليسار: 6 ÷ 3 = 2، ثم 2 × 2 = 4، ثم 18 + 4 = 22."],
 [1, 2, "مسألة مقالية قصيرة: العوامل الأولية", "حلّل العدد 84 إلى عوامله الأولية باستعمال الأسس:", ["<span class='m' dir='ltr'>2² × 3 × 7</span>", "<span class='m' dir='ltr'>2 × 3² × 7</span>", "<span class='m' dir='ltr'>2³ × 3 × 7</span>", "<span class='m' dir='ltr'>4 × 3 × 7</span>"], 0, "84 = 4 × 21 = (2 × 2) × 3 × 7 = 2² × 3 × 7، والعدد 4 ليس أولياً."],
 [1, 2, "جدول: قاعدة دالة", "في جدول دالة، المدخلات 2 ، 3 ، 4 والمخرجات على الترتيب 9 ، 13 ، 17. قاعدة الدالة هي:", ["<span class='m'>س + 7</span>", "<span class='m'>4س + 1</span>", "<span class='m'>3س + 3</span>", "<span class='m'>5س − 1</span>"], 1, "نختبر القاعدة: 4 × 2 + 1 = 9، و4 × 3 + 1 = 13، و4 × 4 + 1 = 17."],
 [1, 2, "التخمين والتحقق", "عددان حاصل ضربهما 72، والفرق بينهما 6. العددان هما:", ["9 و8", "12 و6", "18 و4", "24 و3"], 1, "12 × 6 = 72، والفرق بينهما 12 − 6 = 6."],
@@ -1940,10 +1941,15 @@ function fmtText(s){
      كل عنصر معزول الاتجاه حتى لا تنعكس أرقامه أو كسره داخلياً،
      والإجابات والترتيب المنطقي للعناصر لا يتغيران. */
   var held=[];
-  function hold(html){held.push(html);return "\u0001SEQ"+(held.length-1)+"\u0001";}
+  function hold(html){
+    held.push(html);
+    return "\u0001SEQ"+String(held.length-1).replace(/\d/g,function(d){return "abcdefghij"[+d];})+"\u0001";
+  }
   function seqHTML(parts,bold){
     return "<span class='seq' dir='rtl'>"+parts.map(function(p){
       p=p.trim();
+      var mixed=p.match(/^(\d+)(<span class='frac'>[\s\S]*<\/span>)$/);
+      if(mixed)return "<span class='seq' dir='rtl'><bdi dir='ltr'>"+mixed[1]+"</bdi>"+mixed[2]+"</span>";
       if(p.indexOf("<span")===0)return p;
       return bold?"<span class='m' dir='ltr'>"+p+"</span>":"<bdi dir='ltr'>"+p+"</bdi>";
     }).join(" ، ")+"</span>";
@@ -1952,14 +1958,142 @@ function fmtText(s){
   out=out.replace(/<span class='m' dir='ltr'>([\d.]+(?:\s*،\s*(?:[\d.]+|…))+)<\/span>/g,function(_,inner){
     return hold(seqHTML(inner.split("،"),true));
   });
-  var item="(?:<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
+  /* عبارات معزولة أصلاً في نص السؤال (كالمربع بجوار العدد الصغير) تبقى كما هي */
+  out=out.replace(/<span class='seq' dir='rtl'>[\s\S]*?<\/span>/g,function(m){return hold(m);});
+  /* فكّ span.m حول العبارات المركبة حتى تُعاد كتابتها رمزاً رمزاً أدناه؛
+     العدد أو المتغير المفرد يبقى معزولاً كما هو */
+  out=out.replace(/<span class='m'(?: dir='ltr')?>([^<]*(?:<span class='frac'><span>[^<]*<\/span><span>[^<]*<\/span><\/span>[^<]*)*)<\/span>/g,function(m,inner){
+    if(inner.indexOf("،")>=0)return m;
+    return /[+\-−×÷=\/≈≤≥()⁰¹²³⁴⁵⁶⁷⁸⁹]|\d[سصنتل]/.test(inner)?inner:m;
+  });
+  /* العبارات الرياضية المركبة (خصائص العمليات، الأقواس، التساوي،
+     ترتيب العمليات، المعادلات) تُقرأ من اليمين رمزاً رمزاً كما في
+     «(٥+٨)+٢ = ٥+(٨+٢)»: أول رمز منطقياً أقصى اليمين، والقوسان
+     ينعكسان تلقائياً في الاتجاه العربي فيبقى ما داخل القوسين مجمّعاً،
+     والأسّ بعد أساسه، ومعامل المتغير قبل متغيره، وبسط الكسر المائل
+     قبل مقامه. العدد العشري وحده معزول حتى لا تنعكس منازله داخلياً.
+     بدون هذا العزل تتشوّش العبارة عند تحويل الأرقام إلى العربية
+     المشرقية: يتبدّل الطرفان وتتفكك الأقواس. */
+  var tokenRe=new RegExp(
+    "<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
+    "|\\d+(?:\\.\\d+)?[سصنتل]?[٪%]?|[سصنتل]|□|…+|\\.{4,}"+
+    "|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|&lt;|&gt;|[()+\\-−×÷/=≈≤≥]","g");
+  function isArabicLetter(ch){return !!ch&&/[\u0621-\u064A]/.test(ch);}
+  function tokenType(t){
+    if(t.indexOf("<span class='frac'")===0)return "operand";
+    if(t==="("||t===")")return t;
+    if(/^[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(t))return "exp";
+    if(/^(?:&lt;|&gt;|[+\-−×÷/=≈≤≥])$/.test(t))return "op";
+    return "operand";
+  }
+  function operandHTML(t){
+    if(t.indexOf("<span")===0)return t;
+    var m=t.match(/^(\d+(?:\.\d+)?)([سصنتل])?([٪%])?$/);
+    if(m)return "<bdi dir='ltr'>"+m[1]+"</bdi>"+(m[2]?"<bdi>"+m[2]+"</bdi>":"")+(m[3]||"");
+    return "<bdi>"+t+"</bdi>";
+  }
+  function exprHTML(tokens){
+    var html=tokens.map(function(tk){
+      if(tk.type!=="operand")return tk.text;
+      if(tk.mixed)return "<bdi dir='ltr'>"+tk.text+"</bdi>"+tk.frac;
+      return operandHTML(tk.text);
+    }).join(" ").replace(/\( /g,"(").replace(/ \)/g,")")
+      .replace(/ ([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,"$1");
+    return "<span class='seq expr' dir='rtl'>"+html+"</span>";
+  }
+  function validExpr(tokens){
+    if(tokens.length===1){
+      var only=tokens[0];
+      return only.type==="operand"&&(only.mixed||/^\d+(?:\.\d+)?[سصنتل]/.test(only.text));
+    }
+    if(tokens.length<2)return false;
+    var hasOp=false,hasPower=false,hasCoeff=false,hasMixed=false,depth=0;
+    for(var i=0;i<tokens.length;i++){
+      var tk=tokens[i],prev=tokens[i-1],next=tokens[i+1];
+      if(tk.type==="op"){
+        hasOp=true;
+        if(!prev||!next)return false;
+        if(!(prev.type==="operand"||prev.type===")"||prev.type==="exp"))return false;
+        if(!(next.type==="operand"||next.type==="("))return false;
+      }else if(tk.type==="("){
+        depth++;
+        if(prev&&!(prev.type==="op"||prev.type==="("))return false;
+        if(!next||!(next.type==="operand"||next.type==="("))return false;
+      }else if(tk.type===")"){
+        depth--;if(depth<0)return false;
+        if(!prev||!(prev.type==="operand"||prev.type===")"||prev.type==="exp"))return false;
+        if(next&&!(next.type==="op"||next.type===")"||next.type==="exp"))return false;
+      }else if(tk.type==="exp"){
+        hasPower=true;
+        if(!prev||!(prev.type==="operand"||prev.type===")"))return false;
+        if(next&&!(next.type==="op"||next.type===")"))return false;
+      }else{
+        if(tk.mixed)hasMixed=true;
+        if(/^\d+(?:\.\d+)?[سصنتل]/.test(tk.text))hasCoeff=true;
+        if(prev&&(prev.type==="operand"||prev.type===")"||prev.type==="exp"))return false;
+        if(next&&(next.type==="operand"||next.type==="("))return false;
+      }
+    }
+    if(depth!==0)return false;
+    return hasOp||hasPower||hasCoeff||hasMixed;
+  }
+  var result="",last=0,run=[],runEnd=0,tm;
+  function flushRun(){
+    if(!run.length)return;
+    var tokens=[],i,tk;
+    for(i=0;i<run.length;i++){
+      tk=run[i];
+      if(tk.type==="operand"&&/^\d+$/.test(tk.text)&&run[i+1]&&
+         run[i+1].type==="operand"&&run[i+1].gap===""&&
+         run[i+1].text.indexOf("<span class='frac'")===0){
+        tokens.push({type:"operand",text:tk.text,frac:run[i+1].text,
+                     mixed:true,start:tk.start,end:run[i+1].end});
+        i++;
+      }else tokens.push(tk);
+    }
+    /* أطول عبارة صحيحة من كل موضع؛ ما حولها (عدد قبل قوس تفسيري
+       أو عامل بلا طرف ثانٍ) يبقى نصاً عادياً كما هو */
+    for(var a=0;a<tokens.length;a++){
+      var chosen=null;
+      for(var b=tokens.length;b>a;b--){
+        if(validExpr(tokens.slice(a,b))){chosen=tokens.slice(a,b);break;}
+      }
+      if(chosen){
+        result+=out.slice(last,chosen[0].start)+hold(exprHTML(chosen));
+        last=chosen[chosen.length-1].end;
+        a+=chosen.length-1;
+      }
+    }
+    run=[];
+  }
+  while((tm=tokenRe.exec(out))!==null){
+    var text=tm[0],start=tm.index,end=start+text.length;
+    if(/^[سصنتل]$/.test(text)&&isArabicLetter(out.charAt(end))){
+      flushRun();continue;
+    }
+    if(/^[سصنتل]$/.test(text)&&isArabicLetter(out.charAt(start-1))&&
+       !(out.charAt(start-1)==="و"&&!isArabicLetter(out.charAt(start-2)))){
+      flushRun();continue;
+    }
+    var coeff=text.match(/^(\d+(?:\.\d+)?)([سصنتل])[٪%]?$/);
+    if(coeff&&isArabicLetter(out.charAt(end))){
+      text=coeff[1];end=start+text.length;tokenRe.lastIndex=end;
+    }
+    var gap=run.length?out.slice(runEnd,start):"";
+    if(run.length&&!/^\s*$/.test(gap))flushRun();
+    run.push({type:tokenType(text),text:text,start:start,end:end,
+              gap:run.length?gap:""});
+    runEnd=end;
+  }
+  flushRun();
+  out=result+out.slice(last);
+  /* تسلسلات الترتيب والبيانات والأنماط، ومنها الأعداد الكسرية كاملةً */
+  var item="(?:\\d+<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
+           "|<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
            "|<span class='m' dir='ltr'>[^<]*</span>|\\d+(?:\\.\\d+)?)";
   var seq=new RegExp(item+"(?:\\s*،\\s*"+item+")+(?:\\s*،\\s*…)?","g");
   out=out.replace(seq,function(m){return seqHTML(m.split("،"),false);});
-  /* تعبيرات المقارنة والمساواة بين عددين أو كسرين تُقرأ من اليمين أيضاً:
-     الطرف الأول منطقياً أقصى اليمين، وعلامتا الأصغر والأكبر تنعكسان
-     تلقائياً في الاتجاه العربي فيبقى معنى العلاقة صحيحاً عند القراءة
-     من اليمين. لا نمسّ المعادلات المركبة (عمليات قبل الطرف أو بعده). */
+  /* احتياط: مقارنة أو مساواة بسيطة بين طرفين معزولين أصلاً في span.m */
   var operand="(?:<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
               "|<span class='m' dir='ltr'>[\\d.]+</span>|\\d+(?:\\.\\d+)?(?:/\\d+)?٪?)";
   var cmp=new RegExp("(^|[^ \\d.+\\-−×÷*/=<>()≈≤≥]\\s*)("+operand+")\\s*(=|≈|≤|≥|&lt;|&gt;)\\s*("+operand+")(?!\\s*[\\d+\\-−×÷*/=<>()≈≤≥])","g");
@@ -1967,7 +2101,11 @@ function fmtText(s){
   out=out.replace(cmp,function(_,pre,left,sym,right){
     return pre+"<span class='seq' dir='rtl'>"+isolate(left)+" "+sym+" "+isolate(right)+"</span>";
   });
-  return out.replace(/\u0001SEQ(\d+)\u0001/g,function(_,i){return held[+i];});
+  return out.replace(/\u0001SEQ([a-j]+)\u0001/g,function(_,code){
+    var idx=0;
+    for(var i=0;i<code.length;i++)idx=idx*10+"abcdefghij".indexOf(code.charAt(i));
+    return held[idx];
+  });
 }
 /* أرقام الرياضيات بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩:
    التحويل عند العرض فقط، بعد fmtText، حتى تبقى بيانات البنك
