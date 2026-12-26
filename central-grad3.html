@@ -908,8 +908,11 @@ function prepareQuestions(list){
    نماذج ١٤٤٧هـ المنشورة (رياضيات الدمام والأحساء، علوم الأحساء،
    لغتي تبوك لعدم توفر نموذج شرقي منشور مجاناً): لكل مادة ثلاثة
    نماذج من ٣٠ سؤالاً، وكل نموذج مصفوفة حصص [مستوى][فصل/محور]
-   مجموعها ٣٠ متوازنة حول نسب النماذج المحللة، والنماذج الثلاثة
-   مجتمعة تغطي كل أفكار دروس الفصل الأول وأسئلة الكتاب بلا تداخل. */
+   مجموعها ٣٠ متوازنة حول نسب النماذج المحللة. الحصص توزيع فقط
+   لا مجموعة أسئلة ثابتة: كل محاولة تُسحب من جديد من بنك المادة
+   كله بنفس التوزيع الشامل، مفضّلة الأسئلة والأفكار التي لم تظهر
+   في الجلسة، فتتغير أسئلة النموذج عند إعادته ولا تتكرر بين
+   النماذج ما دام في البنك أسئلة جديدة في كل خلية. */
 var EXAM_MODELS={
   math:[
     {name:"النموذج ١: المتوقع الأساسي",quota:[[3,2,2,3,2],[3,3,2,2,2],[1,1,1,1,2]]},
@@ -935,141 +938,137 @@ function examModel(subject,model){
   if(n<1||n>list.length)n=1;
   return {n:n,name:list[n-1].name,quota:list[n-1].quota};
 }
-/* النماذج الثلاثة لكل مادة مجموعات ثابتة محددة عند التحميل بتقسيم
-   حتمي: أولاً سؤال واحد على الأقل لكل فكرة (فصل×مهارة) في البنك —
-   الأفكار المحصورة في مستوى واحد أولاً حتى لا تُزاحمها غيرها —
-   ثم تُستكمل حصص كل نموذج مفضّلة مهارات لم تظهر فيه بعد، مع
-   إصلاح بالتبديل لأي فكرة بقيت بلا تمثيل. النتيجة: ٩٠ سؤالاً بلا
-   أي تداخل بين النماذج الثلاثة تغطي أفكار المادة كلها (رياضيات
-   ٧١/٧١، لغتي ٣٣/٣٣، علوم ٤٣/٤٣ في دروسها الاثني عشر)، وكل
-   نموذج وحده ٣٠ سؤالاً متوازن الفصول والمستويات. ما خارج النماذج
-   الثلاثة احتياطي تُسحب منه أسئلة إعادة النموذج بنفس توزيعه. */
-function hashText(t){var h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))>>>0;}return h;}
-function buildExamSets(subject){
-  var bank=subjectBank(subject),quotas=EXAM_MODELS[subject].map(function(m){return m.quota;});
-  var needs=quotas.map(function(m){return m.map(function(r){return r.slice();});});
-  var sets=[[],[],[]],used={},modelSkills=[{}, {},{}],covered={};
-  function key(q){return q.ch+"|"+q.skill;}
-  function assign(m,q){
-    sets[m].push(q);used[questionId(q)]=1;
-    needs[m][(q.d||2)-1][q.ch-1]--;
-    modelSkills[m][key(q)]=1;covered[key(q)]=1;
-  }
-  var bySkill={};
-  bank.forEach(function(q){(bySkill[key(q)]=bySkill[key(q)]||[]).push(q);});
-  var skills=Object.keys(bySkill).sort(function(a,b){
-    var la={},lb={};
-    bySkill[a].forEach(function(q){la[q.d||2]=1;});
-    bySkill[b].forEach(function(q){lb[q.d||2]=1;});
-    var ca=Object.keys(la).length,cb=Object.keys(lb).length;
-    if(ca!==cb)return ca-cb;
-    if(bySkill[a].length!==bySkill[b].length)return bySkill[a].length-bySkill[b].length;
-    return hashText(a)-hashText(b);
-  });
-  skills.forEach(function(sk){
-    var best=null;
-    bySkill[sk].filter(function(q){return !used[questionId(q)];}).forEach(function(q){
-      var d=(q.d||2)-1,cellTot=needs[0][d][q.ch-1]+needs[1][d][q.ch-1]+needs[2][d][q.ch-1];
-      for(var m=0;m<3;m++){
-        if(needs[m][d][q.ch-1]<=0)continue;
-        var score=cellTot*10+needs[m][d][q.ch-1]*3-sets[m].length*0.1;
-        if(!best||score>best.score)best={m:m,q:q,score:score};
-      }
-    });
-    if(best)assign(best.m,best.q);
-  });
-  for(var m=0;m<3;m++)for(var d=1;d<=3;d++)for(var ch=1;ch<=quotas[0][0].length;ch++){
-    while(needs[m][d-1][ch-1]>0){
-      var pool=bank.filter(function(q){
-        return !used[questionId(q)]&&q.ch===ch&&(q.d||2)===d;
-      }).sort(function(a,b){
-        var na=modelSkills[m][key(a)]?1:0,nb=modelSkills[m][key(b)]?1:0;
-        if(na!==nb)return na-nb;
-        return hashText(a.q+a.opts.join("~"))-hashText(b.q+b.opts.join("~"));
-      });
-      if(!pool.length)break;
-      assign(m,pool[0]);
-    }
-  }
-  for(var iter=0;iter<50;iter++){
-    var missing=Object.keys(bySkill).filter(function(sk){return !covered[sk];});
-    if(!missing.length)break;
-    var counts={},done=false;
-    sets.forEach(function(set){set.forEach(function(q){counts[key(q)]=(counts[key(q)]||0)+1;});});
-    for(var i=0;i<missing.length&&!done;i++){
-      var cands=bySkill[missing[i]].filter(function(q){return !used[questionId(q)];});
-      for(var j=0;j<cands.length&&!done;j++){
-        for(var m2=0;m2<3&&!done;m2++){
-          for(var k=0;k<sets[m2].length;k++){
-            var old=sets[m2][k];
-            if(old.ch===cands[j].ch&&(old.d||2)===(cands[j].d||2)&&counts[key(old)]>=2){
-              delete used[questionId(old)];
-              sets[m2][k]=cands[j];used[questionId(cands[j])]=1;
-              covered[missing[i]]=1;
-              if(!sets.some(function(set){return set.some(function(q){return key(q)===key(old);});}))
-                delete covered[key(old)];
-              done=true;break;
-            }
-          }
-        }
-      }
-    }
-    if(!done)break;
-  }
-  return sets;
-}
-var EXAM_SETS={};
-var QUESTION_HOME={};
-["math","lughati","science"].forEach(function(subject){
-  EXAM_SETS[subject]=buildExamSets(subject);
-  EXAM_SETS[subject].forEach(function(set,m){
-    set.forEach(function(q){QUESTION_HOME[subject+"|"+questionId(q)]=m+1;});
-  });
-});
+/* لا توجد مجموعة ثابتة لأي نموذج: pickExamQuestions تسحب كل محاولة
+   من البنك كله بحصص النموذج نفسه، وfreshQuestions تتذكر ما ظهر في
+   الجلسة (سؤالاً وفكرة) وتختار من مرشحين عشوائيين الأقل تداخلاً
+   مع آخر محاكاة ومع آخر محاولة للنموذج نفسه، والأكثر أسئلة وأفكاراً
+   جديدة، مع تنويع الأفكار داخل المحاولة الواحدة قدر الإمكان. */
 var LAST_ATTEMPT={};
+var LAST_EXAM_ATTEMPT={};
 var SEEN_QUESTIONS={};
+var SEEN_SKILLS={};
 var ATTEMPT_SEQ=0;
 var FRESH_LAST=null;
+var FRESH_PREV_EXAM=null;
 var FRESH_SUBJECT=null;
-var FRESH_MODEL=0;
 function questionId(q){return q.ch+"|"+(q.d||2)+"|"+q.q+"|"+q.opts.join("~");}
+function skillId(q){return q.ch+"|"+q.skill;}
 function seenRecord(q){
   return SEEN_QUESTIONS[FRESH_SUBJECT+"|"+questionId(q)]||{count:0,last:0};
 }
+function seenSkillRecord(q){
+  return SEEN_SKILLS[FRESH_SUBJECT+"|"+skillId(q)]||{count:0,last:0};
+}
+function scoreLess(a,b){
+  for(var i=0;i<a.length;i++){
+    if(a[i]!==b[i])return a[i]<b[i];
+  }
+  return false;
+}
 /* نقدّم غير المعروض في المحاولات السابقة داخل الجلسة، ثم الأقل
-   والأقدم ظهوراً؛ والترتيب ثابت فيبقى خلط ما قبل الفرز بين المتساوين */
+   والأقدم ظهوراً سؤالاً وفكرة؛ والترتيب ثابت فيبقى خلط ما قبل
+   الفرز بين المتساوين */
 function preferFresh(pool){
   return pool.slice().sort(function(a,b){
     var ra=seenRecord(a),rb=seenRecord(b);
     if(ra.count!==rb.count)return ra.count-rb.count;
-    if(FRESH_MODEL){
-      var ha=QUESTION_HOME[FRESH_SUBJECT+"|"+questionId(a)]===FRESH_MODEL?0:1;
-      var hb=QUESTION_HOME[FRESH_SUBJECT+"|"+questionId(b)]===FRESH_MODEL?0:1;
-      if(ha!==hb)return ha-hb;
-    }
-    return ra.last-rb.last;
+    var sa=seenSkillRecord(a),sb=seenSkillRecord(b);
+    if(sa.count!==sb.count)return sa.count-sb.count;
+    if(ra.last!==rb.last)return ra.last-rb.last;
+    return sa.last-sb.last;
   });
+}
+/* سحب محاولة محاكاة واحدة: ٣٠ سؤالاً بحصص النموذج بالضبط
+   (مستوى × فصل/محور)، من بنك المادة كله لا من مجموعة ثابتة.
+   عند كل موضع نقدّم: ما لم يكن في آخر محاكاة مباشرة (أياً كان
+   نموذجها)، ثم السؤال غير المعروض في الجلسة، ثم ما لم يكن في
+   آخر محاولة لهذا النموذج، ثم فكرة لم تُختر بعد في هذه المحاولة
+   ولم تظهر كثيراً في الجلسة، ثم الأقدم ظهوراً، والعشوائية بين
+   المتساوين — فتتغير الأسئلة كل مرة وتتنوع الأفكار. نصف المرشحين
+   يقدّم تنويع الفكرة على حداثة السؤال، وfreshQuestions تختار بينهم
+   بالأولويات نفسها فلا يضيع سؤال جديد من أجل التنويع. */
+function pickExamQuestions(subject,em){
+  var bank=subjectBank(subject),chapters=subjectChapters(subject);
+  var selectedIds={},selectedSkills={},blocks=[[],[],[]];
+  var diversify=Math.random()<0.5;
+  var lastSameIds={};
+  if(FRESH_LAST)FRESH_LAST.set.forEach(function(id){lastSameIds[id]=1;});
+  [1,2,3].forEach(function(level){
+    shuffle(chapters).forEach(function(c){
+      var take=em.quota[level-1][c.n-1]||0;
+      for(var t=0;t<take;t++){
+        var best=null,bestScore=null;
+        bank.forEach(function(q){
+          if(q.ch!==c.n||(q.d||2)!==level)return;
+          var id=questionId(q);
+          if(selectedIds[id])return;
+          var rec=seenRecord(q),srec=seenSkillRecord(q);
+          var score=diversify?[
+            FRESH_PREV_EXAM&&FRESH_PREV_EXAM[id]?1:0,
+            lastSameIds[id]?1:0,
+            selectedSkills[skillId(q)]?1:0,
+            rec.count,
+            srec.count,
+            rec.last,
+            srec.last,
+            Math.random()
+          ]:[
+            FRESH_PREV_EXAM&&FRESH_PREV_EXAM[id]?1:0,
+            lastSameIds[id]?1:0,
+            rec.count,
+            selectedSkills[skillId(q)]?1:0,
+            srec.count,
+            rec.last,
+            srec.last,
+            Math.random()
+          ];
+          if(!best||scoreLess(score,bestScore)){best=q;bestScore=score;}
+        });
+        if(best){
+          selectedIds[questionId(best)]=1;
+          selectedSkills[skillId(best)]=1;
+          blocks[level-1].push(best);
+        }
+      }
+    });
+  });
+  var picked=[];
+  blocks.forEach(function(b){picked=picked.concat(shuffle(b));});
+  return picked;
 }
 function freshQuestions(subject,mode,chapter,makePicked,model){
   var key=subject+"|"+mode+"|"+(chapter||0)+"|"+(model||0);
   var last=LAST_ATTEMPT[key]||null;
-  var best=null,bestScore=Infinity;
+  var prevExam=mode==="exam"?(LAST_EXAM_ATTEMPT[subject]||null):null;
+  var best=null,bestScore=null;
   FRESH_LAST=last;
   FRESH_SUBJECT=subject;
-  FRESH_MODEL=model||0;
+  FRESH_PREV_EXAM={};
+  if(prevExam)prevExam.set.forEach(function(id){FRESH_PREV_EXAM[id]=1;});
   for(var t=0;t<40;t++){
     var picked=makePicked();
     var ids=picked.map(questionId);
+    var prevOverlap=prevExam?ids.filter(function(id){return FRESH_PREV_EXAM[id];}).length:0;
     var overlap=last?ids.filter(function(id){return last.set.indexOf(id)>=0;}).length:0;
+    var seenDistinct=picked.filter(function(q){return seenRecord(q).count>0;}).length;
     var seenSum=picked.reduce(function(sum,q){return sum+seenRecord(q).count;},0);
+    var skillSet={};
+    picked.forEach(function(q){skillSet[skillId(q)]=1;});
+    var distinctSkills=Object.keys(skillSet).length;
+    var skillSeenSum=picked.reduce(function(sum,q){return sum+seenSkillRecord(q).count;},0);
     var samePos=last?ids.filter(function(id,i){return last.ids[i]===id;}).length:0;
-    var score=overlap*100000+seenSum*1000+samePos;
-    if(score<bestScore){best=picked;bestScore=score;}
-    if(bestScore===0)break;
+    /* الأولوية: لا تداخل مع آخر محاكاة ولا مع آخر محاولة للمرحلة
+       نفسها، ثم أكبر عدد من الأسئلة الجديدة، وفي المحاكي تنويع
+       الأفكار قبل قلة تكرار الأسئلة المعادة */
+    var score=mode==="exam"
+      ?[prevOverlap,overlap,seenDistinct,-distinctSkills,seenSum,skillSeenSum,samePos]
+      :[prevOverlap,overlap,seenDistinct,seenSum,-distinctSkills,skillSeenSum,samePos];
+    if(!best||scoreLess(score,bestScore)){best=picked;bestScore=score;}
+    if(prevOverlap===0&&overlap===0&&seenDistinct===0&&distinctSkills===picked.length)break;
   }
   FRESH_LAST=null;
   FRESH_SUBJECT=null;
-  FRESH_MODEL=0;
+  FRESH_PREV_EXAM=null;
   var qs=prepareQuestions(best);
   if(last){
     var guard=0;
@@ -1078,14 +1077,22 @@ function freshQuestions(subject,mode,chapter,makePicked,model){
     }
   }
   ATTEMPT_SEQ++;
+  var attemptSkills={};
   best.forEach(function(q){
     var id=subject+"|"+questionId(q);
     var rec=SEEN_QUESTIONS[id]||{count:0,last:0};
     rec.count++;rec.last=ATTEMPT_SEQ;
     SEEN_QUESTIONS[id]=rec;
+    attemptSkills[skillId(q)]=1;
+  });
+  Object.keys(attemptSkills).forEach(function(id){
+    var rec=SEEN_SKILLS[subject+"|"+id]||{count:0,last:0};
+    rec.count++;rec.last=ATTEMPT_SEQ;
+    SEEN_SKILLS[subject+"|"+id]=rec;
   });
   LAST_ATTEMPT[key]={set:best.map(questionId),ids:best.map(questionId),
     opts:qs.map(function(q){return q.opts.join("~");}).join("|")};
+  if(mode==="exam")LAST_EXAM_ATTEMPT[subject]={set:best.map(questionId)};
   return qs;
 }
 function gradedOrder(list){
@@ -1140,49 +1147,13 @@ function startExam(subject,model){
   subject=normSubject(subject);
   var em=examModel(subject,model);
   if(!ensureStudentName(function(){startExam(subject,em.n);}))return;
-  /* أول لعب للنموذج: أسئلته الثلاثون الثابتة من تقسيم النماذج
-     الثلاثة الشامل، متدرجة من السهل إلى الصعب. إعادة النموذج نفسه:
-     أسئلة جديدة بنفس حصصه من الاحتياطي خارج النماذج الثلاثة
-     مفضّلة غير المعروض، فلا تُستهلك أسئلة النموذجين الآخرين ولا
-     يتداخل معهما، ولا يرجع لأسئلة النموذج نفسه إلا عند نفاد
-     الاحتياطي في خلية ما. */
-  var chapters=subjectChapters(subject),bank=subjectBank(subject);
-  var firstPlay=!LAST_ATTEMPT[subject+"|exam|0|"+em.n];
+  /* كل محاولة — أولى أو إعادة، ولأي نموذج — تُسحب من جديد من بنك
+     المادة كله بحصص هذا النموذج الشاملة (٣٠ سؤالاً: فصول/محاور ×
+     مستويات)، مفضّلة الأسئلة والأفكار غير المعروضة في الجلسة،
+     فلا تكون أسئلة النموذج نفسها عند إعادته ولا تتكرر بين النماذج
+     ما دام في البنك جديد، وبعد استنفاده يُتجنب آخر ظهور قدر الإمكان. */
   var qs=freshQuestions(subject,"exam",0,function(){
-    if(firstPlay){
-      var blocks=[[],[],[]];
-      EXAM_SETS[subject][em.n-1].forEach(function(q){blocks[(q.d||2)-1].push(q);});
-      var picked=[];
-      blocks.forEach(function(b){picked=picked.concat(shuffle(b));});
-      return picked;
-    }
-    var blocks2=[[],[],[]];
-    [1,2,3].forEach(function(level){
-      chapters.forEach(function(c,ci){
-        var take=em.quota[level-1][ci]||0;
-        if(!take)return;
-        var pool=shuffle(bank.filter(function(q){
-          if(q.ch!==c.n||(q.d||2)!==level)return false;
-          var home=QUESTION_HOME[subject+"|"+questionId(q)]||0;
-          return home===0||home===em.n;
-        })).sort(function(a,b){
-          function tier(q){
-            var home=QUESTION_HOME[subject+"|"+questionId(q)]||0;
-            if(home===em.n)return 2;
-            return seenRecord(q).count?1:0;
-          }
-          var ta=tier(a),tb=tier(b);
-          if(ta!==tb)return ta-tb;
-          var ra=seenRecord(a),rb=seenRecord(b);
-          if(ra.count!==rb.count)return ra.count-rb.count;
-          return ra.last-rb.last;
-        });
-        blocks2[level-1]=blocks2[level-1].concat(pool.slice(0,take));
-      });
-    });
-    var picked2=[];
-    blocks2.forEach(function(b){picked2=picked2.concat(shuffle(b));});
-    return picked2;
+    return pickExamQuestions(subject,em);
   },em.n);
   S={subject:subject,mode:"exam",model:em.n,modelName:em.name,
      title:subjectInfo(subject).examTitle+" — "+em.name+" — يبدأ بالسهل",

@@ -1990,13 +1990,9 @@ function startExam(subject){
   guardNameThen(function(){startExamNow(subject);});
 }
 /* ثلاث اختبارات محاكية مسمّاة فقط لكل مادة، 30 سؤالاً لكل اختبار،
-   متوازنة كاختبار حقيقي على الفصول/المحاور والمستويات، وبلا أي تداخل
-   بينها: مجتمعةً 90 سؤالاً تغطي كل دروس الفصل الأول وأفكار أسئلة
-   الكتاب الأساسية (رياضيات 64 فكرة، لغتي 28 فكرة ومهارات بنكها الخمسين
-   كلها، علوم 49 فكرة ودروسها الاثني عشر في كل اختبار وحده)، وفي كل
-   اختبار 6 أسئلة من «المتوقع للشرقية ١٤٤٨» فتُستوعب أسئلتها الثمانية
-   عشر كلها في المادة. المصفوفة لكل اختبار: لكل فصل/محور [سهل، متوسط،
-   صعب] ومجموعها 30 */
+   متوازنة كاختبار حقيقي على الفصول/المحاور والمستويات، وأسئلتها
+   تتغير كل محاولة (انظر allocateCycle). المصفوفة لكل اختبار:
+   لكل فصل/محور [سهل، متوسط، صعب] ومجموعها 30 */
 var EXAM_MODELS={
  math:[
   {name:"الاختبار ١: الشامل المتوازن",plan:[[3,3,1],[2,1,1],[2,2,1],[2,2,1],[2,2,1],[1,2,1]]},
@@ -2136,106 +2132,136 @@ function ideaOf(subject,q){
   for(var i=0;i<merges.length;i++)if(merges[i][0].test(t))return merges[i][1];
   return t;
 }
-/* توزيع أسئلة الاختبارات الثلاثة دفعة واحدة توزيعاً ثابتاً لا يتكرر فيه
-   سؤال: أولاً أسئلة «المتوقع للشرقية ١٤٤٨» كلها (6 لكل اختبار)، ثم
-   تغطية كل فكرة أساسية مرة على الأقل بدءاً بالأندر فرصاً حتى لا تُحجب
-   فكرة لا تظهر إلا في مستوى واحد، ثم إكمال بقية المقاعد بمهارات جديدة
-   قدر الإمكان مع مرور كل اختبار علوم بدروسه الاثني عشر */
-var MODEL_CACHE={};
-function allocateModels(subject){
-  if(MODEL_CACHE[subject])return MODEL_CACHE[subject];
-  var bank=bankOf(subject),axes=axesOf(subject),models=EXAM_MODELS[subject];
+/* أسئلة النماذج تتغير كل محاولة: تُبنى دورة من ثلاث نسخ متوازنة
+   (نسخة لكل نموذج بمصفوفته نفسها) بسحب عشوائي جديد، بلا أي سؤال
+   مشترك بين النسخ الثلاث، وبأكبر تنوع ممكن في الأفكار والمهارات،
+   وستة أسئلة «متوقع» في كل نسخة، ودروس العلوم الاثنا عشر كلها في
+   كل نسخة. فإذا أعاد الطالب النموذج نفسه، أو صارت نسخة النموذج
+   المطلوب قد ظهر بعض أسئلتها في تدريب أو محاولة سابقة، بُنيت دورة
+   جديدة تتجنب ما ظهر للطالب في الجلسة وتستبعد أسئلة المحاولة
+   السابقة مباشرة، فلا تتكرر الأسئلة عند الإعادة ولا بين النماذج،
+   ويبقى توزيع كل محاولة على الفصول/المحاور والمستويات كما هو.
+   وعند نفاد الأسئلة غير الظاهرة يُقدَّم الأقدم ظهوراً */
+var EXAM_CYCLE={},LAST_EXAM={};
+function allocateCycle(subject,priority){
+  var bank=bankOf(subject),models=EXAM_MODELS[subject];
   bank.forEach(function(q){
     q._ideaKey=q.ch+":"+ideaOf(subject,q);
     q._skillKey=q.ch+":"+normSkill(q.skill);
   });
-  var used={},picks=[[],[],[]],expCount=[0,0,0];
-  var modelIdeas=[{},{},{}],modelLessons=[{},{},{}];
-  var cellUsed=models.map(function(){return axes.map(function(){return [0,0,0];});});
-  var coveredIdea={},coveredSkill={};
-  function cap(mi,q){return models[mi].plan[q.ch-1][q.d-1]-cellUsed[mi][q.ch-1][q.d-1];}
-  function add(mi,q){
-    used[q._id]=1;picks[mi].push(q);cellUsed[mi][q.ch-1][q.d-1]++;
-    if(q.exp)expCount[mi]++;
-    coveredIdea[q._ideaKey]=1;coveredSkill[q._skillKey]=1;
-    modelIdeas[mi][q._ideaKey]=1;
-    if(q.lesson)modelLessons[mi][q.lesson]=1;
-  }
-  bank.filter(function(q){return q.exp;})
-    .sort(function(a,b){return a.ch-b.ch||a.d-b.d||a._id-b._id;})
-    .forEach(function(q,j){
-      var cands=[0,1,2].filter(function(mi){return cap(mi,q)>0&&expCount[mi]<6;});
-      cands.sort(function(a,b){
-        return expCount[a]-expCount[b]||((a-j+3)%3)-((b-j+3)%3);
-      });
-      if(cands.length)add(cands[0],q);
-    });
-  var allIdeas=[];
+  function seenRank(q){var t=SEEN[subject+":"+q._id];return t===undefined?-1:t;}
+  var last=LAST_EXAM[subject]||{};
+  var cells={},ideaCellCounts={};
   bank.forEach(function(q){
-    if(allIdeas.indexOf(q._ideaKey)<0)allIdeas.push(q._ideaKey);
+    var k=q.ch+":"+q.d;
+    (cells[k]=cells[k]||[]).push(q);
   });
-  var guard=0;
-  while(guard++<200){
-    var missing=allIdeas.filter(function(k){return !coveredIdea[k];});
-    if(!missing.length)break;
-    var scored=missing.map(function(k){
-      var cands=bank.filter(function(q){
-        return !used[q._id]&&!q.exp&&q._ideaKey===k&&
-          [0,1,2].some(function(mi){return cap(mi,q)>0;});
-      });
-      var cells={};cands.forEach(function(q){cells[q.d]=1;});
-      return {k:k,cands:cands,options:cands.length,cells:Object.keys(cells).length};
-    }).sort(function(a,b){return a.options-b.options||a.cells-b.cells;});
-    var target=scored[0];
-    if(!target.cands.length){coveredIdea[target.k]=1;continue;}
-    var best=null,bestScore=-1e9;
-    target.cands.forEach(function(q){
-      var totalCap=[0,1,2].reduce(function(t,mi){return t+Math.max(0,cap(mi,q));},0);
-      [0,1,2].forEach(function(mi){
-        if(cap(mi,q)<=0)return;
-        var score=totalCap*10-picks[mi].length+
-          (q.lesson&&!modelLessons[mi][q.lesson]?15:0)+
-          ((q._id*37)%23)/100;
-        if(score>bestScore){bestScore=score;best={mi:mi,q:q};}
-      });
-    });
-    add(best.mi,best.q);
-  }
-  var skillFreq={};
-  bank.forEach(function(q){
-    skillFreq[q._skillKey]=(skillFreq[q._skillKey]||0)+1;
+  Object.keys(cells).forEach(function(k){
+    var c={};
+    cells[k].forEach(function(q){c[q._ideaKey]=(c[q._ideaKey]||0)+1;});
+    ideaCellCounts[k]=c;
   });
-  var remaining=true;
-  while(remaining){
-    remaining=false;
-    for(var mi=0;mi<3;mi++){
-      var bestQ=null,bestScore2=-1e9;
-      bank.forEach(function(q){
-        if(used[q._id]||q.exp||cap(mi,q)<=0)return;
-        remaining=true;
-        var sk=q._skillKey;
-        var score=0;
-        if(!coveredSkill[sk])score+=60;
-        if(!modelIdeas[mi][q._ideaKey])score+=25;
-        if(q.lesson&&!modelLessons[mi][q.lesson])score+=70;
-        score+=Math.min(skillFreq[sk],6)*2;
-        score+=((q._id*37+mi*17)%23)/100;
-        if(score>bestScore2){bestScore2=score;bestQ=q;}
-      });
-      if(bestQ)add(mi,bestQ);
+  var slotsByModel=models.map(function(m,mi){
+    var slots=[];
+    m.plan.forEach(function(row,ci){row.forEach(function(need,di){
+      for(var i=0;i<need;i++)slots.push({mi:mi,ch:ci+1,d:di+1});
+    });});
+    return slots;
+  });
+  var others=[0,1,2].filter(function(x){return x!==priority;});
+  var best=null,bestScore=-1e18;
+  for(var restart=0;restart<30;restart++){
+    var queues=slotsByModel.map(function(s){return shuffle(s);});
+    /* نسخة النموذج المطلوب أولاً حتى تأخذ الأسئلة غير الظاهرة
+       وأسئلة المتوقع قبل غيرها، ثم النسختان الأخريان بالتناوب */
+    var slots=queues[priority].slice();
+    while(slots.length<90){
+      others.forEach(function(mi){if(queues[mi].length)slots.push(queues[mi].shift());});
     }
+    var picks=[[],[],[]],used={};
+    var ideas=[{},{},{}],skills=[{},{},{}],lessons=[{},{},{}],expCount=[0,0,0];
+    slots.forEach(function(slot){
+      var cellKey=slot.ch+":"+slot.d,bestQ=null,bestQS=-1e18;
+      cells[cellKey].forEach(function(q){
+        if(used[q._id])return;
+        var s=Math.random()*18;
+        if(!ideas[slot.mi][q._ideaKey])s+=100;
+        if(!skills[slot.mi][q._skillKey])s+=25;
+        if(q.lesson&&!lessons[slot.mi][q.lesson])s+=260;
+        if(q.exp)s+=expCount[slot.mi]<6?(slot.mi===priority?400:250):-180;
+        /* تقديم الأفكار الوفيرة في الخلية وحفظ النادرة لنسخ أخرى */
+        var abundance=ideaCellCounts[cellKey][q._ideaKey]||1;
+        s+=Math.min(abundance,6)*7;
+        if(abundance===1)s-=22;
+        var r=seenRank(q);
+        if(r>=0)s-=(slot.mi===priority?5000:700)+r*3;
+        if(slot.mi===priority&&last[q._id])s-=20000;
+        if(s>bestQS){bestQS=s;bestQ=q;}
+      });
+      used[bestQ._id]=1;picks[slot.mi].push(bestQ);
+      ideas[slot.mi][bestQ._ideaKey]=1;
+      skills[slot.mi][bestQ._skillKey]=1;
+      if(bestQ.lesson)lessons[slot.mi][bestQ.lesson]=1;
+      if(bestQ.exp)expCount[slot.mi]++;
+    });
+    var ideaCounts=ideas.map(function(x){return Object.keys(x).length;});
+    var seenCounts=picks.map(function(p){
+      return p.filter(function(q){return seenRank(q)>=0;}).length;
+    });
+    var lastOverlap=picks[priority].filter(function(q){return last[q._id];}).length;
+    var ideaTarget=subject==="arabic"?22:29;
+    var score=ideaCounts.reduce(function(a,b){return a+b;},0)*100
+      +Math.min.apply(null,ideaCounts)*650
+      -ideaCounts.reduce(function(t,x){return t+Math.pow(Math.max(0,ideaTarget-x),2);},0)*350
+      +lessons.reduce(function(t,x){return t+Object.keys(x).length;},0)*1500
+      +skills.reduce(function(t,x){return t+Object.keys(x).length;},0)*8
+      -expCount.reduce(function(t,x){return t+Math.pow(x-6,2);},0)*650
+      -Math.abs(expCount[priority]-6)*900
+      -seenCounts[priority]*5000
+      -seenCounts.reduce(function(a,b){return a+b;},0)*120
+      -lastOverlap*20000;
+    if(score>bestScore){bestScore=score;best=picks;}
   }
-  MODEL_CACHE[subject]=picks;
-  return picks;
+  return best;
 }
 function modelQuestions(subject,modelIdx){
-  return gradedOrder(allocateModels(subject)[modelIdx].slice());
+  var cycle=EXAM_CYCLE[subject];
+  var stale=!cycle;
+  if(cycle){
+    var picks=cycle[modelIdx];
+    stale=picks.some(function(q){
+      return SEEN[subject+":"+q._id]!==undefined;
+    });
+    if(!stale){
+      /* نسخة ناقصة المتوقع أو درساً أو تنوع الأفكار تُعاد بناؤها
+         بأولوية هذا النموذج ما دامت هناك أسئلة غير ظاهرة */
+      var expCount=picks.filter(function(q){return q.exp;}).length;
+      var unseenExp=bankOf(subject).some(function(q){
+        return q.exp&&SEEN[subject+":"+q._id]===undefined;
+      });
+      var ideaCount={},lessonCount={};
+      picks.forEach(function(q){
+        ideaCount[q._ideaKey]=1;
+        if(q.lesson)lessonCount[q.lesson]=1;
+      });
+      stale=(expCount<6&&unseenExp)
+        ||(subject==="science"&&Object.keys(lessonCount).length<12)
+        ||Object.keys(ideaCount).length<(subject==="arabic"?21:28);
+    }
+  }
+  if(stale){
+    cycle=allocateCycle(subject,modelIdx);
+    EXAM_CYCLE[subject]=cycle;
+  }
+  return gradedOrder(cycle[modelIdx].slice());
 }
 function startExamNow(subject){
   subject=subject||"math";
   var modelIdx=selectedModel[subject]||0;
   var model=EXAM_MODELS[subject][modelIdx];
   var picked=modelQuestions(subject,modelIdx);
+  LAST_EXAM[subject]={};
+  picked.forEach(function(q){LAST_EXAM[subject][q._id]=1;});
   rememberAttempt(subject,picked);
   S={subject:subject,mode:"exam",model:modelIdx,modelName:model.name,
      title:"محاكي المتوقع للشرقية ١٤٤٨هـ — "+model.name+" — يبدأ بالسهل",

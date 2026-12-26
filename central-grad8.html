@@ -672,30 +672,24 @@ var BLUEPRINT={
 };
 /* ثلاثة اختبارات محاكية شاملة مسماة لكل مادة، لكل اختبار جدول
    المواصفات نفسه (30 سؤالاً: معرفة 9 وتطبيق 12 واستدلال 9 موزعة
-   على الفصول بوزن دروسها) فكل اختبار متوازن وحده، وأسئلة
-   الاختبارات الثلاثة محجوزة بلا أي تداخل بينها (انظر modelSets)،
-   ومجتمعةً (90 سؤالاً) تغطي دروس الفصل الأول كلها وأفكار أسئلة
-   الكتاب وسلة المتوقع للشرقية كاملة */
+   على الفصول بوزن دروسها) فكل محاولة متوازنة وحدها. لا توجد
+   أسئلة محجوزة ثابتة لأي نموذج: كل محاولة تُسحب من جديد من بنك
+   المادة كله (انظر drawExamBlocks)، بذاكرة جلسة تمنع تكرار أي
+   سؤال ظهر في محاولة محاكي سابقة — أياً كان النموذج — ما دام في
+   البنك بديل، فتتغير الأسئلة عند الإعادة وبين النماذج، وتغطي
+   المحاولات الثلاث الأولى مجتمعةً (90 سؤالاً بلا تداخل) دروس
+   الفصل الأول وسلة المتوقع للشرقية كاملة */
 var MODELS=[
   {name:"الاختبار المحاكي أ: الشامل المتوازن 1 — الشرقية 1448",short:"الاختبار المحاكي أ (الشامل المتوازن 1)"},
   {name:"الاختبار المحاكي ب: الشامل المتوازن 2 — الشرقية 1448",short:"الاختبار المحاكي ب (الشامل المتوازن 2)"},
   {name:"الاختبار المحاكي ج: الشامل المتوازن 3 — الشرقية 1448",short:"الاختبار المحاكي ج (الشامل المتوازن 3)"}
 ];
-var MODEL_BLUEPRINTS={
-  math:[BLUEPRINT.math,BLUEPRINT.math,BLUEPRINT.math],
-  lughati:[BLUEPRINT.lughati,BLUEPRINT.lughati,BLUEPRINT.lughati],
-  science:[BLUEPRINT.science,BLUEPRINT.science,BLUEPRINT.science]
-};
 var SELECTED_MODEL={math:0,lughati:0,science:0};
-var MODEL_SETS={};
-/* ترتيب ثابت مخلوط ببذرة، حتى تكون أسئلة الاختبارات المحاكية
-   الثلاثة نفسها عند كل فتح للصفحة */
-function seededOrder(pool,seed){
-  var a=pool.slice(),x=seed;
-  function rnd(){x=(x*1103515245+12345)%2147483648;return x/2147483648;}
-  for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
-  return a;
-}
+/* ذاكرة محاولات المحاكي في الجلسة لكل مادة (مشتركة بين النماذج
+   الثلاثة): كم مرة ظهر كل سؤال في محاكي سابق ومتى آخر مرة،
+   وعدد المحاولات، حتى لا يتكرر سؤال بين نموذج وآخر ولا عند
+   إعادة النموذج نفسه ما دام البنك يسمح ببديل جديد */
+var EXAM_MEMORY={};
 /* مجموعات تغطية الدروس: كل مجموعة [رقم الفصل، كلمات مفتاحية في
    اسم المهارة] تمثّل درساً أو فكرة أساسية من دروس الفصل الأول،
    ويُفضَّل عند اختيار أسئلة الاختبارات المحاكية الثلاثة السؤال
@@ -761,80 +755,98 @@ function coverGroupsOf(subject,q){
   });
   return out;
 }
-/* حجز أسئلة الاختبارات المحاكية الثلاثة مرة واحدة لكل مادة:
-   - بلا أي تداخل: كل سؤال يظهر في اختبار واحد فقط.
-   - سلة المتوقع (exp) كاملة موزعة على الاختبارات الثلاثة
-     (10 أسئلة في كل اختبار)، فلا يخلو اختبار من المتوقع للشرقية.
-   - بقية الأسئلة تُختار بأولوية تغطية الدروس (COVER_GROUPS) ثم
-     تنوّع المهارة والدرس: يُفضَّل السؤال الذي يغطي درساً لم
-     يُمثَّل بعد، ثم المهارة الأقل تمثيلاً في مجموع الاختبارات
-     الثلاثة، ثم الدرس الأقل تمثيلاً، ثم المهارة الأندر في البنك
-     (فكرة درس خاصة لا تتكرر كثيراً)، حتى تغطي مجتمعةً دروس
-     الفصل الأول كلها وأفكار أسئلة الكتاب.
-   - التوزيع داخل كل خلية فصل/مستوى متوازن، فيأخذ كل اختبار
-     العدد نفسه من كل فصل ومستوى وفق جدول المواصفات. */
-function modelSets(subject){
+/* سحب محاولة محاكي جديدة كاملة (30 سؤالاً) في كل مرة، لأي نموذج:
+   - التوزيع ثابت في كل محاولة: جدول المواصفات نفسه فصلاً ومستوى
+     (معرفة 9 وتطبيق 12 واستدلال 9)، فكل محاولة شاملة ومتوازنة
+     كالاختبار المركزي مهما تغيرت أسئلتها.
+   - لا تكرار: ذاكرة الجلسة EXAM_MEMORY مشتركة بين النماذج
+     الثلاثة، فيُستبعد كل سؤال ظهر في أي محاولة محاكي سابقة
+     (نموذج آخر أو إعادة النموذج نفسه) ما دام في خلية فصله
+     ومستواه بديل لم يظهر، ولا يعود إلا الأقل ظهوراً والأقدم
+     عند استنفاد الخلية. وبنك كل خلية يكفي ثلاث محاولات كاملة
+     بلا أي تداخل بينها (90 سؤالاً مختلفاً).
+   - سلة المتوقع للشرقية (exp) حاضرة في كل محاولة: 10 أسئلة
+     منها موزعة على خلايا الجدول بتناوب يتبدل كل محاولة،
+     فتغطي المحاولات الثلاث السلة كلها (30 سؤالاً) بلا تكرار،
+     وبقية العشرين من بقية البنك.
+   - الشمول داخل المحاولة الواحدة: يُفضَّل السؤال الذي يغطي
+     مجموعة درس (COVER_GROUPS) أو درساً (علوم) لم يُمثَّل بعد في
+     هذه المحاولة، وتُتجنب المهارة المكررة داخلها، وتُفضَّل
+     المهارة الأندر في البنك (فكرة درس خاصة)، مع عشوائية خفيفة
+     حتى تختلف المحاولة الأولى نفسها من فتح لآخر. */
+function drawExamBlocks(subject){
   subject=normSubject(subject);
-  if(MODEL_SETS[subject])return MODEL_SETS[subject];
   ensureQids(subject);
-  var bank=subjectBank(subject),used={},sets=[[],[],[]];
-  var skillUse={},lessonUse={},groupUse={},expCount=[0,0,0],modelSkill=[{},{},{}];
-  function markChosen(q){
-    skillUse[q.skill]=(skillUse[q.skill]||0)+1;
-    if(q.lesson)lessonUse[q.lesson]=(lessonUse[q.lesson]||0)+1;
-    coverGroupsOf(subject,q).forEach(function(gi){
-      groupUse[gi]=(groupUse[gi]||0)+1;
-    });
-  }
+  var bank=subjectBank(subject),bp=BLUEPRINT[subject];
+  var mem=EXAM_MEMORY[subject]||(EXAM_MEMORY[subject]={count:{},last:{},attempts:0});
+  var attemptNo=mem.attempts;
   var bankSkillCount={};
   bank.forEach(function(q){
     bankSkillCount[q.skill]=(bankSkillCount[q.skill]||0)+1;
   });
-  MODEL_BLUEPRINTS[subject][0].forEach(function(row,ci){
+  var inAttempt={},skillIn={},lessonIn={},groupIn={};
+  function textKey(q){return q.q+"|"+q.opts[q.a];}
+  var textIn={};
+  function score(q){
+    var used=mem.count[q._qid]||0;
+    var age=used?Math.min(attemptNo-(mem.last[q._qid]||0),20):0;
+    var freshGroups=coverGroupsOf(subject,q).filter(function(gi){
+      return !groupIn[gi];
+    }).length;
+    return used*100000-age*50
+      +(used&&mem.last[q._qid]===attemptNo-1?60000:0)
+      +(textIn[textKey(q)]?90000:0)
+      +(skillIn[q.skill]?6000:0)
+      -Math.min(freshGroups,2)*2500
+      +(q.lesson?(lessonIn[q.lesson]?300*lessonIn[q.lesson]:-2500):0)
+      +((typeof SEEN_COUNT!=="undefined"&&SEEN_COUNT[q._qid])||0)*800
+      +(bankSkillCount[q.skill]||0)*5
+      +Math.random()*120;
+  }
+  function pick(pool,take,out){
+    var rest=pool.filter(function(q){return !inAttempt[q._qid];});
+    while(take>0&&rest.length){
+      var bestIdx=0,bestScore=null;
+      rest.forEach(function(q,i){
+        var sc=score(q);
+        if(bestScore===null||sc<bestScore){bestScore=sc;bestIdx=i;}
+      });
+      var q=rest.splice(bestIdx,1)[0];
+      inAttempt[q._qid]=1;textIn[textKey(q)]=1;
+      skillIn[q.skill]=(skillIn[q.skill]||0)+1;
+      if(q.lesson)lessonIn[q.lesson]=(lessonIn[q.lesson]||0)+1;
+      coverGroupsOf(subject,q).forEach(function(gi){groupIn[gi]=1;});
+      out.push(q);take--;
+    }
+    return take;
+  }
+  var blocks=[[],[],[]],slot=0;
+  bp.forEach(function(row,ci){
     row.forEach(function(take,li){
       if(!take)return;
+      /* حصة سلة المتوقع في هذه الخلية: كل ثالث موضع من مواضع
+         الجدول الثلاثين، ويتناوب موضع البداية مع كل محاولة */
+      var expTake=0;
+      for(var k=0;k<take;k++)if((slot+k+attemptNo)%3===0)expTake++;
+      slot+=take;
       var cell=bank.filter(function(q){
-        return q.ch===ci+1&&(q.d||2)===li+1&&!used[q._qid];
+        return q.ch===ci+1&&(q.d||2)===li+1;
       });
-      var chosen=seededOrder(cell.filter(function(q){return q.exp;}),
-                             1448+ci*17+li*7);
-      chosen.forEach(markChosen);
-      var rest=seededOrder(cell.filter(function(q){return !q.exp;}),
-                           1448+ci*31+li*13);
-      while(chosen.length<take*3&&rest.length){
-        var bestIdx=0,bestScore=null;
-        rest.forEach(function(q,i){
-          var uncovered=coverGroupsOf(subject,q).filter(function(gi){
-            return !groupUse[gi];
-          }).length;
-          var score=(skillUse[q.skill]||0)*10000-uncovered*30000
-            +(q.lesson?(lessonUse[q.lesson]||0)*100:0)
-            +(bankSkillCount[q.skill]||0)*10+i;
-          if(bestScore===null||score<bestScore){bestScore=score;bestIdx=i;}
-        });
-        var picked=rest.splice(bestIdx,1)[0];
-        markChosen(picked);
-        chosen.push(picked);
-      }
-      var inCell=[0,0,0];
-      var ordered=chosen.filter(function(q){return q.exp;})
-        .concat(chosen.filter(function(q){return !q.exp;}));
-      ordered.forEach(function(q){
-        var best=-1,bestScore=null;
-        for(var mi=0;mi<3;mi++){
-          if(inCell[mi]>=take)continue;
-          var score=inCell[mi]*10000+(q.exp?expCount[mi]*100:0)
-            +(modelSkill[mi][q.skill]?10:0)+mi;
-          if(bestScore===null||score<bestScore){bestScore=score;best=mi;}
-        }
-        sets[best].push(q);inCell[best]++;used[q._qid]=1;
-        if(q.exp)expCount[best]++;
-        modelSkill[best][q.skill]=1;
-      });
+      var got=[];
+      var left=pick(cell.filter(function(q){return q.exp;}),expTake,got);
+      left+=pick(cell.filter(function(q){return !q.exp;}),take-expTake,got);
+      if(left>0)pick(cell,left,got);
+      blocks[li]=blocks[li].concat(got);
     });
   });
-  MODEL_SETS[subject]=sets;
-  return sets;
+  blocks.forEach(function(b){
+    b.forEach(function(q){
+      mem.count[q._qid]=(mem.count[q._qid]||0)+1;
+      mem.last[q._qid]=attemptNo;
+    });
+  });
+  mem.attempts++;
+  return blocks;
 }
 
 /* ================= أدوات ================= */
@@ -1395,39 +1407,12 @@ function startExam(subject,modelIdx){
   if(modelIdx===undefined||modelIdx===null)modelIdx=SELECTED_MODEL[subject];
   modelIdx=Math.max(0,Math.min(2,modelIdx));
   if(!ensureStudentName(function(){startExam(subject,modelIdx);}))return;
-  /* 30 سؤالاً وفق جدول مواصفات الاختبار المحاكي المختار من
-     الاختبارات الثلاثة الشاملة، مرتبة معرفة ثم تطبيق ثم استدلال.
-     المحاولة الأولى تأخذ أسئلة الاختبار المحجوزة (بلا تداخل مع
-     الاختبارين الآخرين)، والإعادة تأتي بأسئلة أخرى من خارج
-     المحجوز بالتوزيع نفسه */
-  ensureQids(subject);
-  var key=attemptKey(subject,"exam"+modelIdx),last=LAST_ATTEMPT[key],lastSet=lastQidSet(key);
-  var bank=subjectBank(subject),bp=MODEL_BLUEPRINTS[subject][modelIdx];
-  var sets=modelSets(subject),reserved={};
-  sets.forEach(function(set){set.forEach(function(q){reserved[q._qid]=1;});});
-  var blocks=[[],[],[]];
-  if(!last){
-    sets[modelIdx].forEach(function(q){blocks[(q.d||2)-1].push(q);});
-  }else{
-    bp.forEach(function(row,ci){
-      row.forEach(function(take,li){
-        if(!take)return;
-        var pool=bank.filter(function(q){
-          return q.ch===ci+1&&(q.d||2)===li+1&&!reserved[q._qid];
-        });
-        var got=drawNovel(pool,take,lastSet,false);
-        if(got.length<take){
-          /* خلية استُنفدت خارج المحجوز: نكمل من أسئلة الاختبار نفسه
-             الأقل ظهوراً، حتى لا نأخذ من أسئلة الاختبارين الآخرين */
-          var own=sets[modelIdx].filter(function(q){
-            return q.ch===ci+1&&(q.d||2)===li+1&&got.indexOf(q)<0;
-          });
-          got=got.concat(drawNovel(own,take-got.length,lastSet,false));
-        }
-        blocks[li]=blocks[li].concat(got);
-      });
-    });
-  }
+  /* 30 سؤالاً تُسحب من جديد في كل محاولة — أول مرة وعند الإعادة
+     وبين النماذج الثلاثة على السواء — وفق جدول المواصفات نفسه،
+     مرتبة معرفة ثم تطبيق ثم استدلال، وبذاكرة جلسة تمنع تكرار
+     أسئلة أي محاولة محاكي سابقة ما دام البنك يسمح (drawExamBlocks) */
+  var key=attemptKey(subject,"exam"+modelIdx),last=LAST_ATTEMPT[key];
+  var blocks=drawExamBlocks(subject);
   blocks=blocks.map(function(b,li){return shuffleBlock(b,last?last.blocks[li]:null);});
   var picked=commitAttempt(key,prepareBlocks(blocks));
   S={subject:subject,mode:"exam",model:modelIdx,modelName:MODELS[modelIdx].name,

@@ -1876,10 +1876,11 @@ function prepareQuestions(list){
 /* يبني محاولة جديدة مختلفة عن السابقة مباشرة لنفس المرحلة:
    مجموعة أسئلة مختلفة حيث يسمح البنك (يختار أقلها تداخلاً مع السابقة)،
    وترتيب أسئلة مختلف دائماً، وترتيب خيارات مختلف لكل سؤال مكرر */
-function freshAttempt(key,build,avoidKeys){
+function freshAttempt(key,build,avoidKeys,maxTries){
   var prev=lastAttemptByKey[key],best=null,bestOverlap=Infinity,fallback=null,qs=null;
   var hasAvoid=(avoidKeys||[]).some(function(k){return !!lastAttemptByKey[k];});
-  for(var t=0;t<25;t++){
+  maxTries=maxTries||25;
+  for(var t=0;t<maxTries;t++){
     qs=build();
     if(!prev&&!hasAvoid){best=qs;break;}
     if(!prev){
@@ -1904,7 +1905,7 @@ function freshAttempt(key,build,avoidKeys){
       if(overlap<bestOverlap){best=qs;bestOverlap=overlap;if(overlap===0)break;}
     }else if(orderKey!==prev.orderKey&&!fallback){
       fallback=qs; /* المجموعة كاملة لا بديل عنها (تدريب فصل كامل): يكفي اختلاف الترتيب */
-      if(t>=7)break;
+      if(t>=Math.min(7,maxTries-1))break;
     }
   }
   var chosen=best||fallback||qs;
@@ -1993,63 +1994,204 @@ function startTraining(chNum,subject,confirmed){
      flags:new Array(qs.length).fill(false),cur:0,locked:new Array(qs.length).fill(false),timer:null};
   openQuiz();
 }
-/* ===== نماذج المحاكي الثلاثة فقط لكل مادة (٣٠ سؤالاً ثابتاً لكل نموذج) =====
-   كل نموذج اختبار متوازن بذاته: ١٠ سهلة ثم ١٠ متوسطة ثم ١٠ صعبة،
-   ويمثل مجموعات المادة كلها بتوزيع قريب من وزن الاختبار المركزي.
-   items أرقام ثابتة في بنك المادة، اختيرت لتغطي النماذج الثلاثة مجتمعة
-   أفكار دروس الفصل الأول وأسئلة الكتاب والمتوقع للمنطقة الشرقية،
-   ولتضم أسئلة «المتوقع» الموسومة في البنوك كلها موزعة بالتساوي:
-   رياضيات ٢١ سؤالاً (٧ في كل نموذج)، لغتي ١٥ (٥ في كل نموذج)،
-   علوم ٢٤ (٨ في كل نموذج). لا يتكرر أي رقم سؤال بين النماذج الثلاثة
-   في المادة الواحدة؛ إعادة النموذج تخلط ترتيب الأسئلة داخل كل مستوى
-   وترتيب البدائل فقط، واختيار نموذج آخر يعطي أسئلة مختلفة تماماً. */
+/* ===== نماذج المحاكي الثلاثة لكل مادة: أسئلة جديدة كل محاولة =====
+   plan توزيع النموذج الثابت: لكل مجموعة [سهلة، متوسطة، صعبة]،
+   ومجموعه ٣٠ سؤالاً (١٠ من كل مستوى) يمثل مجموعات المادة كلها
+   بوزن قريب من الاختبار المركزي. الأسئلة نفسها لا تثبت: تُسحب
+   من بنك المادة كله في كل محاولة بنفس التوزيع، مفضّلة ما لم
+   يظهر للطالب في هذه الجلسة (في أي نموذج أو إعادة أو تدريب)،
+   مع تنويع المهارات داخل المحاولة وتمثيل دروس العلوم الاثني
+   عشر كلها، وضمّ أسئلة «المتوقع» للمنطقة الشرقية بعدد مستهدف
+   في كل محاولة ما دامت منها أسئلة لم تظهر بعد. فلا تتكرر
+   الأسئلة بين النماذج ولا عند الإعادة ما دام في خلايا التوزيع
+   أسئلة جديدة؛ فإذا نفدت خلية عاد أقدم ما ظهر وأقلّه تكراراً. */
 var EXAM_MODELS={
   math:[
-    {name:"نموذج الشرقية الأساسي",desc:"الأقرب لوزن نموذج رياضيات المنطقة الشرقية، مع تقوية القيمة المنزلية لتغطية صيغها ومقارنتها وترتيبها وتقريبها.",
-     plan:[[2,2,2],[2,2,2],[2,1,2],[1,2,2],[2,1,0],[1,2,2]],
-     items:[2,182,38,238,64,243,99,125,129,157,17,235,192,240,78,109,211,250,168,169,28,186,54,242,87,205,118,248,174,232]},
-    {name:"نموذج العمليات والبيانات",desc:"يرفع نصيب الجمع والطرح والضرب في عدد من رقم واحد، مع بقاء الفصول الستة ممثلة كلها.",
-     plan:[[1,2,1],[2,2,2],[2,2,1],[2,2,1],[2,1,3],[1,1,2]],
-     items:[6,34,237,65,198,90,92,120,121,151,10,15,49,239,71,79,104,247,136,253,236,196,241,245,114,147,148,222,172,179]},
-    {name:"نموذج الضرب والتغطية الشاملة",desc:"يرفع نصيب تنظيم البيانات والضرب في عدد من رقم واحد، ويكمل مع النموذجين الآخرين تغطية أفكار الفصول الستة.",
-     plan:[[1,2,1],[1,1,2],[1,2,3],[2,1,2],[3,3,1],[2,1,1]],
-     items:[234,30,199,98,246,124,126,249,252,227,19,183,44,201,244,210,137,139,219,167,29,56,57,80,88,89,113,116,251,254]}
+    {name:"نموذج الشرقية الأساسي",
+     plan:[[2,2,2],[2,2,2],[2,1,2],[1,2,2],[2,1,0],[1,2,2]]},
+    {name:"نموذج العمليات والبيانات",
+     plan:[[1,2,1],[2,2,2],[2,2,1],[2,2,1],[2,1,3],[1,1,2]]},
+    {name:"نموذج الضرب والتغطية الشاملة",
+     plan:[[1,2,1],[1,1,2],[1,2,3],[2,1,2],[3,3,1],[2,1,1]]}
   ],
   lughati:[
-    {name:"نموذج النصوص والنحو",desc:"الأقرب لوزن نموذج لغتي المركزي: دلالات الألفاظ والظواهر اللغوية في الصدارة، ثم الإملاء والنص الشعري والمهارات والأساليب.",
-     plan:[[2,3,3],[3,3,2],[2,1,2],[1,1,0],[1,1,1],[1,1,2]],
-     items:[0,1,33,36,234,92,93,123,137,152,16,170,232,46,112,237,241,128,210,244,23,27,173,50,57,87,104,211,228,230]},
-    {name:"نموذج الفهم والتراكيب",desc:"يوازن بين دلالات الألفاظ والتراكيب النحوية والإملاء والأساليب، مع تمثيل المهارات الكتابية والنص الشعري.",
-     plan:[[3,2,2],[2,3,3],[2,2,1],[1,1,1],[1,1,1],[1,1,2]],
-     items:[7,9,231,105,235,180,240,187,204,216,13,15,42,110,111,97,183,129,206,222,21,26,53,115,239,100,131,212,226,245]},
-    {name:"نموذج الكتابة والتوازن",desc:"يرفع نصيب المهارات الكتابية قليلاً ويكمل مع النموذجين الآخرين تغطية المحاور الستة وأفكار دروسها.",
-     plan:[[2,3,2],[2,3,3],[2,1,2],[1,0,1],[1,2,1],[2,1,1]],
-     items:[8,165,31,37,68,94,190,205,219,243,10,12,17,41,43,236,73,141,207,221,29,233,54,116,238,81,242,133,147,161]}
+    {name:"نموذج النصوص والنحو",
+     plan:[[2,3,3],[3,3,2],[2,1,2],[1,1,0],[1,1,1],[1,1,2]]},
+    {name:"نموذج الفهم والتراكيب",
+     plan:[[3,2,2],[2,3,3],[2,2,1],[1,1,1],[1,1,1],[1,1,2]]},
+    {name:"نموذج الكتابة والتوازن",
+     plan:[[2,3,2],[2,3,3],[2,1,2],[1,0,1],[1,2,1],[2,1,1]]}
   ],
   science:[
-    {name:"نموذج الشرقية الأساسي",desc:"الأقرب لتوزيع نموذج علوم المنطقة الشرقية: المخلوقات الحية أولاً، ثم صحة الإنسان، ثم الأنظمة البيئية، ويمثل الدروس الاثني عشر كلها.",
-     plan:[[5,5,4],[2,2,3],[3,3,3]],
-     items:[0,90,91,118,130,34,123,62,65,108,12,16,18,120,134,47,104,72,76,77,23,98,122,138,51,55,57,84,88,128]},
-    {name:"نموذج الأنظمة والبيئة",desc:"يرفع نصيب الأنظمة البيئية: عوامل وموطن وجماعة ومجتمع وسلاسل وشبكات وهرم طاقة وتغيرات، ويمثل الدروس الاثني عشر كلها.",
-     plan:[[4,4,4],[3,3,3],[3,3,3]],
-     items:[1,4,117,131,33,38,99,63,66,126,93,95,119,136,46,103,124,71,73,75,26,96,137,140,53,54,58,83,86,116]},
-    {name:"نموذج صحة الإنسان",desc:"يرفع نصيب صحة الإنسان: أمراض وعدوى ولقاح ونظافة وحفظ طعام ومجموعات غذائية وغذاء متوازن، ويمثل الدروس الاثني عشر كلها.",
-     plan:[[5,4,4],[2,2,3],[3,4,3]],
-     items:[3,7,8,129,132,31,36,60,109,110,10,14,133,135,40,43,74,112,113,127,25,27,121,139,52,56,125,80,85,114]}
+    {name:"نموذج الشرقية الأساسي",
+     plan:[[5,5,4],[2,2,3],[3,3,3]]},
+    {name:"نموذج الأنظمة والبيئة",
+     plan:[[4,4,4],[3,3,3],[3,3,3]]},
+    {name:"نموذج صحة الإنسان",
+     plan:[[5,4,4],[2,2,3],[3,4,3]]}
   ]
 };
-function modelDistText(subject,model){
-  return groupsOf(subject).map(function(c,idx){
-    var total=model.plan[idx].reduce(function(a,b){return a+b;},0);
-    return c.title.split(":")[0]+" "+numFor(subject,total);
-  }).join(" · ");
+/* عدد أسئلة «المتوقع» المستهدف في كل محاولة: وُزّع مخزونها
+   (رياضيات ٢١، لغتي ١٥، علوم ٢٤) على محاولات أكثر حتى تبقى
+   حاضرة عند إعادة النماذج، لا أن تُستهلك كلها في أول ثلاث
+   محاولات ثم تختفي. وهو هدف مرن: لا يُعاد سؤال متوقع ظهر
+   من قبل لمجرد بلوغه ما دام في الخلية سؤال جديد. */
+var EXAM_EXPECTED_TARGET={math:5,lughati:4,science:6};
+function examSkillKey(q){
+  if(!q._examSkill)q._examSkill=q.ch+"|"+q.skill.replace(/^المتوقع — /,"");
+  return q._examSkill;
 }
-function buildExamPicked(subject,model){
-  var bank=bankOf(subject),blocks=[[],[],[]];
-  model.items.forEach(function(i){blocks[bank[i].d-1].push(bank[i]);});
-  var picked=[];
-  blocks.forEach(function(b){picked=picked.concat(shuffle(b));});
+function isExpectedQ(subject,q){
+  if(q._examExp==null){
+    /* علوم: أسئلة المتوقع والمتوقع الإضافية آخر ٢٤ سؤالاً في
+       البنك (من الرقم ١١٧)، ومهارتها اسم الدرس نفسه */
+    q._examExp=subject==="science"
+      ? parseInt(q._uid.split(":")[1],10)>=117
+      : q.skill.indexOf("المتوقع")===0;
+  }
+  return q._examExp;
+}
+var examPoolsCache={},examSkillPoolCache={};
+function examPools(subject){
+  if(!examPoolsCache[subject]){
+    var pools={},skillCounts={};
+    bankOf(subject).forEach(function(q){
+      var k=q.ch+"|"+q.d;
+      if(!pools[k])pools[k]=[];
+      pools[k].push(q);
+      skillCounts[examSkillKey(q)]=(skillCounts[examSkillKey(q)]||0)+1;
+    });
+    examPoolsCache[subject]=pools;
+    examSkillPoolCache[subject]=skillCounts;
+    bankOf(subject).forEach(function(q){
+      var pool=skillCounts[examSkillKey(q)]||1;
+      q._examDupW=45*Math.max(0.6,Math.min(2.2,EXAM_SKILL_REF[subject]/pool));
+    });
+  }
+  return examPoolsCache[subject];
+}
+/* كراهية تكرار المهارة أو الدرس داخل المحاولة، أشد كلما قلّت
+   أسئلته في البنك: درس «الأمراض» في العلوم أسئلته خمسة فقط،
+   فلا يُستهلك بسؤالين أو ثلاثة في المحاولة الواحدة ثم يغيب أو
+   يتكرر في المحاولة التالية، بل يُحفظ سؤال منه لكل محاولة */
+var EXAM_SKILL_REF={math:3,lughati:5,science:12};
+function examDupWeight(subject,q){
+  if(q._examDupW==null)examPools(subject);
+  return q._examDupW;
+}
+function examRepeatPenalty(q){
+  var c=seenCountByQ[q._uid]||0;
+  if(!c)return 0;
+  /* المكرر الأحدث أشد كراهية من الأقدم */
+  return 100+c*20+((seenSeqByQ[q._uid]||0)/(attemptSeq+1))*40;
+}
+/* محاولة مرشحة واحدة: سحب جشع خلية خلية (مجموعة × مستوى)
+   بترتيب خلايا مخلوط، يوازن بين جدّة السؤال وتنويع المهارة
+   أو الدرس وبلوغ عدد المتوقع المستهدف */
+function genExamCandidate(subject,model){
+  var pools=examPools(subject),cells=[],picked=[],usedSkill={},usedUid={};
+  var expSoFar=0,target=EXAM_EXPECTED_TARGET[subject];
+  groupsOf(subject).forEach(function(g,gi){
+    [1,2,3].forEach(function(d){
+      if(model.plan[gi][d-1])cells.push({ch:g.n,d:d,need:model.plan[gi][d-1]});
+    });
+  });
+  shuffle(cells).forEach(function(cell){
+    var pool=pools[cell.ch+"|"+cell.d]||[];
+    for(var k=0;k<cell.need;k++){
+      var best=null,bestScore=Infinity;
+      pool.forEach(function(q){
+        if(usedUid[q._uid])return;
+        var used=usedSkill[examSkillKey(q)]||0;
+        var score=(seenCountByQ[q._uid]||0)*100+used*examDupWeight(subject,q)
+          -(used===0?(subject==="science"?60:20):0)
+          +((seenSeqByQ[q._uid]||0)/(attemptSeq+1))*40
+          +(isExpectedQ(subject,q)?(expSoFar<target?-10:10):0)
+          +Math.random()*12;
+        if(score<bestScore){bestScore=score;best=q;}
+      });
+      picked.push(best);usedUid[best._uid]=true;
+      usedSkill[examSkillKey(best)]=(usedSkill[examSkillKey(best)]||0)+1;
+      if(isExpectedQ(subject,best))expSoFar++;
+    }
+  });
   return picked;
+}
+/* درجة المحاولة المرشحة (الأقل أفضل): تكرار ما ظهر في الجلسة،
+   وتكرار المهارة أو الدرس داخل المحاولة، والبعد عن عدد
+   المتوقع المستهدف، وغياب أي درس من دروس العلوم الاثني عشر */
+function examCandidateScore(subject,picked){
+  var score=0,usedSkill={},exp=0;
+  picked.forEach(function(q){
+    score+=examRepeatPenalty(q);
+    var k=examSkillKey(q);
+    if(usedSkill[k])score+=examDupWeight(subject,q)*usedSkill[k];
+    usedSkill[k]=(usedSkill[k]||0)+1;
+    if(isExpectedQ(subject,q))exp++;
+  });
+  score+=Math.abs(exp-EXAM_EXPECTED_TARGET[subject])*10;
+  if(subject==="science")score+=(12-Object.keys(usedSkill).length)*120;
+  return score;
+}
+/* تحسين محلي: تبديل سؤال بآخر من الخلية نفسها (فيبقى التوزيع
+   كما هو) كلما حسّن الدرجة، حتى لا يتحسن أكثر */
+function improveExamCandidate(subject,picked){
+  var pools=examPools(subject),target=EXAM_EXPECTED_TARGET[subject];
+  var cur=picked.slice(),round,i;
+  for(round=0;round<10;round++){
+    var inSet={},skillCount={},exp=0;
+    cur.forEach(function(q){
+      inSet[q._uid]=true;
+      skillCount[examSkillKey(q)]=(skillCount[examSkillKey(q)]||0)+1;
+      if(isExpectedQ(subject,q))exp++;
+    });
+    var distinct=Object.keys(skillCount).length;
+    var bestDelta=-0.001,bestI=-1,bestAlt=null;
+    for(i=0;i<cur.length;i++){
+      var a=cur[i],ka=examSkillKey(a),ea=isExpectedQ(subject,a)?1:0;
+      (pools[a.ch+"|"+a.d]||[]).forEach(function(b){
+        if(inSet[b._uid])return;
+        var kb=examSkillKey(b),eb=isExpectedQ(subject,b)?1:0;
+        var delta=examRepeatPenalty(b)-examRepeatPenalty(a);
+        if(ka!==kb){
+          delta-=examDupWeight(subject,a)*(skillCount[ka]-1);
+          delta+=examDupWeight(subject,b)*(skillCount[kb]||0);
+          if(subject==="science"){
+            var nd=distinct;
+            if(skillCount[ka]===1)nd--;
+            if(!skillCount[kb])nd++;
+            delta+=(distinct-nd)*120;
+          }
+        }
+        delta+=Math.abs(exp-ea+eb-target)*10-Math.abs(exp-target)*10;
+        if(delta<bestDelta){bestDelta=delta;bestI=i;bestAlt=b;}
+      });
+    }
+    if(bestI<0)break;
+    cur[bestI]=bestAlt;
+  }
+  var out=[];
+  [1,2,3].forEach(function(d){
+    out=out.concat(shuffle(cur.filter(function(q){return q.d===d;})));
+  });
+  return out;
+}
+/* سحب محاولة النموذج: مرشحات كثيرة، يُحسَّن أفضلها، وتُختار
+   الأفضل درجة؛ فيبدأ الاختبار بالسهل ثم المتوسط ثم الصعب */
+function drawExamPicked(subject,model){
+  var cands=[],i;
+  for(i=0;i<40;i++){
+    var cand=genExamCandidate(subject,model);
+    cands.push({score:examCandidateScore(subject,cand),picked:cand});
+  }
+  cands.sort(function(a,b){return a.score-b.score;});
+  var best=null,bestScore=Infinity;
+  cands.slice(0,3).forEach(function(c){
+    var improved=improveExamCandidate(subject,c.picked);
+    var s=examCandidateScore(subject,improved);
+    if(s<bestScore){bestScore=s;best=improved;}
+  });
+  return best;
 }
 function openModelPicker(subject){
   var subjName=subject==="lughati"?"لغتي الجميلة":(subject==="science"?"العلوم":"الرياضيات");
@@ -2082,9 +2224,11 @@ function startExam(subject,confirmed,modelIdx){
   var model=EXAM_MODELS[subject][modelIdx];
   var avoidKeys=EXAM_MODELS[subject].map(function(_,i){return subject+"|exam|"+i;})
     .filter(function(k){return k!==subject+"|exam|"+modelIdx;});
+  /* السحب نفسه يفضّل ما لم يظهر في الجلسة كلها ويحسّن مرشحاته،
+     فتكفي محاولات قليلة هنا لمقارنة التداخل مع آخر النماذج */
   var examQs=freshAttempt(subject+"|exam|"+modelIdx,function(){
-    return prepareQuestions(buildExamPicked(subject,model));
-  },avoidKeys);
+    return prepareQuestions(drawExamPicked(subject,model));
+  },avoidKeys,2);
   S={mode:"exam",subject:subject,modelIdx:modelIdx,modelName:model.name,
      title:(subject==="lughati"?"محاكي لغتي المركزي":(subject==="science"?"محاكي العلوم المركزي":"المحاكي المركزي"))+" — "+model.name+" (يبدأ بالسهل)",
      qs:examQs,answers:new Array(30).fill(null),
@@ -2529,7 +2673,7 @@ function finishQuiz(timeUp){
       kind:S.mode==="exam"?"final":(S.mode==="quick"?"quick":"chapter"),
       chapter:S.chapter,dateStr:today,classId:selectedClassId,subject:S.subject,modelName:S.mode==="exam"?S.modelName:null})+
     "<div class='review-tools'>"+
-      "<button class='btn btn-teal' id='againBtn'>"+(S.mode==="exam"?"إعادة النموذج نفسه":"محاولة جديدة بأسئلة مختلفة")+"</button>"+
+      "<button class='btn btn-teal' id='againBtn'>"+(S.mode==="exam"?"إعادة بأسئلة جديدة":"محاولة جديدة بأسئلة مختلفة")+"</button>"+
       (S.mode==="exam"?"<button class='btn btn-amber' id='otherModelBtn'>جرّب نموذجاً آخر من نماذج المحاكي الثلاثة</button>":"")+
       "<button class='btn btn-soft' id='copyBtn'>نسخ النتيجة</button>"+
       "<button class='btn btn-soft' id='homeBtn'>"+HOME_SVG+"الصفحة الرئيسية</button>"+
