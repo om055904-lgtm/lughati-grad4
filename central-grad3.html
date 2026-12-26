@@ -260,8 +260,18 @@ details.rules li{margin:3px 0}
 .viz svg{display:block;margin:0 auto;max-width:100%}
 
 /* ---------- results ---------- */
+/* أيقونة الرجوع للصفحة الرئيسية: ثابتة أعلى شاشة النتيجة وتبقى ظاهرة
+   أثناء التمرير في الشهادة ومراجعة الإجابات بعد أي اختبار */
+.result-homebar{position:sticky;top:10px;z-index:40;display:flex;
+  justify-content:flex-start;padding-top:14px}
+.btn-home{background:#075e66;color:#fff;border:2px solid rgba(255,255,255,.65);
+  border-radius:999px;padding:10px 22px;min-height:54px;font-size:1.08rem;
+  box-shadow:0 10px 26px rgba(7,94,102,.38)}
+.btn-home svg{flex:none}
+.btn-home:hover{background:#0b7a7d}
+@media print{.result-homebar{display:none}}
 .result-hero{text-align:center;background:var(--surface);border:1px solid var(--line);
-  border-radius:26px;padding:28px 20px;box-shadow:var(--shadow);margin-top:18px}
+  border-radius:26px;padding:28px 20px;box-shadow:var(--shadow);margin-top:14px}
 .ring{width:168px;height:168px;margin:6px auto 4px;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ring .pct{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
@@ -1542,7 +1552,12 @@ function finishQuiz(timeUp){
 
   var today=certDateStr();
 
+  var homeIcon="<svg width='25' height='25' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 10.5 12 3l9 7.5'/><path d='M5 9.5V21h14V9.5'/><path d='M9.5 21v-6h5v6'/></svg>";
   $("resultWrap").innerHTML=
+    "<div class='result-homebar'>"+
+      "<button type='button' class='btn btn-home' id='homeTopBtn' aria-label='الرجوع للصفحة الرئيسية'>"+
+      homeIcon+"<span>الرجوع للصفحة الرئيسية</span></button>"+
+    "</div>"+
     "<div class='result-hero'>"+
       "<span class='pill'>نتيجة "+textFor(S.subject,modeName)+(timeUp?" — انتهى الوقت":"")+"</span>"+
       "<div class='ring'><svg width='168' height='168' viewBox='0 0 168 168'>"+
@@ -1560,7 +1575,7 @@ function finishQuiz(timeUp){
     "<div class='review-tools'>"+
       "<button class='btn btn-teal' id='againBtn'>محاولة جديدة بأسئلة أخرى</button>"+
       "<button class='btn btn-soft' id='copyBtn'>نسخ النتيجة</button>"+
-      "<button class='btn btn-soft' id='homeBtn'>الصفحة الرئيسية</button>"+
+      "<button type='button' class='btn btn-home' id='homeBtn' aria-label='الرجوع للصفحة الرئيسية'>"+homeIcon+"<span>الرجوع للصفحة الرئيسية</span></button>"+
     "</div>"+
     "<div class='sec-head'><h2>مراجعة الإجابات</h2></div>"+
     "<div class='review-tools' style='margin-top:6px'>"+
@@ -1578,7 +1593,10 @@ function finishQuiz(timeUp){
     else if(S.mode==="quick")startQuick(S.subject);
     else startTraining(S.chapter,S.subject);
   });
-  $("homeBtn").addEventListener("click",function(){showView("homeView");});
+  /* الرجوع للرئيسية لا يمسّ حقل اسم الطالب، فيبقى الاسم كما هو */
+  [$("homeTopBtn"),$("homeBtn")].forEach(function(b){
+    b.addEventListener("click",function(){showView("homeView");});
+  });
   $("showAllBtn").addEventListener("click",function(){renderReview(false);});
   $("showWrongBtn").addEventListener("click",function(){renderReview(true);});
   $("copyBtn").addEventListener("click",function(){

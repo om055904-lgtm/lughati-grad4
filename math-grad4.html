@@ -249,6 +249,17 @@ details.rules li{margin:3px 0}
 .viz svg{display:block;margin:0 auto;max-width:100%}
 
 /* ---------- results ---------- */
+/* أيقونة الرجوع للصفحة الرئيسية أعلى شاشة النتيجة، تبقى ظاهرة أثناء تمرير المراجعة */
+.home-bar{position:sticky;top:10px;z-index:30;display:flex;margin-top:14px}
+.home-icon-btn{display:inline-flex;align-items:center;gap:10px;background:var(--surface);
+  color:var(--teal-d);border:2px solid var(--line);border-radius:999px;
+  padding:6px;padding-inline-end:20px;font-weight:800;font-size:1rem;
+  box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.home-icon-btn:hover{border-color:var(--teal)}
+.home-icon-btn:active{transform:scale(.97)}
+.home-icon-btn .home-ic{width:40px;height:40px;border-radius:50%;flex:none;
+  background:var(--teal);color:#fff;display:grid;place-items:center}
+@media print{.home-bar{display:none}}
 .result-hero{text-align:center;background:var(--surface);border:1px solid var(--line);
   border-radius:26px;padding:28px 20px;box-shadow:var(--shadow);margin-top:18px}
 .ring{width:168px;height:168px;margin:6px auto 4px;position:relative}
@@ -2459,6 +2470,8 @@ function openCertPreview(subject){
   });
   $("closePreviewBtn").focus({preventScroll:true});
 }
+/* أيقونة منزل للرجوع إلى الصفحة الرئيسية بعد انتهاء الاختبار */
+var HOME_SVG="<svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 10.5 12 3l9 7.5'/><path d='M5 9.5V21h14V9.5'/><path d='M9.5 21v-6h5v6'/></svg>";
 function finishQuiz(timeUp){
   stopTimer();
   var total=S.qs.length;
@@ -2499,6 +2512,8 @@ function finishQuiz(timeUp){
   var today=certDateStr();
 
   $("resultWrap").innerHTML=
+    "<div class='home-bar'><button class='home-icon-btn' id='homeIconBtn' aria-label='العودة إلى الصفحة الرئيسية'>"+
+      "<span class='home-ic'>"+HOME_SVG+"</span><span>الصفحة الرئيسية</span></button></div>"+
     "<div class='result-hero'>"+
       "<span class='pill'>نتيجة "+modeName+(timeUp?" — انتهى الوقت":"")+"</span>"+
       "<div class='ring'><svg width='168' height='168' viewBox='0 0 168 168'>"+
@@ -2517,7 +2532,7 @@ function finishQuiz(timeUp){
       "<button class='btn btn-teal' id='againBtn'>"+(S.mode==="exam"?"إعادة النموذج نفسه":"محاولة جديدة بأسئلة مختلفة")+"</button>"+
       (S.mode==="exam"?"<button class='btn btn-amber' id='otherModelBtn'>جرّب نموذجاً آخر من نماذج المحاكي الثلاثة</button>":"")+
       "<button class='btn btn-soft' id='copyBtn'>نسخ النتيجة</button>"+
-      "<button class='btn btn-soft' id='homeBtn'>الصفحة الرئيسية</button>"+
+      "<button class='btn btn-soft' id='homeBtn'>"+HOME_SVG+"الصفحة الرئيسية</button>"+
     "</div>"+
     "<div class='sec-head'><h2>مراجعة الإجابات</h2><p>اقرأ التعليل خاصة في الأسئلة التي أخطأت فيها.</p></div>"+
     "<div class='review-tools' style='margin-top:6px'>"+
@@ -2537,6 +2552,8 @@ function finishQuiz(timeUp){
     else if(S.mode==="quick")startQuick(S.subject);
     else startTraining(S.chapter,S.subject);
   });
+  /* الرجوع للرئيسية لا يمسح اسم الطالب المكتوب أعلى الصفحة */
+  $("homeIconBtn").addEventListener("click",function(){showView("homeView");});
   $("homeBtn").addEventListener("click",function(){showView("homeView");});
   $("showAllBtn").addEventListener("click",function(){renderReview(false);});
   $("showWrongBtn").addEventListener("click",function(){renderReview(true);});
