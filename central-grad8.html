@@ -869,10 +869,20 @@ function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
 /* أرقام الرياضيات تُعرض بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩
    (مع الفاصلة العشرية العربية ٫ والأسس مرفوعة بأرقام عربية)،
    بينما تبقى البيانات الداخلية بالأرقام الغربية حتى لا تتأثر
-   الإجابات ولا منطق الترتيب والمقارنة من اليمين */
+   الإجابات ولا منطق الترتيب والمقارنة من اليمين.
+   الأعداد الكبيرة تُكتب بلا فاصلة آلاف (١٨٧٢ لا ١٬٨٧٢) لأن فاصلة
+   الآلاف تبدو علامة عشرية فتُلتبس على الطالب؛ والعلامة العشرية ٫
+   لا تظهر إلا في الأعداد العشرية نفسها. لذلك تُجرَّد أي فاصلة آلاف
+   (٬ أو فاصلة تجميع لاتينية قبل ثلاث خانات) قبل العرض، وتبقى
+   الفاصلة العربية ، في الأزواج المرتبة والقوائم كما هي */
 var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
+function stripThousands(s){
+  return String(s)
+    .replace(/([0-9٠-٩])٬(?=[0-9٠-٩])/g,"$1")
+    .replace(/([0-9٠-٩]),(?=[0-9٠-٩]{3}(?![0-9٠-٩]))/g,"$1");
+}
 function arDigits(s){
-  return String(s).replace(/[0-9]/g,function(d){return AR_DIGITS[+d];});
+  return stripThousands(s).replace(/[0-9]/g,function(d){return AR_DIGITS[+d];});
 }
 function dispNum(subject,v){return subject==="math"?arDigits(v):String(v);}
 function dispText(subject,s){return subject==="math"?arDigits(s):s;}
@@ -885,6 +895,7 @@ function arabicDigitsHTML(html){
     }));
 }
 function fmtText(s,subject){
+  if(subject==="math")s=stripThousands(s);
   var holds=[];
   function hold(html){holds.push(html);return "\u0001"+(holds.length-1)+"\u0002";}
   function iso(m){return hold("<bdi dir='ltr' class='m'>"+m.replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</bdi>");}

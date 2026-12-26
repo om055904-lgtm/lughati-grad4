@@ -1643,14 +1643,16 @@ function groupOf(subject,n){return groupsOf(subject)[n-1];}
 /* ================= أدوات ================= */
 function $(id){return document.getElementById(id);}
 function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-/* أرقام الرياضيات تظهر بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩،
-   مع فاصلة الألوف العربية ٬ والفاصلة العشرية ٫. التحويل للعرض فقط:
-   تبقى البيانات الأصلية كما هي، وتبقى اتجاهات القراءة كما هي
+/* أرقام الرياضيات تظهر بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩.
+   الأعداد الكبيرة تُكتب بلا فاصلة ألوف (١٨٧٢ لا ١٬٨٧٢) لأن فاصلة
+   الألوف ٬ تظهر في الخط كنقطة فتبدو علامة عشرية؛ والعلامة ٫
+   للكسور العشرية فقط. التحويل للعرض فقط: تبقى البيانات الأصلية
+   كما هي، وتبقى اتجاهات القراءة كما هي
    (التسلسلات والمقارنة من اليمين، والعدد الواحد بمنازله من اليسار). */
 var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
 function arNum(x){
   var s=String(x),prev;
-  do{prev=s;s=s.replace(/(\d),(\d{3})(?!\d)/g,"$1٬$2");}while(s!==prev);
+  do{prev=s;s=s.replace(/(\d),(\d{3})(?!\d)/g,"$1$2");}while(s!==prev);
   s=s.replace(/(\d)\.(\d)/g,"$1٫$2");
   return s.replace(/\d/g,function(d){return AR_DIGITS[+d];}).replace(/%/g,"٪");
 }

@@ -2152,17 +2152,23 @@ function fmtText(s){
 /* أرقام الرياضيات بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩:
    التحويل عند العرض فقط، بعد fmtText، حتى تبقى بيانات البنك
    وإجاباته واتجاه قراءة الترتيب والمقارنة من اليمين كما هي،
-   وللرياضيات وحدها دون لغتي والعلوم. الفاصلة العشرية ٫،
-   والأسّ يُكتب رقماً عربياً مرتفعاً. */
+   وللرياضيات وحدها دون لغتي والعلوم. الأعداد الكبيرة تُكتب بلا
+   فاصلة آلاف (١٨٧٢ لا ١٬٨٧٢) حتى لا تبدو علامة عشرية، والعلامة
+   العشرية ٫ للكسور العشرية فقط. والأسّ يُكتب رقماً عربياً مرتفعاً. */
 var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
 var AR_SUP={"⁰":"٠","¹":"١","²":"٢","³":"٣","⁴":"٤","⁵":"٥","⁶":"٦","⁷":"٧","⁸":"٨","⁹":"٩"};
+function stripThousands(s){
+  return String(s)
+    .replace(/([0-9٠١٢٣٤٥٦٧٨٩])٬(?=[0-9٠١٢٣٤٥٦٧٨٩])/g,"$1")
+    .replace(/([0-9]),(?=[0-9]{3}(?![0-9]))/g,"$1");
+}
 function arNum(s){
-  return String(s).replace(/[0-9]/g,function(d){return AR_DIGITS[+d];});
+  return stripThousands(s).replace(/[0-9]/g,function(d){return AR_DIGITS[+d];});
 }
 function arHTML(html){
   return String(html).split(/(<[^>]*>)/g).map(function(part){
     if(part.charAt(0)==="<")return part;
-    return part
+    return stripThousands(part)
       .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){return "<sup>"+AR_SUP[c]+"</sup>";})
       .replace(/([0-9])\.([0-9])/g,"$1٫$2")
       .replace(/[0-9]/g,function(d){return AR_DIGITS[+d];})

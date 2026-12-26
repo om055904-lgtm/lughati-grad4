@@ -649,7 +649,12 @@ function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
    الترتيب/المقارنة من اليمين تبقى كما هي، ولغتي والعلوم دون تغيير */
 var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
 function arNum(v){
-  return String(v).replace(/([0-9])\.([0-9])/g,"$1٫$2")
+  var s=String(v),prev;
+  /* فاصلة الآلاف (٬ أو , أو . قبل مجموعة من ثلاثة أرقام) تُحذف:
+     الأعداد الكبيرة تُكتب بلا فاصلة آلاف حتى لا تُقرأ علامة
+     عشرية (١٨٧٢ لا ١٫٨٧٢)، والعلامة ٫ للأعداد العشرية فقط */
+  do{prev=s;s=s.replace(/([0-9٠-٩])[٬,.]([0-9٠-٩]{3})(?![0-9٠-٩])/g,"$1$2");}while(s!==prev);
+  return s.replace(/([0-9])\.([0-9])/g,"$1٫$2")
     .replace(/[0-9]/g,function(d){return AR_DIGITS[+d];});
 }
 function numFor(subject,v){return subject==="math"?arNum(v):String(v);}

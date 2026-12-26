@@ -1632,14 +1632,15 @@ var SC_BANK=[
 /* ================= أدوات ================= */
 function $(id){return document.getElementById(id);}
 function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-/* أرقام الرياضيات بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩ مع الفاصلة
-   العشرية ٫ وفاصلة الآلاف ٬، عند العرض فقط حتى تبقى البيانات كما هي.
+/* أرقام الرياضيات بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩ عند العرض فقط
+   حتى تبقى البيانات كما هي. العلامة العشرية ٫ للأعشار فقط، والأعداد
+   الكبيرة بلا فاصلة آلاف حتى لا تُقرأ ١٨٧٢ كأنها عدد عشري ١٫٨٧٢.
    اتجاه القراءة لا يتغير: الترتيب والمقارنة يُقرآن من اليمين كما هما. */
 var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
 function arDigits(s){
   return String(s).replace(/[0-9]/g,function(d){return AR_DIGITS[+d];})
     .replace(/([٠-٩])\.([٠-٩])/g,"$1٫$2")
-    .replace(/([٠-٩]),([٠-٩])/g,"$1٬$2");
+    .replace(/([٠-٩]),(?=[٠-٩])/g,"$1");
 }
 function numFor(subject,s){return subject==="math"?arDigits(s):String(s);}
 function fmtText(s,subject){
