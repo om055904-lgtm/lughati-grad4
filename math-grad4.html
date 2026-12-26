@@ -49,6 +49,9 @@ input{font-family:inherit;min-height:44px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-weight:800}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .35em}
 .frac>span:last-child{padding:0 .35em}
+/* العدد الكسري: الكسر يميناً والعدد الصحيح على يساره */
+.mixed{display:inline-flex;align-items:center;direction:rtl;unicode-bidi:isolate;white-space:nowrap;font-weight:800}
+.mixed .frac{margin:0 .1em}
 
 /* ---------- hero ---------- */
 .hero{
@@ -1642,10 +1645,17 @@ function arNum(x){
 }
 function numFor(subject,x){return subject==="math"?arNum(x):String(x);}
 function fmtText(s,subject){
-  var out=String(s).replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
+  function fracHTML(n,d){
     if(subject==="math"){n=(n==="?"?"؟":arNum(n));d=arNum(d);}
     return "<span class='frac'><span>"+n+"</span><span>"+d+"</span></span>";
+  }
+  /* العدد الكسري في البيانات بصيغة 3{2/7}: يُعرض الكسر يميناً
+     والعدد الصحيح على يساره، في الأسئلة والبدائل والشروح والمراجعة */
+  var out=String(s).replace(/(\d+)\s*\{(\d+|\?)\/(\d+)\}/g,function(_,w,n,d){
+    var whole=subject==="math"?arNum(w):w;
+    return "<span class='mixed'>"+fracHTML(n,d)+"<span>"+whole+"</span></span>";
   });
+  out=out.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){return fracHTML(n,d);});
   return subject==="math"?arNum(out):out;
 }
 function chapterOf(n){return CHAPTERS[n-1];}
@@ -1829,13 +1839,27 @@ function trainingPerLevel(subject,chNum){
 }
 function trainingSize(subject,chNum){return trainingPerLevel(subject,chNum)*3;}
 function prepareQuestions(list){
-  return list.map(function(q){
-    var order=shuffle([0,1,2,3]),guard=0;
-    while(lastOptionOrderByQ[q._uid]===order.join("")&&guard++<12)order=shuffle([0,1,2,3]);
+  /* موضع الإجابة الصحيحة موزع بالتساوي قدر الإمكان بين أ/ب/ج/د
+     في كل محاولة وفي كل الأوضاع (تدريب الفصول وتحدّي السرعة
+     ونماذج المحاكي)، مع خلط أيّ الحروف تأخذ العدد الأكبر عند عدم
+     القسمة بالتساوي، وخلط البدائل الخاطئة حول الموضع المستهدف.
+     التصحيح لا يتغير: a يشير دائماً إلى نص الإجابة الصحيحة الأصلي */
+  var targets=[],letters=shuffle([0,1,2,3]),i;
+  for(i=0;i<list.length;i++)targets.push(letters[i%4]);
+  targets=shuffle(targets);
+  return list.map(function(q,idx){
+    var target=targets[idx]%q.opts.length,order,guard=0;
+    do{
+      var rest=shuffle(q.opts.map(function(_,j){return j;})
+        .filter(function(j){return j!==q.a;}));
+      order=[];var r=0;
+      for(var pos=0;pos<q.opts.length;pos++)
+        order.push(pos===target?q.a:rest[r++]);
+    }while(lastOptionOrderByQ[q._uid]===order.join("")&&guard++<12);
     return {ch:q.ch,d:q.d||2,skill:q.skill,q:q.q,viz:q.viz,why:q.why,uid:q._uid,
             optOrder:order.join(""),
-            opts:order.map(function(i){return q.opts[i];}),
-            a:order.indexOf(q.a)};
+            opts:order.map(function(j){return q.opts[j];}),
+            a:target};
   });
 }
 /* يبني محاولة جديدة مختلفة عن السابقة مباشرة لنفس المرحلة:

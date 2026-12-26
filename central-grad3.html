@@ -42,6 +42,10 @@ input{font-family:inherit;min-height:44px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-weight:800}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .35em}
 .frac>span:last-child{padding:0 .35em}
+/* العدد الكسري: العدد الصحيح على يسار الكسر دائماً */
+.mixed{display:inline-flex;align-items:center;gap:.18em;vertical-align:middle;direction:ltr;margin:0 .15em}
+.mixed .frac{margin:0}
+.mixed-whole{font-weight:800}
 
 /* ---------- hero ---------- */
 .hero{
@@ -650,7 +654,14 @@ function fmtText(s,subject){
      نحو العدد الأكبر ورأسها نحو الأصغر، دون تغيير الإجابة المحددة */
   if(/^\s*[<>≤≥]\s*$/.test(s))return "<bdi dir='rtl' class='m'>"+
     s.trim().replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</bdi>";
-  var out=s.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
+  /* العدد الكسري «3 {2/7}»: يُعرض العدد الصحيح على يسار الكسر
+     (الناحية الأخرى مما كان يظهر به في النص العربي) في الأسئلة
+     والبدائل والشروح والقواعد، دون تغيير القيمة أو الإجابة */
+  var out=s.replace(/(\d+)\s*\{(\d+|\?)\/(\d+)\}/g,function(_,w,n,d){
+    return hold("<span class='mixed' dir='ltr'><span class='mixed-whole'>"+w+"</span>"+
+      "<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span></span>");
+  });
+  out=out.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
     return hold("<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span>");
   });
   /* تسلسلات الأعداد (الأنماط والترتيب) تُقرأ من اليمين كما يقرأ الطالب
@@ -843,11 +854,33 @@ function renderChapters(){
 var S=null; /* حالة الجلسة */
 var DIFF={1:"سهل",2:"متوسط",3:"صعب"};
 function prepareQuestions(list){
-  return list.map(function(q){
-    var order=shuffle([0,1,2,3]);
+  /* تنويع موضع الإجابة الصحيحة بين البدائل الأربعة (أ/ب/ج/د) في كل
+     جولة — تدريباً ومحاكياً وتحدياً، إذ تمر الأوضاع كلها من هنا:
+     تُوزَّع المواضع بالتساوي قدر الإمكان (لا يزيد موضع عن غيره بأكثر
+     من سؤال واحد) ثم تُخلط بلا نمط متوقع ودون تجمّع أكثر من سؤالين
+     متتاليين في الموضع نفسه، وتُخلط البدائل الخاطئة حول الصحيحة،
+     فيبقى التصحيح على البديل الصحيح نفسه أينما وقع */
+  var n=list.length,targets=[],base=Math.floor(n/4),extra=n%4;
+  shuffle([0,1,2,3]).forEach(function(p,i){
+    for(var k=0;k<base+(i<extra?1:0);k++)targets.push(p);
+  });
+  for(var attempt=0;attempt<80;attempt++){
+    targets=shuffle(targets);
+    var run=1,ok=true;
+    for(var i=1;i<targets.length;i++){
+      run=targets[i]===targets[i-1]?run+1:1;
+      if(run>2){ok=false;break;}
+    }
+    if(ok)break;
+  }
+  return list.map(function(q,qi){
+    var target=targets[qi];
+    var wrong=shuffle([0,1,2,3].filter(function(i){return i!==q.a;}));
+    var order=[],wi=0;
+    for(var slot=0;slot<4;slot++)order.push(slot===target?q.a:wrong[wi++]);
     return {ch:q.ch,d:q.d||2,skill:q.skill,q:q.q,viz:q.viz,why:q.why,
             opts:order.map(function(i){return q.opts[i];}),
-            a:order.indexOf(q.a)};
+            a:target};
   });
 }
 /* ترتيب متدرج: كل الأسئلة السهلة أولاً، ثم المتوسطة، ثم الصعبة،

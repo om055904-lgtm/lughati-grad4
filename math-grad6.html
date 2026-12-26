@@ -858,7 +858,7 @@ var BANK = [
  why:"نضرب العدد الصحيح في المقام ونجمع البسط: 3×7+2=23، فيكون الكسر 23/7."},
 {ch:4,d:2,skill:"الكسور غير الفعلية",q:"يُكتب الكسر غير الفعلي {29/6} في صورة عدد كسري على الصورة:",
  opts:["4{1/6}","5{1/6}","4{5/6}","3{5/6}"],a:2,
- why:"29 ÷ 6 = 4 والباقي 5، إذن العدد الكسري 4 و5/6."},
+ why:"29 ÷ 6 = 4 والباقي 5، إذن العدد الكسري 4{5/6}."},
 {ch:4,d:3,skill:"مقارنة الكسور",q:"أيّ الكسور الآتية: {5/6} و{7/9} و{3/4} و{2/3} هو الأكبر؟",
  opts:["{5/6}","{7/9}","{3/4}","{2/3}"],a:0,
  why:"بتوحيد المقامات على 36: 5/6=30/36، و7/9=28/36، و3/4=27/36، و2/3=24/36. الأكبر 5/6."},
@@ -1356,7 +1356,7 @@ var BANK = [
  why:"الكسر أكبر من النصف إذا كان بسطه أكبر من نصف مقامه، و5 أكبر من نصف 9."},
 {ch:4,d:3,skill:"التحويل بين الصورتين",q:"يُكتب العدد العشري 2.375 في صورة عدد كسري على الصورة:",
  opts:["2{3/8}","2{375/100}","2{1/4}","2{5/8}"],a:0,
- why:"الجزء العشري 0.375=375/1000، وبتبسيطه نحصل على 3/8، فالعدد 2 و3/8."},
+ why:"الجزء العشري 0.375=375/1000، وبتبسيطه نحصل على 3/8، فالعدد 2{3/8}."},
 {ch:4,d:3,skill:"خطة حل المسألة: إنشاء قائمة منظمة",q:"كم عدداً مكوّناً من رقمين يمكن تكوينه من الأرقام 2 ، 5 ، 7 دون تكرار الرقم؟",
  opts:["3","6","9","12"],a:1,
  why:"بالقائمة المنظمة: 25،27،52،57،72،75، فهي 6 أعداد."},
@@ -1904,7 +1904,8 @@ function fmtText(s){
     return "<span class='seq' dir='rtl'>"+parts.map(function(p){
       p=p.trim();
       var mixed=p.match(/^(\d+)(<span class='frac'>[\s\S]*<\/span>)$/);
-      if(mixed)return "<span class='seq' dir='rtl'><bdi dir='ltr'>"+mixed[1]+"</bdi>"+mixed[2]+"</span>";
+      /* العدد الصحيح يسار الكسر: الكسر أولاً في ترتيب RTL فيظهر يميناً، والصحيح بعده يساراً */
+      if(mixed)return "<span class='seq' dir='rtl'>"+mixed[2]+"<bdi dir='ltr'>"+mixed[1]+"</bdi></span>";
       if(p.indexOf("<span")===0)return p;
       return bold?"<span class='m' dir='ltr'>"+p+"</span>":"<bdi dir='ltr'>"+p+"</bdi>";
     }).join(" ، ")+"</span>";
@@ -1950,7 +1951,8 @@ function fmtText(s){
   function exprHTML(tokens){
     var html=tokens.map(function(tk){
       if(tk.type!=="operand")return tk.text;
-      if(tk.mixed)return "<bdi dir='ltr'>"+tk.text+"</bdi>"+tk.frac;
+      /* العدد الصحيح يسار الكسر كما في seqHTML أعلاه */
+      if(tk.mixed)return tk.frac+"<bdi dir='ltr'>"+tk.text+"</bdi>";
       return operandHTML(tk.text);
     }).join(" ").replace(/\( /g,"(").replace(/ \)/g,")")
       .replace(/ ([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,"$1");
@@ -2247,13 +2249,52 @@ function pickDifferentAttempt(subject,mode,chapter,makeList,requireNewSet){
   best.ids.forEach(function(id){var k=subject+":"+id;SEEN[k]=(SEEN[k]||0)+1;});
   return best.list;
 }
+/* موضع الإجابة الصحيحة متنوّع ومتوازن بين أ/ب/ج/د في كل جولة
+   وكل وضع (محاكي ٣٠: ٨/٨/٧/٧، تدريب ٢١: ٦/٥/٥/٥، سرعة ١٠: ٣/٣/٢/٢)
+   بترتيب عشوائي لا نمط فيه ولا ثلاث إجابات متتالية في الحرف نفسه،
+   والبدائل الخاطئة مخلوطة في بقية المواضع، والتصحيح يتبع الموضع
+   الجديد فتبقى الإجابة الصحيحة هي نفسها دائماً */
+function balancedPositions(slots,count){
+  var seq=[],i,order=[];
+  for(i=0;i<slots;i++)order.push(i);
+  order=shuffle(order); /* الحروف ذات العدد الزائد تدور عشوائياً كل جولة */
+  for(i=0;i<count;i++)seq.push(order[i%slots]);
+  for(var t=0;t<80;t++){
+    seq=shuffle(seq);
+    var run=1,ok=true;
+    for(i=1;i<seq.length;i++){
+      run=seq[i]===seq[i-1]?run+1:1;
+      if(run>=3){ok=false;break;}
+    }
+    if(ok)break;
+  }
+  return seq;
+}
 function prepareQuestions(list,subject){
-  return list.map(function(q){
-    var order=shuffle([0,1,2,3]);
+  var targets=new Array(list.length),byLen={};
+  list.forEach(function(q,i){
+    var n=q.opts.length;
+    (byLen[n]=byLen[n]||[]).push(i);
+  });
+  Object.keys(byLen).forEach(function(n){
+    var idxs=byLen[n],seq=balancedPositions(+n,idxs.length);
+    idxs.forEach(function(qi,k){targets[qi]=seq[k];});
+  });
+  return list.map(function(q,qi){
+    var target=targets[qi];
+    function buildOrder(){
+      var wrong=shuffle(q.opts.map(function(_,i){return i;})
+        .filter(function(i){return i!==q.a;}));
+      var order=new Array(q.opts.length),w=0;
+      for(var s=0;s<order.length;s++)
+        order[s]=s===target?q.a:wrong[w++];
+      return order;
+    }
+    var order=buildOrder();
     if(subject){
       var id=subject+":"+questionId(subject,q),tries=0;
       while(LAST_OPT_ORDER[id]===order.join(",")&&tries<20){
-        order=shuffle([0,1,2,3]);tries++;
+        order=buildOrder();tries++;
       }
       LAST_OPT_ORDER[id]=order.join(",");
     }

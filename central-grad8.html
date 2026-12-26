@@ -836,7 +836,10 @@ function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
    - عبارات الخصائص والأقواس والتساوي تُعزل كلها في حاوية RTL واحدة، فلا يبدّل
      متصفح الاتجاهين طرفيها ولا يفكك أقواسها: «(5+8)+2 = 5+(8+2)» تُقرأ من
      اليمين بهذا الترتيب نفسه، وكل عدد أو كسر داخلها معزول LTR حتى تبقى منازله
-     وإشارة سالبه على يساره، وعلامة الجذر على يمين مجذورها. */
+     وإشارة سالبه على يساره، وعلامة الجذر على يمين مجذورها.
+   - العدد الكسري يُكتب العدد الصحيح فيه يسار الكسر: البيانات «3 و3/5» تُعرض
+     وحدة LTR واحدة «3 3/5» (الصحيح يساراً والكسر يميناً) أينما ظهرت، في
+     السؤال أو البدائل أو التعليل، دون تغيير القيمة أو الإجابة. */
 /* أرقام الرياضيات تُعرض بالأرقام العربية المشرقية ٠١٢٣٤٥٦٧٨٩
    (مع الفاصلة العشرية العربية ٫ والأسس مرفوعة بأرقام عربية)،
    بينما تبقى البيانات الداخلية بالأرقام الغربية حتى لا تتأثر
@@ -1034,7 +1037,18 @@ function fmtText(s,subject){
     }
     return result;
   }
-  var out=s.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
+  /* العدد الكسري أولاً قبل أي معالجة أخرى: «3 و3/5» أو «3 و{3/5}» تصبح
+     وحدة معزولة LTR العدد الصحيح فيها يسار الكسر. الحارس قبل الصحيح
+     يمنع ابتلاع قائمة مثل «3.5 و10/3» أو كسرين مثل «2/4 و3/6» فليستا
+     عددين كسريين وتبقيان كما هما */
+  var out=s.replace(/(^|[^\d\/.\u0001])(\d+)\s*و\s*(?:\{(\d+)\/(\d+)\}|(\d+)\/(\d+))(?![\d\/])/g,
+    function(_,p1,whole,bn,bd,n,d){
+      var frac=bn!==undefined
+        ?"<span class='frac'><span>"+bn+"</span><span>"+bd+"</span></span>"
+        :n+"/"+d;
+      return p1+hold("<bdi dir='ltr' class='m mixed'>"+whole+"&nbsp;"+frac+"</bdi>");
+    });
+  out=out.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
     return hold("<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span>");
   });
   var operand="(?:\\d+√\\d+|√\\d+|-?\\d+(?:\\.\\d+)?(?:\\/\\d+)?)";
@@ -1047,7 +1061,11 @@ function fmtText(s,subject){
       return p1+hold("<bdi dir='ltr' class='m'>-<bdi dir='rtl'>√<bdi dir='ltr'>"+m.slice(2)+"</bdi></bdi></bdi>");
     return p1+iso(m);
   });
-  var restored=out.replace(/\u0001(\d+)\u0002/g,function(_,i){return holds[+i];});
+  /* الاستبدال يتكرر لأن عبارة معزولة قد تحمل بداخلها وحدة محجوزة
+     أخرى (عدد كسري داخل قوسين مثلاً)، فلا يكفي مرور واحد */
+  var restored=out,guard=0;
+  while(/\u0001\d+\u0002/.test(restored)&&guard++<10)
+    restored=restored.replace(/\u0001(\d+)\u0002/g,function(_,i){return holds[+i];});
   return subject==="math"?arabicDigitsHTML(restored):restored;
 }
 var SUBJECT_INFO={
@@ -1264,18 +1282,44 @@ function shuffleBlock(block,lastBlockQids){
   }
   return out;
 }
-function prepareQuestions(list){
-  return list.map(function(q){
-    var order=shuffle([0,1,2,3]),tries=0;
-    /* ترتيب خيارات مختلف عن آخر مرة ظهر فيها هذا السؤال */
-    while(LAST_OPT_ORDER[q._qid]&&order.join(",")===LAST_OPT_ORDER[q._qid]&&tries<20){
-      order=shuffle([0,1,2,3]);tries++;
-    }
+/* تجهيز أسئلة محاولة كاملة (كل كتلها معاً) مع تنويع موضع الإجابة
+   الصحيحة بين أ/ب/ج/د توزيعاً متوازناً داخل المحاولة نفسها في كل
+   الأوضاع (تدريب الفصل والمحاكي وتحدي السرعة): تُبنى المواضع جولاتٍ
+   كل جولة تبديل مخلوط للمواضع الأربعة، فلا يزيد عدد أي موضع عن غيره
+   بأكثر من سؤال واحد مهما كان عدد الأسئلة، ولا تتتابع الإجابة في
+   الموضع نفسه أكثر من مرتين. البدائل الخاطئة تُخلط في المواضع
+   الباقية، ويبقى التصحيح على نص الإجابة الصحيحة نفسه لأن a يُحسب
+   من موضعها الجديد في الترتيب المعروض */
+function prepareBlocks(blocks){
+  var flat=[];
+  blocks.forEach(function(b){flat=flat.concat(b);});
+  var targets=[],round=[];
+  while(targets.length<flat.length){
+    if(!round.length)round=shuffle([0,1,2,3]);
+    targets.push(round.shift());
+  }
+  var prepared=flat.map(function(q,qi){
+    var target=targets[qi],order,tries=0;
+    do{
+      var wrong=shuffle(q.opts.map(function(_,i){return i;})
+        .filter(function(i){return i!==q.a;}));
+      order=[];
+      for(var i=0;i<q.opts.length;i++)
+        order.push(i===target?q.a:wrong.shift());
+      tries++;
+      /* ترتيب خيارات مختلف عن آخر مرة ظهر فيها هذا السؤال */
+    }while(LAST_OPT_ORDER[q._qid]&&order.join(",")===LAST_OPT_ORDER[q._qid]&&tries<20);
     return {ch:q.ch,d:q.d||2,exp:q.exp,lesson:q.lesson,skill:q.skill,q:q.q,viz:q.viz,why:q.why,
             _qid:q._qid,_opt:order.join(","),
             opts:order.map(function(i){return q.opts[i];}),
             a:order.indexOf(q.a)};
   });
+  var out=[],at=0;
+  blocks.forEach(function(b){
+    out.push(prepared.slice(at,at+b.length));
+    at+=b.length;
+  });
+  return out;
 }
 /* تثبيت محاولة جديدة في ذاكرة الجلسة وإرجاع أسئلتها مرتّبة كتلاً متدرجة */
 function commitAttempt(key,blocks){
@@ -1325,7 +1369,7 @@ function startTraining(chNum,subject){
     var pool=bank.filter(function(q){return q.ch===chNum&&(q.d||2)===level;});
     return shuffleBlock(drawNovel(pool,7,lastSet),last?last.blocks[li]:null);
   });
-  var qs=commitAttempt(key,blocks.map(prepareQuestions));
+  var qs=commitAttempt(key,prepareBlocks(blocks));
   S={subject:subject,mode:"train",chapter:chNum,
      title:"تدريب متدرج (سهل ← صعب): "+chapterOf(chNum,subject).title,qs:qs,
      answers:new Array(qs.length).fill(null),
@@ -1371,7 +1415,7 @@ function startExam(subject,modelIdx){
     });
   }
   blocks=blocks.map(function(b,li){return shuffleBlock(b,last?last.blocks[li]:null);});
-  var picked=commitAttempt(key,blocks.map(prepareQuestions));
+  var picked=commitAttempt(key,prepareBlocks(blocks));
   S={subject:subject,mode:"exam",model:modelIdx,modelName:MODELS[modelIdx].name,
      title:subjectInfo(subject).examTitle+" — "+MODELS[modelIdx].short+"، يبدأ بالسهل",
      qs:picked,answers:new Array(30).fill(null),
@@ -1390,7 +1434,7 @@ function startQuick(subject){
               pickBalanced(2,3,subject,lastSet),
               pickBalanced(3,3,subject,lastSet)]
     .map(function(b,li){return shuffleBlock(b,last?last.blocks[li]:null);});
-  var qs=commitAttempt(key,blocks.map(prepareQuestions));
+  var qs=commitAttempt(key,prepareBlocks(blocks));
   S={subject:subject,mode:"quick",
      title:subjectInfo(subject).quickTitle+" — يبدأ بالسهل",
      qs:qs,answers:new Array(10).fill(null),flags:new Array(10).fill(false),

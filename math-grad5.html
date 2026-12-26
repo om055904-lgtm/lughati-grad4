@@ -41,6 +41,9 @@ input{font-family:inherit;min-height:44px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-weight:800}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .35em}
 .frac>span:last-child{padding:0 .35em}
+/* العدد الكسري: الصحيح يسار الكسر دائماً مهما كان اتجاه الجملة حوله */
+.mixed{display:inline-flex;align-items:center;gap:.18em;direction:ltr;unicode-bidi:isolate;vertical-align:middle;font-weight:800;white-space:nowrap}
+.mixed .frac{margin:0}
 
 /* ---------- hero ---------- */
 .hero{
@@ -1635,6 +1638,17 @@ function numFor(subject,s){return subject==="math"?arDigits(s):String(s);}
 function fmtText(s,subject){
   var out=s;
   if(subject==="math"){
+    /* عبارات مقارنة الأعداد العشرية تُقرأ من اليمين كما هي منطقياً:
+       العدد الأول (الأصغر أو الأكبر بحسب العبارة) يميناً ثم «أكبر/أصغر
+       من» ثم العدد الثاني يساراً، كقولنا «٤٫٣٦٥ أكبر من ٤٫٣٦٠».
+       نعزل العبارة كلها باتجاه يميني حتى لا ينعكس ترتيب العددين بفعل
+       ما حولها من فواصل أو أسطر، دون تغيير أي قيمة أو إجابة */
+    out=out.replace(/(<span class='m' dir='ltr'>\d+\.\d+<\/span>\s+(?:أكبر|أصغر) من\s+<span class='m' dir='ltr'>\d+\.\d+<\/span>(?:\s+و(?:أكبر|أصغر) من\s+<span class='m' dir='ltr'>\d+\.\d+<\/span>)*)/g,
+      "<span class='m' dir='rtl'>$1</span>");
+    out=out.replace(/(بين\s+<span class='m' dir='ltr'>\d+\.\d+<\/span>\s+و\s*<span class='m' dir='ltr'>\d+\.\d+<\/span>)/g,
+      "<span class='m' dir='rtl'>$1</span>");
+    out=out.replace(/([0-9٠-٩]+(?:\.[0-9٠-٩]+)?\s+(?:أكبر|أصغر) من\s+[0-9٠-٩]+(?:\.[0-9٠-٩]+)?)/g,
+      "<span class='m' dir='rtl'>$1</span>");
     /* العبارات الرياضية (عمليات وأقواس وتساوٍ ومقارنة ومجهول) تُقرأ من
        اليمين كما في الكتاب: (٥ + ٨) + ٢ = ٥ + (٨ + ٢). إبقاؤها باتجاه
        يساري مع الأرقام العربية المشرقية يفكّك الأقواس الواقعة في الطرفين
@@ -1643,6 +1657,25 @@ function fmtText(s,subject){
     out=out.replace(/<span class='m' dir='ltr'>([^<]*)<\/span>/g,function(m,inner){
       return /[=+\-−×÷()□<>س،و]|&lt;/.test(inner)
         ? "<span class='m' dir='rtl'>"+inner+"</span>" : m;
+    });
+    /* العدد الكسري يُكتب والصحيح يسار الكسر: «٣ ٢/٧» لا «٢/٧ ٣».
+       في البيانات يأتي بصورتين: «3 و{2/7}» داخل عبارة واحدة، أو الصحيح
+       خارج وسم العبارة والكسر داخله «3 و<span>{2/7} = …</span>». نحوّل
+       الصورتين عند العرض فقط إلى وحدة يسارية معزولة (الصحيح ثم الكسر
+       من اليسار) فيبقى موضعه في الجملة أو التسلسل أو التساوي كما هو،
+       وتثبت القيم والإجابات. «بين 3 و4» لا يمسّها التحويل لعدم وجود كسر. */
+    var mixedHTML=function(w,n,d){
+      return "<span class='mixed' dir='ltr'><span>"+w+"</span>"+
+        "<span class='frac'><span>"+n+"</span><span>"+d+"</span></span></span>";
+    };
+    out=out.replace(/([0-9٠-٩]+)\s+و\s*<span class='m' dir='(?:ltr|rtl)'>\{(\d+)\/(\d+)\}([^<]*)<\/span>/g,
+      function(m,w,n,d,rest){
+        return rest.replace(/\s/g,"")
+          ? "<span class='m' dir='rtl'>"+mixedHTML(w,n,d)+rest+"</span>"
+          : mixedHTML(w,n,d);
+      });
+    out=out.replace(/([0-9٠-٩]+)\s+و\s*\{(\d+)\/(\d+)\}/g,function(m,w,n,d){
+      return mixedHTML(w,n,d);
     });
   }
   out=out.replace(/\{(\d+|\?|س)\/(\d+)\}/g,function(_,n,d){
@@ -1839,12 +1872,44 @@ function guardNameThen(startFn){
 /* ================= محرك الاختبار والتدريب ================= */
 var S=null; /* حالة الجلسة */
 var DIFF={1:"سهل",2:"متوسط",3:"صعب"};
+/* موضع الإجابة الصحيحة موزّع بالتساوي تقريباً على أ/ب/ج/د في كل محاولة
+   وكل وضع (تدريب ومحاكي وتحدي سرعة، فكلها تمر هنا): لثلاثين سؤالاً
+   ٨/٨/٧/٧ بترتيب عشوائي، ولأحد وعشرين ٦/٥/٥/٥، ولعشرة ٣/٣/٢/٢،
+   دون ثلاث إجابات متتالية في الموضع نفسه. البدائل الخاطئة تُخلط في
+   المواضع الباقية، والتصحيح يتبع موضع الصحيحة الجديد فلا يتغير أي جواب */
 function prepareQuestions(list){
-  return list.map(function(q){
-    var order=shuffle([0,1,2,3]);
+  var base=Math.floor(list.length/4),extra=list.length%4;
+  var fuller=shuffle([0,1,2,3]).slice(0,extra);
+  var targets=[];
+  [0,1,2,3].forEach(function(p){
+    var count=base+(fuller.indexOf(p)>=0?1:0);
+    for(var i=0;i<count;i++)targets.push(p);
+  });
+  /* خلط حتى لا تأتي ثلاث إجابات متتالية في الموضع نفسه */
+  var bestRun=99;
+  for(var attempt=0;attempt<300;attempt++){
+    var cand=shuffle(targets),run=1,worst=1;
+    for(var i=1;i<cand.length;i++){
+      run=cand[i]===cand[i-1]?run+1:1;
+      if(run>worst)worst=run;
+    }
+    if(worst<bestRun){bestRun=worst;targets=cand;}
+    if(bestRun<=2)break;
+  }
+  return list.map(function(q,qi){
+    if(!q.opts||q.opts.length!==4){
+      var order=shuffle(q.opts.map(function(_,i){return i;}));
+      return {id:q._id,ch:q.ch,d:q.d||2,exp:q.exp||0,skill:q.skill,lesson:q.lesson,q:q.q,viz:q.viz,why:q.why,
+              opts:order.map(function(i){return q.opts[i];}),
+              a:order.indexOf(q.a)};
+    }
+    var target=targets[qi];
+    var wrong=shuffle([0,1,2,3].filter(function(i){return i!==q.a;}));
+    var opts=new Array(4);
+    opts[target]=q.opts[q.a];
+    [0,1,2,3].forEach(function(p){if(p!==target)opts[p]=q.opts[wrong.shift()];});
     return {id:q._id,ch:q.ch,d:q.d||2,exp:q.exp||0,skill:q.skill,lesson:q.lesson,q:q.q,viz:q.viz,why:q.why,
-            opts:order.map(function(i){return q.opts[i];}),
-            a:order.indexOf(q.a)};
+            opts:opts,a:target};
   });
 }
 /* ترتيب متدرج: كل الأسئلة السهلة أولاً، ثم المتوسطة، ثم الصعبة،
