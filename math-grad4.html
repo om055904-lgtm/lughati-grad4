@@ -112,7 +112,7 @@ input{font-family:inherit;min-height:44px}
 .mode .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:10px}
 .mode h3{margin:0 0 4px;font-size:1.2rem}
 .mode p{margin:0 0 14px;color:var(--muted);font-size:.95rem;flex:1}
-.mode .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mode .meta{display:flex;gap:8px;flex-wrap:wrap;margin:auto 0 14px;padding-top:14px}
 .pill{background:var(--surface2);border:1px solid var(--line);border-radius:999px;
   padding:1px 12px;font-size:.83rem;font-weight:700;color:var(--muted)}
 .chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
@@ -366,7 +366,7 @@ details.rules li{margin:3px 0}
 .model-opt{text-align:start;background:var(--surface2);border:2px solid var(--line);
   border-radius:16px;padding:14px 16px;color:var(--ink);width:100%}
 .model-opt:hover,.model-opt:focus-visible{border-color:var(--teal)}
-.model-opt b{display:block;font-size:1.08rem;font-family:"Baloo Bhaijaan 2","Almarai",sans-serif}
+.model-opt b{display:block;text-align:center;font-size:1.08rem;font-family:"Baloo Bhaijaan 2","Almarai",sans-serif}
 .model-opt span{display:block;color:var(--muted);font-size:.92rem;line-height:1.7}
 .model-opt .dist{font-weight:700;color:var(--teal-d)}
 .toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -393,14 +393,14 @@ details.rules li{margin:3px 0}
 .cert-switch.classes button{min-width:0;line-height:1.45}
 .cert-switch.classes button small{display:block;font-size:.8rem;font-weight:700;opacity:.88}
 @media (max-width:560px){.class-switch button{font-size:.9rem;padding:8px 2px}.cert-switch.classes button{font-size:.88rem;padding:8px 3px}}
-.lughati-band{margin-top:38px;border-radius:26px;padding:26px 22px 8px;color:#fff;
+.lughati-band{margin-top:38px;border-radius:26px;padding:24px 22px;color:#fff;
   background:linear-gradient(135deg,#7b2d8b 0%,#b03a7a 55%,#e85d8a 100%);box-shadow:var(--shadow)}
 .lughati-band h2{margin:0 0 4px;font-size:clamp(1.5rem,4vw,2rem)}
 .lughati-band p{margin:0;color:#ffe3ef;max-width:46em}
 .lughati-band .hero-stats{margin:16px 0 20px}
 .btn-lughati{background:#b03a7a;color:#fff;box-shadow:0 8px 20px rgba(176,58,122,.35)}
 .axis-card .ch-num{font-size:1.05rem;width:auto;padding:0 14px}
-.science-band{margin-top:38px;border-radius:26px;padding:26px 22px 8px;color:#fff;
+.science-band{margin-top:38px;border-radius:26px;padding:24px 22px;color:#fff;
   background:linear-gradient(135deg,#14532d 0%,#15803d 55%,#65a30d 100%);box-shadow:var(--shadow)}
 .science-band h2{margin:0 0 4px;font-size:clamp(1.5rem,4vw,2rem)}
 .science-band p{margin:0;color:#dcfce7;max-width:46em}
@@ -430,28 +430,14 @@ details.rules li{margin:3px 0}
       <div class="name-bar">
         <label for="studentName">اكتب اسمك ليظهر في شهادتك</label>
         <input id="studentName" type="text" placeholder="مثال: سارة محمد" autocomplete="name" maxlength="60" enterkeyhint="done">
-        <p class="name-hint" id="nameHint">اكتبه مرة واحدة هنا في البداية، وسيظهر تلقائياً في شهادات الرياضيات ولغتي الجميلة والعلوم في النهاية دون أن تعيد كتابته.</p>
       </div>
       <div class="hero-grid">
         <div>
           <span class="eyebrow">الصف الرابع الابتدائي · الفصل الدراسي الأول · رياضيات ولغتي الجميلة والعلوم</span>
           <h1>تحدي الاختبارات المركزية — الصف الرابع</h1>
-          <p>جمعنا لك أفكار أسئلة الاختبارات المركزية في بنك واحد كبير، ورتّبناها متدرجة من السهل إلى الصعب حتى تبدأ بثقة وتتصاعد خطوة خطوة: أسئلة اختيار من متعدد بأربعة بدائل، مسائل من الحياة اليومية، أنماط وجداول دوال، وتمثيلات بيانية واحتمال، وضرب وتقدير — مع تعليل لكل إجابة، وشهادة باسم كل فصل عند إنهائه، وشهادة للاختبار النهائي.</p>
-          <div class="hero-stats">
-            <div class="hstat"><b>٦</b><span>فصول كاملة</span></div>
-            <div class="hstat"><b>٢٥٥</b><span>سؤالاً من أفكار المركزي</span></div>
-            <div class="hstat"><b>٣٠</b><span>سؤالاً في المحاكي</span></div>
-            <div class="hstat"><b>٤٥</b><span>دقيقة للمحاكي</span></div>
-          </div>
-          <div class="level-legend" aria-label="مستويات الصعوبة">
-            <span class="pill diff diff-1">المستوى ١: سهل — البداية</span>
-            <span class="pill diff diff-2">المستوى ٢: متوسط</span>
-            <span class="pill diff diff-3">المستوى ٣: صعب — التحدّي</span>
-          </div>
         </div>
         <div class="hero-card">
           <h2>ابدأ المحاكي المركزي</h2>
-          <p>ثلاثة نماذج محاكية فقط للاختبار المركزي المتوقع للمنطقة الشرقية ١٤٤٨هـ تختار منها قبل البدء، كل نموذج ثابت من ٣٠ سؤالاً متوازناً على الفصول الستة ومتدرجاً من السهل إلى الصعب. لا يتكرر أي سؤال بين النماذج، والنماذج الثلاثة معاً ٩٠ سؤالاً تغطي أفكار دروس الفصل الأول وأسئلة الكتاب والمتوقع للشرقية، بمؤقّت ولوحة تنقّل وشهادة باسم النموذج الذي اخترته.</p>
           <span class="class-label" id="classLabel">اختر فصلك (تظهر معلمتك في الشهادة)</span>
           <div class="class-switch" role="group" aria-labelledby="classLabel">
             <button type="button" data-class-option="boys-a" aria-pressed="true">رابع بنين (أ)<small>العنود الشمري</small></button>
@@ -470,15 +456,14 @@ details.rules li{margin:3px 0}
   </header>
 
   <main class="wrap">
-    <div class="sec-head"><h2>اختر طريقة اللعب</h2><p>ثلاث طرق للاستعداد، من التدريب الهادئ إلى أجواء الاختبار الحقيقي.</p></div>
+    <div class="sec-head"><h2>اختر طريقة اللعب</h2></div>
     <div class="modes">
       <article class="mode">
         <div class="ic" style="background:#ffe9e2;color:#d94f2b">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
         </div>
         <h3>المحاكي المركزي</h3>
-        <p>ثلاثة نماذج مسماة فقط تختار منها قبل البدء: «نموذج الشرقية الأساسي» (٦ للقيمة المنزلية، و٦ للجمع والطرح، و٥ لكلٍّ من تنظيم البيانات والأنماط والجبر والضرب في عدد من رقمين، و٣ للضرب في عدد من رقم واحد)، و«نموذج العمليات والبيانات»، و«نموذج الضرب والتغطية الشاملة». كل نموذج ثابت من ٣٠ سؤالاً متدرجة: أول ١٠ سهلة، ثم ١٠ متوسطة، ثم ١٠ صعبة، ولا تداخل بين أسئلة النماذج؛ ومجموعها ٩٠ سؤالاً يغطي أفكار دروس الفصل الأول وأسئلة الكتاب، ويضم أسئلة «المتوقع للشرقية» كلها موزعة عليها. بمؤقّت ولوحة أسئلة وتعليم للمراجعة، ثم نتيجة مفصّلة وشهادة الاختبار النهائي باسم النموذج واسمك.</p>
-        <div class="meta"><span class="pill">٣٠ سؤالاً</span><span class="pill">٤٥ دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
+                <div class="meta"><span class="pill">٣٠ سؤالاً</span><span class="pill">٤٥ دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
         <button class="btn btn-teal mode-exam">ابدأ المحاكي</button>
       </article>
       <article class="mode">
@@ -486,8 +471,7 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
         </div>
         <h3>تحدّي السرعة</h3>
-        <p>١٠ أسئلة من المنهج كله في ٨ دقائق، متدرجة أيضاً: ٤ سهلة ثم ٣ متوسطة ثم ٣ صعبة. مثالي لمراجعة سريعة قبل الاختبار أو تحدّي بين الأصدقاء.</p>
-        <div class="meta"><span class="pill">١٠ أسئلة</span><span class="pill">٨ دقائق</span><span class="pill">من السهل إلى الصعب</span></div>
+                <div class="meta"><span class="pill">١٠ أسئلة</span><span class="pill">٨ دقائق</span><span class="pill">من السهل إلى الصعب</span></div>
         <button class="btn btn-amber" id="startQuickBtn">ابدأ التحدّي</button>
       </article>
       <article class="mode">
@@ -495,37 +479,17 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
         </div>
         <h3>التدريب الفصلي</h3>
-        <p>٢١ سؤالاً في كل محاولة من بنك ٤٢ سؤالاً على الأقل لكل فصل، مرتّبة من السهل إلى المتوسط إلى الصعب، مع تصحيح فوري وتعليل بعد كل سؤال، وقواعد مختصرة تفتحها قبل أن تبدأ، وشهادة باسم الفصل عند إنهائه. وتضم السلة أسئلة «المتوقع للاختبار المركزي — المنطقة الشرقية ١٤٤٨هـ» بصيغ النموذج الشرقي: أكمل الفراغ، والرقم المناسب للمقارنة، وترتيب من جدول، وتقدير بالتقريب، وخطة حل عكسية. وعند إعادة الفصل تظهر أسئلة جديدة غير أسئلة الجولة السابقة.</p>
-        <div class="meta"><span class="pill">٢١ سؤالاً جديداً / محاولة</span><span class="pill">تصحيح فوري</span><span class="pill">بدون مؤقّت</span></div>
+                <div class="meta"><span class="pill">٢١ سؤالاً جديداً / محاولة</span><span class="pill">تصحيح فوري</span><span class="pill">بدون مؤقّت</span></div>
         <button class="btn btn-soft" id="goTrainBtn2">اختر فصلاً</button>
       </article>
     </div>
 
-    <div class="sec-head" id="chaptersHead"><h2>فصول المنهج الستة</h2><p>افتح «أهم القواعد» للمراجعة السريعة، ثم تدرّب على أسئلة الفصل مرتّبة من السهل إلى الصعب.</p></div>
+    <div class="sec-head" id="chaptersHead"><h2>فصول المنهج الستة</h2></div>
     <div class="chapters" id="chaptersGrid"></div>
-
-    <div class="sec-head"><h2>كيف يعمل المحاكي؟</h2></div>
-    <div class="how">
-      <ol>
-        <li><b>ابدأ بثقة:</b> الأسئلة مرتّبة متدرجة — أول ١٠ سهلة، ثم ١٠ متوسطة، وآخر ١٠ هي الأصعب، وتظهر شارة المستوى مع كل سؤال.</li>
-        <li><b>وزّع وقتك:</b> ٣٠ سؤالاً في ٤٥ دقيقة، أي دقيقة ونصف تقريباً لكل سؤال. الأسئلة السهلة أسرع، فوفّر وقتك للصعبة في النهاية.</li>
-        <li><b>علّم على السؤال الصعب</b> بزر «علّم للمراجعة» وتجاوزه، ثم عد إليه من لوحة الأسئلة في الأسفل.</li>
-        <li><b>لا تترك سؤالاً فارغاً:</b> عند التسليم سيخبرك المحاكي بعدد الأسئلة غير المجابة قبل التأكيد.</li>
-        <li><b>راجع أخطاءك:</b> بعد النتيجة ستجد تحليلاً لكل فصل ومراجعة كاملة مع تعليل كل إجابة.</li>
-        <li><b>أعد بأسئلة جديدة:</b> عند إعادة تدريب فصل أو محور أو وحدة أو تحدّي السرعة تظهر أسئلة جديدة ما دام في البنك أسئلة لم تظهر. أما نماذج المحاكي الثلاثة فثابتة لضمان تغطيتها مجتمعة وعدم تداخلها؛ إعادة النموذج نفسه تخلط ترتيب أسئلته وبدائله، واختيار نموذج آخر يعطيك ٣٠ سؤالاً مختلفة تماماً.</li>
-      </ol>
-    </div>
 
     <div class="lughati-band" id="lughatiGame">
       <span class="eyebrow">لغتي الجميلة · الصف الرابع · الفصل الأول</span>
       <h2>لعبة لغتي الجميلة التفاعلية 📚</h2>
-      <p>لعبة ثانية كاملة بنفس أسلوب الرياضيات، تغطي ستة محاور من منهج الفصل الدراسي الأول (وحدة «صحتي وبيئتي» والمكتسبات السابقة): <b>دلالات الألفاظ</b> (المعاني والترادف والتضاد والمفرد والجمع وشبكة المفردات وعائلة الكلمة ومفردات التصحر وحماية البيئة)، و<b>الظواهر اللغوية والقواعد النحوية</b> (أنواع الكلمة والجملة والمبتدأ والخبر والاسم المجرور بحرف الجر وأنواع الفعل والفاعل والمفعول به)، و<b>الظواهر الإملائية</b> (همزتا القطع والوصل والهمزة المتطرفة والتاء المربوطة والمفتوحة وكلمات حذفت الألف من وسطها واللام الشمسية والقمرية والشدة والتنوين)، و<b>الأساليب اللغوية</b> (الاستفهام والتعجب والنداء والمثبتة والمنفية والنهي والدعاء)، و<b>المهارات الكتابية</b> (عناصر القصة وعلامات الترقيم والتنصيص وحروف الجر وكلمات ربط الأحداث وكتابة القصة)، و<b>النص الشعري «لِمَ تألمت الفراشة»</b> (فكرته ومفرداته وأساليبه). الأسئلة متدرجة من السهل إلى الصعب مع تعليل لكل إجابة وشهادة باسم كل محور وشهادة للاختبار النهائي.</p>
-      <div class="hero-stats">
-        <div class="hstat"><b>6</b><span>محاور كاملة</span></div>
-        <div class="hstat"><b>246</b><span>سؤالاً من أفكار المركزي</span></div>
-        <div class="hstat"><b>30</b><span>سؤالاً في المحاكي</span></div>
-        <div class="hstat"><b>45</b><span>دقيقة للمحاكي</span></div>
-      </div>
     </div>
     <div class="modes">
       <article class="mode">
@@ -533,8 +497,7 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
         </div>
         <h3>محاكي لغتي المركزي</h3>
-        <p>ثلاثة نماذج مسماة فقط تختار منها قبل البدء، كل نموذج ثابت من 30 سؤالاً متدرجة: أول 10 سهلة، ثم 10 متوسطة، ثم 10 صعبة، ولا تداخل بين أسئلتها: «نموذج النصوص والنحو» بتوزيع 8 لدلالات الألفاظ و8 للظواهر اللغوية و5 للظواهر الإملائية و2 للأساليب اللغوية و3 للمهارات الكتابية و4 للنص الشعري، و«نموذج الفهم والتراكيب»، و«نموذج الكتابة والتوازن». النماذج الثلاثة معاً 90 سؤالاً تغطي محاور الفصل الأول الستة وأفكار دروسها وأسئلة الكتاب والمتوقع للاختبار المركزي. بمؤقّت ولوحة أسئلة وتعليم للمراجعة، ثم نتيجة مفصّلة وشهادة الاختبار النهائي للغتي باسم النموذج واسمك.</p>
-        <div class="meta"><span class="pill">30 سؤالاً</span><span class="pill">45 دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
+                <div class="meta"><span class="pill">30 سؤالاً</span><span class="pill">45 دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
         <button class="btn btn-lughati" id="startLughatiExamBtn">ابدأ محاكي لغتي</button>
       </article>
       <article class="mode">
@@ -542,8 +505,7 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
         </div>
         <h3>تحدّي سرعة لغتي</h3>
-        <p>10 أسئلة من المحاور الستة في 8 دقائق، متدرجة أيضاً: 4 سهلة ثم 3 متوسطة ثم 3 صعبة، مع شهادة تحدّي السرعة عند الإنهاء.</p>
-        <div class="meta"><span class="pill">10 أسئلة</span><span class="pill">8 دقائق</span><span class="pill">من السهل إلى الصعب</span></div>
+                <div class="meta"><span class="pill">10 أسئلة</span><span class="pill">8 دقائق</span><span class="pill">من السهل إلى الصعب</span></div>
         <button class="btn btn-amber" id="startLughatiQuickBtn">ابدأ التحدّي</button>
       </article>
       <article class="mode">
@@ -551,41 +513,16 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
         </div>
         <h3>التدريب على المحاور</h3>
-        <p>أسئلة كل محور مرتّبة من السهل إلى الصعب، وتسحب كل محاولة جزءاً جديداً من بنك المحور (21 سؤالاً لدلالات الألفاظ من بنك 42، و21 للظواهر اللغوية من بنك 57، و21 للظواهر الإملائية من بنك 54، و15 لكلٍّ من الأساليب اللغوية والمهارات الكتابية من بنك 30، و15 للنص الشعري من بنك 33)، وتضم السلة أسئلة «المتوقع للاختبار المركزي 1448هـ» بصيغ النموذج: معنى وضد في سياق، واستشهاد بآية، وتحديد المبتدأ والمثنى والمفعول به، وضبط الاسم المجرور، وإعراب الخبر. فتظهر عند إعادة المحور أسئلة جديدة غير أسئلة الجولة السابقة، مع تصحيح فوري وتعليل بعد كل سؤال، وقواعد مختصرة، وشهادة باسم المحور عند إنهائه. اختر فصلك في الأعلى لتظهر معلمة لغتي في شهادتك.</p>
-        <div class="meta"><span class="pill">15–21 سؤالاً جديداً / محاولة</span><span class="pill">تصحيح فوري</span><span class="pill">بدون مؤقّت</span></div>
+                <div class="meta"><span class="pill">15–21 سؤالاً جديداً / محاولة</span><span class="pill">تصحيح فوري</span><span class="pill">بدون مؤقّت</span></div>
         <button class="btn btn-soft" id="previewLughatiCertBtn">معاينة شهادة لغتي 🏆</button>
       </article>
     </div>
-    <div class="sec-head"><h2>محاور لغتي الجميلة الستة</h2><p>افتح «أهم القواعد» للمراجعة السريعة، ثم تدرّب على أسئلة المحور مرتّبة من السهل إلى الصعب.</p></div>
+    <div class="sec-head"><h2>محاور لغتي الجميلة الستة</h2></div>
     <div class="chapters" id="axesGrid"></div>
 
     <div class="science-band" id="scienceGame">
       <span class="eyebrow">العلوم · الصف الرابع · الفصل الأول</span>
       <h2>لعبة العلوم التفاعلية 🔬</h2>
-      <p>لعبة ثالثة كاملة بنفس أسلوب الرياضيات ولغتي، تغطي وحدات علوم الفصل الأول الثلاث: <b>المخلوقات الحية</b> (الخلايا وتصنيف المخلوقات الحية والمملكة الحيوانية بفقارياتها ولافقارياتها ومنها الديدان، وأجهزة أجسام الحيوانات ومنها الجهاز الإخراجي)، و<b>الأنظمة البيئية</b> (مقدمة في الأنظمة البيئية، والعلاقات فيها: السلاسل والشبكات الغذائية وهرم الطاقة والمستهلك الأولي والثانوي والتنافس، والتغيرات فيها: المواءمة والانتقال والانقراض والمحميات)، و<b>صحة الإنسان</b> (الأمراض والعدوى وانتقالها والمحافظة على الصحة والنظافة الشخصية وحفظ الطعام والغذاء والتغذية). الأسئلة متدرجة من السهل إلى الصعب مع تعليل لكل إجابة وشهادة باسم كل وحدة وشهادة للاختبار النهائي.</p>
-      <div class="hero-stats">
-        <div class="hstat"><b>3</b><span>وحدات كاملة</span></div>
-        <div class="hstat"><b>141</b><span>سؤالاً من أفكار المركزي</span></div>
-        <div class="hstat"><b>30</b><span>سؤالاً في المحاكي</span></div>
-        <div class="hstat"><b>45</b><span>دقيقة للمحاكي</span></div>
-      </div>
-      <div class="lesson-map">
-        <h3>دروس الفصل الدراسي الأول الاثنا عشر — وعدد أسئلة كل درس في البنك</h3>
-        <ul>
-          <li>الخلايا <b>13</b></li>
-          <li>تصنيف المخلوقات الحية <b>10</b></li>
-          <li>الحيوانات اللافقارية <b>12</b></li>
-          <li>الحيوانات الفقارية <b>11</b></li>
-          <li>أجهزة أجسام الحيوانات <b>11</b></li>
-          <li>مقدمة في الأنظمة البيئية <b>9</b></li>
-          <li>العلاقات في الأنظمة البيئية <b>19</b></li>
-          <li>التغيرات في الأنظمة البيئية <b>14</b></li>
-          <li>الأمراض <b>5</b></li>
-          <li>العدوى وانتقالها <b>13</b></li>
-          <li>المحافظة على الصحة <b>10</b></li>
-          <li>الغذاء والتغذية <b>14</b></li>
-        </ul>
-      </div>
     </div>
     <div class="modes">
       <article class="mode">
@@ -593,8 +530,7 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
         </div>
         <h3>محاكي العلوم المركزي</h3>
-        <p>ثلاثة نماذج مسماة فقط تختار منها قبل البدء، كل نموذج ثابت من 30 سؤالاً متدرجة: أول 10 سهلة، ثم 10 متوسطة، ثم 10 صعبة، ولا تداخل بين أسئلتها، ويمثل كل نموذج دروس الفصل الأول الاثني عشر كلها: «نموذج الشرقية الأساسي» (14 للمخلوقات الحية، و7 للأنظمة البيئية، و9 لصحة الإنسان)، و«نموذج الأنظمة والبيئة» (12 و9 و9)، و«نموذج صحة الإنسان» (13 و7 و10). النماذج الثلاثة معاً 90 سؤالاً تغطي أفكار الدروس وأسئلة الكتاب والمتوقع للشرقية. بمؤقّت ولوحة أسئلة وتعليم للمراجعة، ثم نتيجة مفصّلة حسب الوحدة والمستوى وشهادة الاختبار النهائي للعلوم باسم النموذج واسمك.</p>
-        <div class="meta"><span class="pill">30 سؤالاً</span><span class="pill">45 دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
+                <div class="meta"><span class="pill">30 سؤالاً</span><span class="pill">45 دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
         <button class="btn btn-science" id="startScienceExamBtn">ابدأ محاكي العلوم</button>
       </article>
       <article class="mode">
@@ -602,8 +538,7 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
         </div>
         <h3>تحدّي سرعة العلوم</h3>
-        <p>10 أسئلة من الوحدات الثلاث في 8 دقائق، متدرجة أيضاً: 4 سهلة ثم 3 متوسطة ثم 3 صعبة، مع شهادة تحدّي السرعة عند الإنهاء.</p>
-        <div class="meta"><span class="pill">10 أسئلة</span><span class="pill">8 دقائق</span><span class="pill">من السهل إلى الصعب</span></div>
+                <div class="meta"><span class="pill">10 أسئلة</span><span class="pill">8 دقائق</span><span class="pill">من السهل إلى الصعب</span></div>
         <button class="btn btn-amber" id="startScienceQuickBtn">ابدأ التحدّي</button>
       </article>
       <article class="mode">
@@ -611,15 +546,14 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
         </div>
         <h3>التدريب على الوحدات</h3>
-        <p>21 سؤالاً في كل محاولة من بنك 42 سؤالاً على الأقل لكل وحدة، مرتّبة من السهل إلى الصعب، وتضم السلة أسئلة «المتوقع للاختبار المركزي — المنطقة الشرقية 1448هـ» بصيغ النموذج الشرقي: صوّب الكلمة، ومطابقة خصائص اللافقاريات، واختيار مع تعليل السبب، وجماعة ومجتمع، وهرم طاقة، ومجموعات غذائية. فتظهر عند إعادة الوحدة أسئلة جديدة غير أسئلة الجولة السابقة، مع تصحيح فوري وتعليل بعد كل سؤال، وملخص مختصر، وشهادة باسم الوحدة عند إنهائها. معلمة العلوم في شهادتك: ابتسام الظفيري.</p>
-        <div class="meta"><span class="pill">21 سؤالاً جديداً / محاولة</span><span class="pill">تصحيح فوري</span><span class="pill">بدون مؤقّت</span></div>
+                <div class="meta"><span class="pill">21 سؤالاً جديداً / محاولة</span><span class="pill">تصحيح فوري</span><span class="pill">بدون مؤقّت</span></div>
         <button class="btn btn-soft" id="previewScienceCertBtn">معاينة شهادة العلوم 🏆</button>
       </article>
     </div>
-    <div class="sec-head"><h2>وحدات العلوم الثلاث</h2><p>افتح «أهم القواعد» للمراجعة السريعة، ثم تدرّب على أسئلة الوحدة مرتّبة من السهل إلى الصعب.</p></div>
+    <div class="sec-head"><h2>وحدات العلوم الثلاث</h2></div>
     <div class="chapters" id="unitsGrid"></div>
 
-    <div class="sec-head" id="centralExams"><h2>نماذج الاختبارات المركزية — الصف الرابع</h2><p>نماذج مناطق المملكة المنشورة لعام 1447هـ في الرياضيات ولغتي والعلوم، مصنّفة حسب المنطقة. اضغط اسم المنطقة فتفتح ورقة الاختبار نفسها مباشرة (PDF) في تبويب جديد.</p></div>
+    <div class="sec-head" id="centralExams"><h2>نماذج الاختبارات المركزية — الصف الرابع</h2></div>
     <div class="central-grid">
       <article class="central-card">
         <h3><span class="dot" style="background:#0b7a7d"></span>الرياضيات</h3>
@@ -659,9 +593,6 @@ details.rules li{margin:3px 0}
         </ul>
       </article>
     </div>
-    <p class="central-note"><b>ملاحظة:</b> هذه النماذج من اختبارات عام 1447هـ، لأن اختبارات 1448هـ لم تُعقد بعد. وليست كل المناطق منشورة، وبعض إدارات التعليم لا تشمل الصف الرابع في الاختبار المركزي أصلاً. كل رابط يفتح ملف ورقة الاختبار مباشرة، وأوراق النماذج الرسمية تحمل ترويسة إدارة التعليم بالمنطقة.</p>
-
-    <p class="foot">بنك من ٢٥٥ سؤالاً جمع أفكار نماذج وتجميعات الاختبارات المركزية والفترية المنشورة لرياضيات رابع ابتدائي — الفصل الأول، بأسلوبها نفسه مع إعادة صياغة الأفكار بأرقام وسياقات جديدة للتدريب، وكل سؤال مصنّف: سهل أو متوسط أو صعب. وتضم الصفحة أيضاً لعبة لغتي الجميلة التفاعلية ببنك من 246 سؤالاً في دلالات الألفاظ والظواهر اللغوية والقواعد النحوية والظواهر الإملائية والأساليب اللغوية والمهارات الكتابية والنص الشعري «لِمَ تألمت الفراشة»، ولعبة العلوم التفاعلية ببنك من 141 سؤالاً في وحدات المخلوقات الحية والأنظمة البيئية وصحة الإنسان، بأفكار الاختبارات المركزية ومتدرجة من السهل إلى الصعب. وعند إعادة التدريب أو تحدّي السرعة تظهر أسئلة جديدة ما دام في البنك أسئلة لم تظهر، أما نماذج المحاكي الثلاثة لكل مادة فثابتة ومجتمعة التغطية بلا تداخل بينها.</p>
   </main>
 </div>
 
@@ -1824,10 +1755,7 @@ function renderChapters(){
       "<div class='ch-top'><div class='ch-num' style='background:"+c.color+"'>"+arNum(c.n)+"</div>"+
       "<div><h3>الفصل "+["الأول","الثاني","الثالث","الرابع","الخامس","السادس"][c.n-1]+"</h3>"+
       "<div class='sub'>"+c.title+"</div></div></div>"+
-      "<div class='lessons'>"+c.lessons.map(function(l){return "<span>"+arNum(l)+"</span>";}).join("")+"</div>"+
-      "<details class='rules'><summary>أهم القواعد قبل التدريب</summary><ul>"+
-      c.rules.map(function(r){return "<li>"+arNum(r)+"</li>";}).join("")+"</ul></details>"+
-      "<button class='btn' style='background:"+c.color+";color:#fff' data-train='"+c.n+"'>تدرّب على "+arNum(trainingSize("math",c.n))+" سؤالاً جديداً من بنك "+arNum(count)+"</button>";
+      "<button class='btn' style='background:"+c.color+";color:#fff' data-train='"+c.n+"'>ابدأ التدريب</button>";
     grid.appendChild(el);
   });
   grid.querySelectorAll("[data-train]").forEach(function(b){
@@ -1844,10 +1772,7 @@ function renderAxes(){
       "<div class='ch-top'><div class='ch-num' style='background:"+c.color+"'>المحور "+["الأول","الثاني","الثالث","الرابع","الخامس","السادس"][c.n-1]+"</div>"+
       "<div><h3>"+c.title+"</h3>"+
       "<div class='sub'>لغتي الجميلة — الفصل الأول</div></div></div>"+
-      "<div class='lessons'>"+c.lessons.map(function(l){return "<span>"+l+"</span>";}).join("")+"</div>"+
-      "<details class='rules'><summary>أهم القواعد قبل التدريب</summary><ul>"+
-      c.rules.map(function(r){return "<li>"+r+"</li>";}).join("")+"</ul></details>"+
-      "<button class='btn' style='background:"+c.color+";color:#fff' data-lughati-train='"+c.n+"'>تدرّب على "+trainingSize("lughati",c.n)+" سؤالاً جديداً من بنك "+count+"</button>";
+      "<button class='btn' style='background:"+c.color+";color:#fff' data-lughati-train='"+c.n+"'>ابدأ التدريب</button>";
     grid.appendChild(el);
   });
   grid.querySelectorAll("[data-lughati-train]").forEach(function(b){
@@ -1864,10 +1789,7 @@ function renderUnits(){
       "<div class='ch-top'><div class='ch-num' style='background:"+c.color+"'>الوحدة "+["الأولى","الثانية","الثالثة"][c.n-1]+"</div>"+
       "<div><h3>"+c.title+"</h3>"+
       "<div class='sub'>العلوم — الفصل الأول</div></div></div>"+
-      "<div class='lessons'>"+c.lessons.map(function(l){return "<span>"+l+"</span>";}).join("")+"</div>"+
-      "<details class='rules'><summary>أهم القواعد قبل التدريب</summary><ul>"+
-      c.rules.map(function(r){return "<li>"+r+"</li>";}).join("")+"</ul></details>"+
-      "<button class='btn' style='background:"+c.color+";color:#fff' data-science-train='"+c.n+"'>تدرّب على "+trainingSize("science",c.n)+" سؤالاً جديداً من بنك "+count+"</button>";
+      "<button class='btn' style='background:"+c.color+";color:#fff' data-science-train='"+c.n+"'>ابدأ التدريب</button>";
     grid.appendChild(el);
   });
   grid.querySelectorAll("[data-science-train]").forEach(function(b){
@@ -1996,18 +1918,12 @@ function showView(name){
 }
 /* اسم الطالب: يُكتب مرة واحدة في أعلى الصفحة ويُستخدم في كل الشهادات */
 function currentStudentName(){return ($("studentName").value||"").trim();}
-function refreshNameHint(){
-  var name=currentStudentName();
-  $("nameHint").innerHTML=name
-    ?"أهلاً بك يا <b>"+escapeHTML(name)+"</b>! سيظهر هذا الاسم تلقائياً في شهادات الرياضيات ولغتي الجميلة والعلوم."
-    :"اكتبه مرة واحدة هنا في البداية، وسيظهر تلقائياً في شهادات الرياضيات ولغتي الجميلة والعلوم في النهاية دون أن تعيد كتابته.";
-}
+function refreshNameHint(){}
 /* تذكير لطيف قبل البدء دون اسم، مع إمكانية المتابعة بدون اسم */
 function remindName(proceed){
   var root=$("modalRoot");
   root.innerHTML="<div class='modal-bg'><div class='modal' role='dialog' aria-modal='true' aria-label='اكتب اسمك ليظهر في شهادتك'>"+
     "<h3>قبل أن تبدأ 🏆</h3>"+
-    "<p>اكتب اسمك ليظهر في شهادتك في النهاية. يمكنك أيضاً المتابعة بدون اسم واللعب مباشرة.</p>"+
     "<div class='preview-name' style='margin:0 0 16px'><label for='remindStudentName'>اسمك</label>"+
     "<input id='remindStudentName' type='text' value='' placeholder='مثال: سارة محمد' autocomplete='name' maxlength='60' enterkeyhint='done'></div>"+
     "<div class='row'><button class='btn btn-teal' id='remindSaveBtn'>حفظ الاسم والبدء</button>"+
@@ -2103,20 +2019,11 @@ function buildExamPicked(subject,model){
 function openModelPicker(subject){
   var subjName=subject==="lughati"?"لغتي الجميلة":(subject==="science"?"العلوم":"الرياضيات");
   var root=$("modalRoot");
-  var coverage=subject==="lughati"
-    ?"النماذج الثلاثة معاً 90 سؤالاً بلا أي تكرار بينها، تغطي محاور الفصل الأول الستة: دلالات الألفاظ، والظواهر اللغوية، والظواهر الإملائية، والأساليب اللغوية، والمهارات الكتابية، والنص الشعري «لِمَ تألمت الفراشة»، وتضم أسئلة «المتوقع للاختبار المركزي» كلها موزعة عليها (5 في كل نموذج). ما لا يمثله اختيار من متعدد وحده: الرسم بخط النسخ وكتابة قصة كاملة؛ وتمثل النماذج عناصرهما وعلامات الترقيم وكلمات الربط واختيار العنوان وترتيب الأحداث."
-    :(subject==="science"
-    ?"النماذج الثلاثة معاً 90 سؤالاً بلا أي تكرار بينها، ويمثل كل نموذج دروس الفصل الأول الاثني عشر كلها في المخلوقات الحية والأنظمة البيئية وصحة الإنسان، وتضم أسئلة «المتوقع للشرقية» كلها موزعة عليها (8 في كل نموذج). ما لا يمثله اختيار من متعدد وحده: رسم شكل وتسمية أجزائه بيده؛ ويظهر هنا بوصف السهم والمطابقة والتصويب والاختيار مع التعليل."
-    :"النماذج الثلاثة معاً ٩٠ سؤالاً بلا أي تكرار بينها، تغطي فصول الفصل الأول الستة وأفكار دروسها وأسئلة الكتاب، وتضم أسئلة «المتوقع للشرقية» كلها موزعة عليها (٧ في كل نموذج). ما لا يمثله اختيار من متعدد وحده: رسم التمثيل البياني بيده؛ ويظهر هنا بقراءة التمثيلات وتفسيرها واختيار الأنسب وإنشاء جدول من نمط.");
   root.innerHTML="<div class='modal-bg'><div class='modal wide' role='dialog' aria-modal='true' aria-label='اختر نموذج المحاكي'>"+
     "<h3>اختر نموذج محاكي "+subjName+" المركزي</h3>"+
-    "<p>ثلاثة نماذج محاكية فقط للاختبار المركزي المتوقع للمنطقة الشرقية ١٤٤٨هـ، كل نموذج ثابت من ٣٠ سؤالاً متوازناً ومتدرجاً من السهل إلى الصعب في ٤٥ دقيقة، وشهادته باسم النموذج الذي تختاره.</p>"+
-    "<p>"+coverage+"</p>"+
     "<div class='model-list'>"+
     EXAM_MODELS[subject].map(function(m,i){
-      return "<button type='button' class='model-opt' data-model='"+i+"'><b>"+numFor(subject,i+1)+". "+m.name+"</b>"+
-        "<span>"+m.desc+"</span>"+
-        "<span class='dist'>توزيع الأسئلة: "+modelDistText(subject,m)+"</span></button>";
+      return "<button type='button' class='model-opt' data-model='"+i+"'><b>"+numFor(subject,i+1)+". "+m.name+"</b></button>";
     }).join("")+
     "</div><div class='row'><button class='btn btn-soft' id='closePickerBtn'>إلغاء</button></div>"+
     "</div></div>";
