@@ -401,19 +401,12 @@ details.rules li{margin:3px 0}
 /* ---------- نماذج المحاكاة المتوقعة ---------- */
 .model-picker{position:relative;z-index:1;margin-top:18px}
 .model-picker>span{display:block;font-weight:800;margin-bottom:8px}
-.model-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .model-btn{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);color:#fff;
   border-radius:16px;padding:10px 8px;font-weight:800;line-height:1.55;min-height:64px}
 .model-btn small{display:block;font-weight:700;font-size:.78rem;opacity:.92}
 .model-btn[aria-pressed="true"]{background:#ffb703;border-color:#ffb703;color:#4a3200}
-@media (max-width:640px){.model-grid{grid-template-columns:1fr 1fr}}
-.expected{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px;box-shadow:var(--shadow);margin-top:16px}
-.expected p{margin:0 0 10px}
-.expected table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.94rem}
-.expected th,.expected td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
-.expected th{background:var(--surface2);font-weight:800}
-@media (max-width:640px){.expected table{font-size:.86rem}.expected th,.expected td{padding:7px 6px}}
+@media (max-width:640px){.model-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
 </style>
 </head>
 <body>
@@ -433,7 +426,7 @@ details.rules li{margin:3px 0}
         <div>
           <span class="eyebrow">الصف الثالث الابتدائي · الفصل الدراسي الأول · رياضيات ولغتي الجميلة وعلوم</span>
           <h1>تحدي الاختبارات المركزية — الصف الثالث</h1>
-          <p>اكتب اسمك أولاً ليظهر في شهادتك، واختر فصلك: <b>ثالث بنين</b> أو <b>ثالث بنات</b>، ثم اختر المادة: <b>الرياضيات</b> أو <b>لغتي الجميلة</b> أو <b>العلوم</b>، وستظهر لك لعبة المادة المختارة فقط بأوضاعها وفصولها وشهاداتها. الأسئلة بأفكار الاختبارات المركزية، متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة وشهادة باسم كل فصل أو محور وشهادة للاختبار النهائي. ولكل مادة أربعة نماذج محاكاة مسماة (النموذج ١ إلى ٤) موزعة بنسب المتوقع لاختبار المنطقة الشرقية ١٤٤٨هـ، بأسئلة مختلفة بين النماذج قدر الإمكان وشهادة باسم النموذج. وعند إعادة أي مرحلة — تدريب فصل أو محاكي أو تحدّي سرعة — تظهر أسئلة جديدة محاكية للاختبارات المركزية لا نفس أسئلة المحاولة السابقة، بخيارات مخلوطة.</p>
+          <p>اكتب اسمك أولاً ليظهر في شهادتك، واختر فصلك: <b>ثالث بنين</b> أو <b>ثالث بنات</b>، ثم اختر المادة: <b>الرياضيات</b> أو <b>لغتي الجميلة</b> أو <b>العلوم</b>، وستظهر لك لعبة المادة المختارة فقط بأوضاعها وفصولها وشهاداتها. الأسئلة بأفكار الاختبارات المركزية، متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة وشهادة باسم كل فصل أو محور وشهادة للاختبار النهائي. ولكل مادة ثلاثة نماذج محاكاة مسماة (النموذج ١ إلى ٣)، كل نموذج ٣٠ سؤالاً متوازن التوزيع على الفصول والمستويات بنسب المتوقع لاختبار المنطقة الشرقية ١٤٤٨هـ، والنماذج الثلاثة مجتمعة تغطي كل أفكار دروس الفصل الأول وأفكار أسئلة الكتاب بلا أي سؤال مشترك بينها، وشهادة باسم النموذج. وعند إعادة تدريب فصل أو تحدّي سرعة تظهر أسئلة جديدة لا نفس أسئلة المحاولة السابقة، وإعادة نموذج المحاكي تسحب أسئلة جديدة قدر الإمكان من خارج النماذج الثلاثة بنفس توزيعه، بخيارات مخلوطة.</p>
           <div class="hero-stats">
             <div class="hstat"><b>3</b><span>مواد كاملة</span></div>
             <div class="hstat"><b>630</b><span>سؤالاً من أفكار المركزي</span></div>
@@ -476,14 +469,14 @@ details.rules li{margin:3px 0}
     <div class="sec-head"><h2>لعبة الرياضيات التفاعلية ➗</h2><p>الصف الثالث الابتدائي — الفصل الدراسي الأول: القيمة المنزلية، الجمع، الطرح، الضرب (١)، الضرب (٢).</p></div>
     <section class="lughati-panel math-panel" aria-label="بدء لعبة الرياضيات">
       <h3>جاهز تتحدّى الرياضيات؟</h3>
-      <p>بنك من ٢٢٥ سؤالاً بأفكار الاختبارات المركزية في الفصول الخمسة (٤٥ سؤالاً لكل فصل)، مرتّبة متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة، وشهادة باسم كل فصل عند إنهائه، وشهادة للاختبار النهائي. اختر نموذج المحاكاة: أربعة نماذج من ٣٠ سؤالاً بتوزيعات مختلفة تعكس المتوقع للمنطقة الشرقية ١٤٤٨هـ (القيمة المنزلية والضرب أعلى وزناً كما في نموذجي الدمام والأحساء ١٤٤٧هـ).</p>
+      <p>بنك من ٢٢٥ سؤالاً بأفكار الاختبارات المركزية في الفصول الخمسة (٤٥ سؤالاً لكل فصل)، مرتّبة متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة، وشهادة باسم كل فصل عند إنهائه، وشهادة للاختبار النهائي. اختر نموذج المحاكاة: ثلاثة نماذج من ٣٠ سؤالاً بتوزيعات متوازنة تعكس المتوقع للمنطقة الشرقية ١٤٤٨هـ (القيمة المنزلية والضرب أعلى وزناً كما في نموذجي الدمام والأحساء ١٤٤٧هـ)، والنماذج الثلاثة مجتمعة (٩٠ سؤالاً بلا أي سؤال مشترك) تغطي أفكار الرياضيات كلها: ٧١ فكرة في الفصول الخمسة.</p>
       <div class="hero-stats">
         <div class="hstat"><b>٥</b><span>فصول كاملة</span></div>
         <div class="hstat"><b>٢٢٥</b><span>سؤالاً من أفكار المركزي</span></div>
         <div class="hstat"><b>٣٠</b><span>سؤالاً في المحاكي</span></div>
         <div class="hstat"><b>٤٥</b><span>دقيقة للمحاكي</span></div>
       </div>
-      <div class="model-picker" role="group" aria-label="اختيار نموذج المحاكاة"><span>اختر نموذج المحاكاة قبل البدء:</span><div class="model-grid"><button type="button" class="model-btn" data-model-select="math" data-model="1" aria-pressed="true">النموذج ١<small>المتوقع الأساسي</small></button><button type="button" class="model-btn" data-model-select="math" data-model="2" aria-pressed="false">النموذج ٢<small>القيمة المنزلية والعمليات</small></button><button type="button" class="model-btn" data-model-select="math" data-model="3" aria-pressed="false">النموذج ٣<small>الضرب والتطبيقات</small></button><button type="button" class="model-btn" data-model-select="math" data-model="4" aria-pressed="false">النموذج ٤<small>مسائل وتفكير</small></button></div></div>
+      <div class="model-picker" role="group" aria-label="اختيار نموذج المحاكاة"><span>اختر نموذج المحاكاة قبل البدء:</span><div class="model-grid"><button type="button" class="model-btn" data-model-select="math" data-model="1" aria-pressed="true">النموذج ١<small>المتوقع الأساسي</small></button><button type="button" class="model-btn" data-model-select="math" data-model="2" aria-pressed="false">النموذج ٢<small>القيمة المنزلية والعمليات</small></button><button type="button" class="model-btn" data-model-select="math" data-model="3" aria-pressed="false">النموذج ٣<small>الضرب والتطبيقات</small></button></div></div>
       <div class="lughati-actions">
         <button class="btn btn-light" id="startExamBtn">ابدأ محاكي الرياضيات المركزي</button>
         <button class="btn btn-outline-light" id="previewCertBtn">معاينة شهادة الرياضيات 🏆</button>
@@ -497,7 +490,7 @@ details.rules li{margin:3px 0}
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
         </div>
         <h3>المحاكي المركزي</h3>
-        <p>اختبار كامل متدرج الصعوبة بأربعة نماذج مسماة تختار منها قبل البدء، كل نموذج ٣٠ سؤالاً يبدأ بالسهل ثم المتوسط ثم الصعب، موزّعة على الفصول الخمسة بنسب المتوقع للمنطقة الشرقية ١٤٤٨هـ وتختلف من نموذج لآخر. بمؤقّت ولوحة أسئلة وتعليم للمراجعة، ثم نتيجة مفصّلة حسب الفصل والمستوى، وشهادة الاختبار النهائي باسمك وباسم النموذج الذي لعبته. وفي كل إعادة تُسحب أسئلة جديدة لم تظهر في المحاولة السابقة ما دام في البنك أسئلة أخرى.</p>
+        <p>اختبار كامل متدرج الصعوبة بثلاثة نماذج مسماة تختار منها قبل البدء، كل نموذج ٣٠ سؤالاً يبدأ بالسهل ثم المتوسط ثم الصعب، موزّعة على الفصول الخمسة بنسب المتوقع للمنطقة الشرقية ١٤٤٨هـ، والنماذج الثلاثة مجتمعة تغطي أفكار الفصول الخمسة كلها (٧١ فكرة) بلا أي سؤال مشترك بينها. بمؤقّت ولوحة أسئلة وتعليم للمراجعة، ثم نتيجة مفصّلة حسب الفصل والمستوى، وشهادة الاختبار النهائي باسمك وباسم النموذج الذي لعبته. وفي إعادة النموذج تُسحب أسئلة جديدة من خارج النماذج الثلاثة بنفس توزيعه.</p>
         <div class="meta"><span class="pill">٣٠ سؤالاً</span><span class="pill">٤٥ دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
         <button class="btn btn-teal mode-exam">ابدأ المحاكي</button>
       </article>
@@ -535,14 +528,14 @@ details.rules li{margin:3px 0}
         <span class="chip" style="top:8%;inset-inline-end:30%;animation-delay:.5s;font-size:1.6rem">ة</span>
       </div>
       <h3>جاهز تتحدّى لغتي الجميلة؟</h3>
-      <p>أربعة نماذج محاكاة من 30 سؤالاً بتوزيعات مختلفة تعكس المتوقع 1448هـ (الفهم القرائي ودلالات الألفاظ أعلى وزناً)، وبنك من 135 سؤالاً بأفكار الاختبارات المركزية في ثلاثة محاور (45 سؤالاً لكل محور): <b>دلالات الألفاظ</b> (معاني الكلمات والترادف والتضاد وشبكة المفردات من نصوص الوحدات الأربع)، و<b>الظواهر اللغوية</b> (الاستثناء بإلا وغير، ظرفا الزمان والمكان، اسم التفضيل، أزمنة الفعل، أسلوب التعجب، اسم الفاعل واسم المفعول)، و<b>الظواهر الإملائية</b> (ال الشمسية والقمرية، همزتا الوصل والقطع، التاء المربوطة والمفتوحة والهاء، التنوين، المدود والحرف المشدّد، الألف اللينة) — مرتّبة متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة، وشهادة باسم كل محور عند إنهائه، وشهادة للاختبار النهائي.</p>
+      <p>ثلاثة نماذج محاكاة من 30 سؤالاً بتوزيعات متوازنة تعكس المتوقع 1448هـ (الفهم القرائي ودلالات الألفاظ أعلى وزناً)، والنماذج الثلاثة مجتمعة (90 سؤالاً بلا أي سؤال مشترك) تغطي أفكار لغتي كلها: 33 فكرة في المحاور الثلاثة، وبنك من 135 سؤالاً بأفكار الاختبارات المركزية في ثلاثة محاور (45 سؤالاً لكل محور): <b>دلالات الألفاظ</b> (معاني الكلمات والترادف والتضاد وشبكة المفردات من نصوص الوحدات الأربع)، و<b>الظواهر اللغوية</b> (الاستثناء بإلا وغير، ظرفا الزمان والمكان، اسم التفضيل، أزمنة الفعل، أسلوب التعجب، اسم الفاعل واسم المفعول)، و<b>الظواهر الإملائية</b> (ال الشمسية والقمرية، همزتا الوصل والقطع، التاء المربوطة والمفتوحة والهاء، التنوين، المدود والحرف المشدّد، الألف اللينة) — مرتّبة متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة، وشهادة باسم كل محور عند إنهائه، وشهادة للاختبار النهائي.</p>
       <div class="hero-stats">
         <div class="hstat"><b>3</b><span>محاور كاملة</span></div>
         <div class="hstat"><b>135</b><span>سؤالاً من أفكار المركزي</span></div>
         <div class="hstat"><b>30</b><span>سؤالاً في المحاكي</span></div>
         <div class="hstat"><b>45</b><span>دقيقة للمحاكي</span></div>
       </div>
-      <div class="model-picker" role="group" aria-label="اختيار نموذج المحاكاة"><span>اختر نموذج المحاكاة قبل البدء:</span><div class="model-grid"><button type="button" class="model-btn" data-model-select="lughati" data-model="1" aria-pressed="true">النموذج 1<small>المتوقع الأساسي</small></button><button type="button" class="model-btn" data-model-select="lughati" data-model="2" aria-pressed="false">النموذج 2<small>الفهم القرائي</small></button><button type="button" class="model-btn" data-model-select="lughati" data-model="3" aria-pressed="false">النموذج 3<small>التراكيب اللغوية</small></button><button type="button" class="model-btn" data-model-select="lughati" data-model="4" aria-pressed="false">النموذج 4<small>الإملاء والتعبير</small></button></div></div>
+      <div class="model-picker" role="group" aria-label="اختيار نموذج المحاكاة"><span>اختر نموذج المحاكاة قبل البدء:</span><div class="model-grid"><button type="button" class="model-btn" data-model-select="lughati" data-model="1" aria-pressed="true">النموذج 1<small>المتوقع الأساسي</small></button><button type="button" class="model-btn" data-model-select="lughati" data-model="2" aria-pressed="false">النموذج 2<small>الفهم القرائي</small></button><button type="button" class="model-btn" data-model-select="lughati" data-model="3" aria-pressed="false">النموذج 3<small>التراكيب اللغوية</small></button></div></div>
       <div class="lughati-actions">
         <button class="btn btn-light" id="lughatiExamBtn">ابدأ محاكي لغتي الجميلة المركزي</button>
         <button class="btn btn-outline-light" id="lughatiQuickBtn">تحدّي سرعة لغتي الجميلة — 10 أسئلة</button>
@@ -564,14 +557,14 @@ details.rules li{margin:3px 0}
         <span class="chip" style="top:8%;inset-inline-end:30%;animation-delay:.5s;font-size:1.6rem">⚛</span>
       </div>
       <h3>جاهز تتحدّى العلوم؟</h3>
-      <p>أربعة نماذج محاكاة من 30 سؤالاً بتوزيعات مختلفة تعكس المتوقع للمنطقة الشرقية 1448هـ (المخلوقات الحية وموارد الأرض والأرض تتغير أعلى وزناً كما في نموذج الأحساء 1447هـ)، وبنك من 270 سؤالاً بأفكار الاختبارات المركزية في فصول الفصل الأول الستة (45 سؤالاً لكل فصل): <b>التعرف على المخلوقات الحية</b>، <b>المخلوقات الحية تنمو وتتغير</b>، <b>المخلوقات الحية في النظام البيئي</b>، <b>التغيرات في النظام البيئي</b>، <b>الأرض تتغير</b>، <b>موارد الأرض</b> — مرتّبة متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة، وشهادة باسم كل فصل عند إنهائه، وشهادة للاختبار النهائي.</p>
+      <p>ثلاثة نماذج محاكاة من 30 سؤالاً بتوزيعات متوازنة تعكس المتوقع للمنطقة الشرقية 1448هـ (المخلوقات الحية وموارد الأرض والأرض تتغير أعلى وزناً كما في نموذج الأحساء 1447هـ)، والنماذج الثلاثة مجتمعة (90 سؤالاً بلا أي سؤال مشترك) تغطي أفكار العلوم كلها: 43 فكرة في دروس الفصول الستة الاثني عشر، وبنك من 270 سؤالاً بأفكار الاختبارات المركزية في فصول الفصل الأول الستة (45 سؤالاً لكل فصل): <b>التعرف على المخلوقات الحية</b>، <b>المخلوقات الحية تنمو وتتغير</b>، <b>المخلوقات الحية في النظام البيئي</b>، <b>التغيرات في النظام البيئي</b>، <b>الأرض تتغير</b>، <b>موارد الأرض</b> — مرتّبة متدرجة من السهل إلى الصعب، مع تعليل لكل إجابة، وشهادة باسم كل فصل عند إنهائه، وشهادة للاختبار النهائي.</p>
       <div class="hero-stats">
         <div class="hstat"><b>6</b><span>فصول كاملة</span></div>
         <div class="hstat"><b>270</b><span>سؤالاً من أفكار المركزي</span></div>
         <div class="hstat"><b>30</b><span>سؤالاً في المحاكي</span></div>
         <div class="hstat"><b>45</b><span>دقيقة للمحاكي</span></div>
       </div>
-      <div class="model-picker" role="group" aria-label="اختيار نموذج المحاكاة"><span>اختر نموذج المحاكاة قبل البدء:</span><div class="model-grid"><button type="button" class="model-btn" data-model-select="science" data-model="1" aria-pressed="true">النموذج 1<small>المتوقع الأساسي</small></button><button type="button" class="model-btn" data-model-select="science" data-model="2" aria-pressed="false">النموذج 2<small>المخلوقات ودورات الحياة</small></button><button type="button" class="model-btn" data-model-select="science" data-model="3" aria-pressed="false">النموذج 3<small>الأرض والموارد</small></button><button type="button" class="model-btn" data-model-select="science" data-model="4" aria-pressed="false">النموذج 4<small>تصنيف وترتيب واستنتاج</small></button></div></div>
+      <div class="model-picker" role="group" aria-label="اختيار نموذج المحاكاة"><span>اختر نموذج المحاكاة قبل البدء:</span><div class="model-grid"><button type="button" class="model-btn" data-model-select="science" data-model="1" aria-pressed="true">النموذج 1<small>المتوقع الأساسي</small></button><button type="button" class="model-btn" data-model-select="science" data-model="2" aria-pressed="false">النموذج 2<small>المخلوقات ودورات الحياة</small></button><button type="button" class="model-btn" data-model-select="science" data-model="3" aria-pressed="false">النموذج 3<small>الأرض والموارد</small></button></div></div>
       <div class="lughati-actions">
         <button class="btn btn-light" id="scienceExamBtn">ابدأ محاكي العلوم المركزي</button>
         <button class="btn btn-outline-light" id="scienceQuickBtn">تحدّي سرعة العلوم — 10 أسئلة</button>
@@ -584,20 +577,8 @@ details.rules li{margin:3px 0}
     </section>
 
 
-    <div class="sec-head" id="expected1448"><h2>المتوقع لاختبار المنطقة الشرقية ١٤٤٨هـ 🎯</h2><p>كيف وُزّعت نماذج المحاكاة الأربعة في كل مادة؟</p></div>
-    <section class="expected" aria-label="توزيع المتوقع لاختبار المنطقة الشرقية 1448">
-      <p>حُلّلت نماذج الاختبار المركزي المنشورة للفصل الأول ١٤٤٧هـ: <b>رياضيات الدمام</b> و<b>رياضيات الأحساء</b> و<b>علوم الأحساء</b> (المنطقة الشرقية)، و<b>لغتي تبوك</b> لأن نموذج لغتي الشرقي غير منشور مجاناً حتى الآن. ومن توزيع فقراتها على الفصول والمستويات وصيغ الأسئلة بُني المتوقع لعام ١٤٤٨هـ، فصار لكل مادة أربعة نماذج محاكاة من ٣٠ سؤالاً بتوزيعات مختلفة حول النسب نفسها، وبصياغات وأرقام جديدة لا منقولة من النماذج.</p>
-      <table>
-        <tr><th>المادة</th><th>التوزيع المتوقع في النموذج الأساسي (٣٠ سؤالاً)</th><th>المستويات</th><th>صيغ عالية الاحتمالية</th></tr>
-        <tr><td><b>الرياضيات</b></td><td>القيمة المنزلية ٨، الجمع ٥، الطرح ٦، الضرب (١) ٥، الضرب (٢) ٦</td><td>سهل ١٢، متوسط ١٢، صعب ٦</td><td>النمط، الصيغ العددية، التقريب والتقدير، تسمية الخاصية، العدد المفقود، ترتيب مبالغ من جدول، معلومات غير كافية</td></tr>
-        <tr><td><b>لغتي الجميلة</b></td><td>دلالات الألفاظ والفهم ١٢، الظواهر اللغوية ١٠، الظواهر الإملائية ٨</td><td>سهل ١١، متوسط ١٢، صعب ٧</td><td>نص قصير بأسئلة مباشرة واستنتاجية، معنى الكلمة في السياق، استخراج الظاهرة من جملة، التحويل، حذف الكلمة الزائدة، تصويب الخطأ وعلامات الترقيم</td></tr>
-        <tr><td><b>العلوم</b></td><td>المخلوقات الحية ٧، تنمو وتتغير ٤، النظام البيئي ٥، تغيرات النظام البيئي ٣، الأرض تتغير ٥، موارد الأرض ٦</td><td>سهل ١٣، متوسط ١٢، صعب ٥</td><td>إكمال تعريف، الحكم على عبارة، مطابقة تعريف بمصطلحه، تصنيف الموارد، ترتيب سلسلة غذائية ومراحل دورة حياة وطبقات التربة</td></tr>
-      </table>
-      <p>النماذج ٢ إلى ٤ ترفع وزن فصل أو مهارة بعينها (مثل الضرب في الرياضيات أو الفهم القرائي في لغتي أو الأرض والموارد في العلوم) مع بقاء المجموع ٣٠ سؤالاً متدرجة من السهل إلى الصعب، وتُسحب أسئلة كل نموذج مفضّلةً ما لم يظهر في النماذج والمحاولات السابقة داخل الجلسة، فتختلف النماذج عن بعضها قدر الإمكان، وتظهر شهادة كل محاكاة باسم نموذجها.</p>
-    </section>
-
     <div class="sec-head" id="centralExams"><h2>نماذج الاختبارات المركزية 📝</h2><p>أوراق نماذج الصف الثالث الابتدائي — الفصل الأول من مناطق المملكة؛ اضغط اسم المنطقة فتفتح ورقة الاختبار نفسها مباشرة في تبويب جديد.</p></div>
-    <div class="central-note"><b>تنبيه:</b> النماذج الرسمية المنشورة من عام <b>1447هـ</b> لأن اختبارات 1448 لم تُعقد بعد، وعليها بُني توزيع المتوقع أعلاه. كل رابط يفتح ملف ورقة الاختبار مباشرة، وتحمل الورقة ترويسة إدارة التعليم بالمنطقة.</div>
+    <div class="central-note"><b>تنبيه:</b> النماذج الرسمية المنشورة من عام <b>1447هـ</b> لأن اختبارات 1448 لم تُعقد بعد. كل رابط يفتح ملف ورقة الاختبار مباشرة، وتحمل الورقة ترويسة إدارة التعليم بالمنطقة.</div>
     <div class="central-grid">
       <article class="central-card">
         <h3><span class="dot" style="background:#0b7a7d"></span>رياضيات الصف الثالث</h3>
@@ -616,7 +597,7 @@ details.rules li{margin:3px 0}
         <div class="central-links">
           <a href="https://almanahj.com/download_grade_sa/3/88700f7b0752d73b74d740cc25a2be72/1768838885.pdf" target="_blank" rel="noopener noreferrer">تبوك<span class="tag">ورقة الاختبار</span><span class="ext" aria-hidden="true">↗</span></a>
         </div>
-        <p class="sub">نموذج لغتي للمنطقة الشرقية غير منشور مجاناً حتى الآن، فبُني توزيع لغتي المتوقع على نموذج تبوك 1447هـ، ونماذج جدة والطائف منشورة لكن رابط ورقتها المباشر غير متاح حالياً.</p>
+        <p class="sub">نموذج لغتي للمنطقة الشرقية غير منشور مجاناً حتى الآن، ونماذج جدة والطائف منشورة لكن رابط ورقتها المباشر غير متاح حالياً.</p>
       </article>
       <article class="central-card">
         <h3><span class="dot" style="background:#059669"></span>علوم الصف الثالث</h3>
@@ -630,7 +611,7 @@ details.rules li{margin:3px 0}
     <div class="sec-head"><h2>كيف يعمل المحاكي؟</h2></div>
     <div class="how">
       <ol>
-        <li><b>اختر نموذجك:</b> لكل مادة أربعة نماذج محاكاة (النموذج 1 إلى 4) من 30 سؤالاً بتوزيعات مختلفة تعكس المتوقع للمنطقة الشرقية 1448هـ، وأسئلة كل نموذج مختلفة عن النماذج الأخرى قدر الإمكان.</li>
+        <li><b>اختر نموذجك:</b> لكل مادة ثلاثة نماذج محاكاة (النموذج 1 إلى 3) من 30 سؤالاً بتوزيعات متوازنة تعكس المتوقع للمنطقة الشرقية 1448هـ، والنماذج الثلاثة مجتمعة تغطي كل أفكار دروس الفصل الأول وأسئلة الكتاب بلا أي سؤال مشترك بينها.</li>
         <li><b>ابدأ بثقة:</b> الأسئلة مرتّبة متدرجة — السهلة أولاً ثم المتوسطة ثم الصعبة في النهاية، وتظهر شارة المستوى مع كل سؤال.</li>
         <li><b>وزّع وقتك:</b> 30 سؤالاً في 45 دقيقة، أي دقيقة ونصف تقريباً لكل سؤال. الأسئلة السهلة أسرع، فوفّر وقتك للصعبة في النهاية.</li>
         <li><b>علّم على السؤال الصعب</b> بزر «علّم للمراجعة» وتجاوزه، ثم عد إليه من لوحة الأسئلة في الأسفل.</li>
@@ -638,7 +619,7 @@ details.rules li{margin:3px 0}
         <li><b>راجع أخطاءك:</b> بعد النتيجة ستجد تحليلاً لكل فصل ومراجعة كاملة مع تعليل كل إجابة.</li>
       </ol>
     </div>
-    <p class="foot">بنوك أسئلة بأفكار نماذج الاختبارات المركزية المنشورة للصف الثالث الابتدائي — الفصل الدراسي الأول 1447هـ (رياضيات الدمام والأحساء، علوم الأحساء، لغتي تبوك لعدم توفر نموذج شرقي منشور مجاناً)، موزعة بنسب المتوقع لاختبار المنطقة الشرقية 1448هـ في أربعة نماذج محاكاة لكل مادة، مع إعادة صياغة الأفكار بأرقام وسياقات جديدة للتدريب: رياضيات ٢٢٥ سؤالاً في خمسة فصول، ولغتي الجميلة 135 سؤالاً في دلالات الألفاظ والظواهر اللغوية والظواهر الإملائية، وعلوم 270 سؤالاً في ستة فصول — 45 سؤالاً لكل فصل أو محور، فتظهر عند إعادة أي مرحلة أسئلة جديدة لا نفس أسئلة المحاولة السابقة. كل سؤال مصنّف سهل أو متوسط أو صعب، ولكل مادة محاكي مركزي وتدريب وتحدّي سرعة وشهادات.</p>
+    <p class="foot">بنوك أسئلة بأفكار نماذج الاختبارات المركزية المنشورة للصف الثالث الابتدائي — الفصل الدراسي الأول 1447هـ (رياضيات الدمام والأحساء، علوم الأحساء، لغتي تبوك لعدم توفر نموذج شرقي منشور مجاناً)، موزعة بنسب المتوقع لاختبار المنطقة الشرقية 1448هـ في ثلاثة نماذج محاكاة لكل مادة تغطي مجتمعة كل أفكار الفصل الأول بلا تداخل بينها، مع إعادة صياغة الأفكار بأرقام وسياقات جديدة للتدريب: رياضيات ٢٢٥ سؤالاً في خمسة فصول، ولغتي الجميلة 135 سؤالاً في دلالات الألفاظ والظواهر اللغوية والظواهر الإملائية، وعلوم 270 سؤالاً في ستة فصول — 45 سؤالاً لكل فصل أو محور، فتظهر عند إعادة التدريب أو تحدّي السرعة أسئلة جديدة، وإعادة نموذج المحاكي تسحب أسئلة جديدة قدر الإمكان من خارج النماذج الثلاثة. كل سؤال مصنّف سهل أو متوسط أو صعب، ولكل مادة محاكي مركزي وتدريب وتحدّي سرعة وشهادات.</p>
   </main>
 </div>
 
@@ -946,27 +927,25 @@ function prepareQuestions(list){
    الخيارات في كل محاولة. */
 /* نماذج المحاكاة المتوقعة للمنطقة الشرقية ١٤٤٨هـ، مبنية على تحليل
    نماذج ١٤٤٧هـ المنشورة (رياضيات الدمام والأحساء، علوم الأحساء،
-   لغتي تبوك لعدم توفر نموذج شرقي منشور مجاناً): لكل مادة أربعة
+   لغتي تبوك لعدم توفر نموذج شرقي منشور مجاناً): لكل مادة ثلاثة
    نماذج من ٣٠ سؤالاً، وكل نموذج مصفوفة حصص [مستوى][فصل/محور]
-   مجموعها ٣٠، تختلف توزيعاتها حول نسب النماذج المحللة. */
+   مجموعها ٣٠ متوازنة حول نسب النماذج المحللة، والنماذج الثلاثة
+   مجتمعة تغطي كل أفكار دروس الفصل الأول وأسئلة الكتاب بلا تداخل. */
 var EXAM_MODELS={
   math:[
-    {name:"النموذج ١: المتوقع الأساسي",quota:[[3,2,3,2,2],[3,2,2,2,3],[2,1,1,1,1]]},
-    {name:"النموذج ٢: القيمة المنزلية والعمليات",quota:[[4,3,3,2,1],[3,2,2,1,3],[2,1,1,1,1]]},
-    {name:"النموذج ٣: الضرب والتطبيقات",quota:[[3,1,2,3,2],[2,2,2,3,3],[2,1,1,1,2]]},
-    {name:"النموذج ٤: مسائل وتفكير",quota:[[3,2,2,2,1],[3,2,2,2,3],[2,1,2,1,2]]}
+    {name:"النموذج ١: المتوقع الأساسي",quota:[[3,2,2,3,2],[3,3,2,2,2],[1,1,1,1,2]]},
+    {name:"النموذج ٢: القيمة المنزلية والعمليات",quota:[[2,2,3,3,1],[3,3,1,3,3],[1,1,2,1,1]]},
+    {name:"النموذج ٣: الضرب والتطبيقات",quota:[[3,2,2,3,3],[2,2,3,2,2],[1,1,1,1,2]]}
   ],
   lughati:[
-    {name:"النموذج 1: المتوقع الأساسي",quota:[[4,4,3],[5,3,4],[3,3,1]]},
-    {name:"النموذج 2: الفهم القرائي",quota:[[6,3,3],[5,3,3],[3,3,1]]},
-    {name:"النموذج 3: التراكيب اللغوية",quota:[[4,4,3],[3,5,4],[3,3,1]]},
-    {name:"النموذج 4: الإملاء والتعبير",quota:[[4,3,5],[3,4,5],[3,2,1]]}
+    {name:"النموذج 1: المتوقع الأساسي",quota:[[4,4,4],[5,4,3],[2,2,2]]},
+    {name:"النموذج 2: الفهم القرائي",quota:[[4,4,3],[4,5,4],[2,2,2]]},
+    {name:"النموذج 3: التراكيب والإملاء",quota:[[4,4,5],[3,4,4],[2,2,2]]}
   ],
   science:[
-    {name:"النموذج 1: المتوقع الأساسي",quota:[[3,2,2,1,2,3],[3,2,2,1,2,2],[1,0,1,1,1,1]]},
-    {name:"النموذج 2: المخلوقات ودورات الحياة",quota:[[4,3,2,1,2,2],[3,2,2,1,1,2],[1,1,1,1,1,0]]},
-    {name:"النموذج 3: الأرض والموارد",quota:[[3,1,2,1,3,2],[2,1,1,1,3,4],[1,1,1,1,1,1]]},
-    {name:"النموذج 4: تصنيف وترتيب واستنتاج",quota:[[3,2,2,1,2,1],[3,1,3,2,2,2],[1,1,1,1,1,1]]}
+    {name:"النموذج 1: المتوقع الأساسي",quota:[[3,2,2,1,2,2],[2,2,2,2,2,2],[1,1,1,1,1,1]]},
+    {name:"النموذج 2: المخلوقات ودورات الحياة",quota:[[2,2,2,2,1,2],[2,3,2,2,2,2],[1,1,1,1,1,1]]},
+    {name:"النموذج 3: الأرض والموارد",quota:[[2,2,2,2,3,2],[2,2,2,2,1,2],[1,1,1,1,1,1]]}
   ]
 };
 var selectedModel={math:1,lughati:1,science:1};
@@ -977,21 +956,95 @@ function examModel(subject,model){
   if(n<1||n>list.length)n=1;
   return {n:n,name:list[n-1].name,quota:list[n-1].quota};
 }
-/* لكل سؤال «نموذج أصلي» واحد من الأربعة داخل خليته (فصل×مستوى)،
-   موزعاً بالتساوي بترتيب ثابت، فيفضّل كل نموذج أسئلته الأصلية
-   وتختلف النماذج عن بعضها قدر الإمكان حتى في أول لعب، بينما
-   تفضيل غير المعروض يجعل إعادة النموذج نفسه بأسئلة جديدة. */
+/* النماذج الثلاثة لكل مادة مجموعات ثابتة محددة عند التحميل بتقسيم
+   حتمي: أولاً سؤال واحد على الأقل لكل فكرة (فصل×مهارة) في البنك —
+   الأفكار المحصورة في مستوى واحد أولاً حتى لا تُزاحمها غيرها —
+   ثم تُستكمل حصص كل نموذج مفضّلة مهارات لم تظهر فيه بعد، مع
+   إصلاح بالتبديل لأي فكرة بقيت بلا تمثيل. النتيجة: ٩٠ سؤالاً بلا
+   أي تداخل بين النماذج الثلاثة تغطي أفكار المادة كلها (رياضيات
+   ٧١/٧١، لغتي ٣٣/٣٣، علوم ٤٣/٤٣ في دروسها الاثني عشر)، وكل
+   نموذج وحده ٣٠ سؤالاً متوازن الفصول والمستويات. ما خارج النماذج
+   الثلاثة احتياطي تُسحب منه أسئلة إعادة النموذج بنفس توزيعه. */
 function hashText(t){var h=0;for(var i=0;i<t.length;i++){h=(h*31+t.charCodeAt(i))>>>0;}return h;}
+function buildExamSets(subject){
+  var bank=subjectBank(subject),quotas=EXAM_MODELS[subject].map(function(m){return m.quota;});
+  var needs=quotas.map(function(m){return m.map(function(r){return r.slice();});});
+  var sets=[[],[],[]],used={},modelSkills=[{}, {},{}],covered={};
+  function key(q){return q.ch+"|"+q.skill;}
+  function assign(m,q){
+    sets[m].push(q);used[questionId(q)]=1;
+    needs[m][(q.d||2)-1][q.ch-1]--;
+    modelSkills[m][key(q)]=1;covered[key(q)]=1;
+  }
+  var bySkill={};
+  bank.forEach(function(q){(bySkill[key(q)]=bySkill[key(q)]||[]).push(q);});
+  var skills=Object.keys(bySkill).sort(function(a,b){
+    var la={},lb={};
+    bySkill[a].forEach(function(q){la[q.d||2]=1;});
+    bySkill[b].forEach(function(q){lb[q.d||2]=1;});
+    var ca=Object.keys(la).length,cb=Object.keys(lb).length;
+    if(ca!==cb)return ca-cb;
+    if(bySkill[a].length!==bySkill[b].length)return bySkill[a].length-bySkill[b].length;
+    return hashText(a)-hashText(b);
+  });
+  skills.forEach(function(sk){
+    var best=null;
+    bySkill[sk].filter(function(q){return !used[questionId(q)];}).forEach(function(q){
+      var d=(q.d||2)-1,cellTot=needs[0][d][q.ch-1]+needs[1][d][q.ch-1]+needs[2][d][q.ch-1];
+      for(var m=0;m<3;m++){
+        if(needs[m][d][q.ch-1]<=0)continue;
+        var score=cellTot*10+needs[m][d][q.ch-1]*3-sets[m].length*0.1;
+        if(!best||score>best.score)best={m:m,q:q,score:score};
+      }
+    });
+    if(best)assign(best.m,best.q);
+  });
+  for(var m=0;m<3;m++)for(var d=1;d<=3;d++)for(var ch=1;ch<=quotas[0][0].length;ch++){
+    while(needs[m][d-1][ch-1]>0){
+      var pool=bank.filter(function(q){
+        return !used[questionId(q)]&&q.ch===ch&&(q.d||2)===d;
+      }).sort(function(a,b){
+        var na=modelSkills[m][key(a)]?1:0,nb=modelSkills[m][key(b)]?1:0;
+        if(na!==nb)return na-nb;
+        return hashText(a.q+a.opts.join("~"))-hashText(b.q+b.opts.join("~"));
+      });
+      if(!pool.length)break;
+      assign(m,pool[0]);
+    }
+  }
+  for(var iter=0;iter<50;iter++){
+    var missing=Object.keys(bySkill).filter(function(sk){return !covered[sk];});
+    if(!missing.length)break;
+    var counts={},done=false;
+    sets.forEach(function(set){set.forEach(function(q){counts[key(q)]=(counts[key(q)]||0)+1;});});
+    for(var i=0;i<missing.length&&!done;i++){
+      var cands=bySkill[missing[i]].filter(function(q){return !used[questionId(q)];});
+      for(var j=0;j<cands.length&&!done;j++){
+        for(var m2=0;m2<3&&!done;m2++){
+          for(var k=0;k<sets[m2].length;k++){
+            var old=sets[m2][k];
+            if(old.ch===cands[j].ch&&(old.d||2)===(cands[j].d||2)&&counts[key(old)]>=2){
+              delete used[questionId(old)];
+              sets[m2][k]=cands[j];used[questionId(cands[j])]=1;
+              covered[missing[i]]=1;
+              if(!sets.some(function(set){return set.some(function(q){return key(q)===key(old);});}))
+                delete covered[key(old)];
+              done=true;break;
+            }
+          }
+        }
+      }
+    }
+    if(!done)break;
+  }
+  return sets;
+}
+var EXAM_SETS={};
 var QUESTION_HOME={};
 ["math","lughati","science"].forEach(function(subject){
-  var cells={};
-  subjectBank(subject).forEach(function(q){
-    var key=q.ch+"|"+(q.d||2);
-    (cells[key]=cells[key]||[]).push(q);
-  });
-  Object.keys(cells).forEach(function(key){
-    cells[key].slice().sort(function(a,b){return hashText(a.q)-hashText(b.q);})
-      .forEach(function(q,i){QUESTION_HOME[subject+"|"+questionId(q)]=(i%4)+1;});
+  EXAM_SETS[subject]=buildExamSets(subject);
+  EXAM_SETS[subject].forEach(function(set,m){
+    set.forEach(function(q){QUESTION_HOME[subject+"|"+questionId(q)]=m+1;});
   });
 });
 var LAST_ATTEMPT={};
@@ -1108,24 +1161,49 @@ function startExam(subject,model){
   subject=normSubject(subject);
   var em=examModel(subject,model);
   if(!ensureStudentName(function(){startExam(subject,em.n);}))return;
-  /* ٣٠ سؤالاً متدرجة من السهل إلى الصعب بحصص النموذج المختار من
-     نماذج المتوقع للمنطقة الشرقية ١٤٤٨هـ الأربعة، مفضّلة الأسئلة
-     الأصلية لهذا النموذج وغير المعروضة في النماذج والمحاولات
-     السابقة داخل الجلسة، فتختلف النماذج وإعاداتها قدر الإمكان */
+  /* أول لعب للنموذج: أسئلته الثلاثون الثابتة من تقسيم النماذج
+     الثلاثة الشامل، متدرجة من السهل إلى الصعب. إعادة النموذج نفسه:
+     أسئلة جديدة بنفس حصصه من الاحتياطي خارج النماذج الثلاثة
+     مفضّلة غير المعروض، فلا تُستهلك أسئلة النموذجين الآخرين ولا
+     يتداخل معهما، ولا يرجع لأسئلة النموذج نفسه إلا عند نفاد
+     الاحتياطي في خلية ما. */
   var chapters=subjectChapters(subject),bank=subjectBank(subject);
+  var firstPlay=!LAST_ATTEMPT[subject+"|exam|0|"+em.n];
   var qs=freshQuestions(subject,"exam",0,function(){
-    var blocks=[[],[],[]];
+    if(firstPlay){
+      var blocks=[[],[],[]];
+      EXAM_SETS[subject][em.n-1].forEach(function(q){blocks[(q.d||2)-1].push(q);});
+      var picked=[];
+      blocks.forEach(function(b){picked=picked.concat(shuffle(b));});
+      return picked;
+    }
+    var blocks2=[[],[],[]];
     [1,2,3].forEach(function(level){
       chapters.forEach(function(c,ci){
         var take=em.quota[level-1][ci]||0;
         if(!take)return;
-        var pool=preferFresh(shuffle(bank.filter(function(q){return q.ch===c.n&&(q.d||2)===level;})));
-        blocks[level-1]=blocks[level-1].concat(pool.slice(0,take));
+        var pool=shuffle(bank.filter(function(q){
+          if(q.ch!==c.n||(q.d||2)!==level)return false;
+          var home=QUESTION_HOME[subject+"|"+questionId(q)]||0;
+          return home===0||home===em.n;
+        })).sort(function(a,b){
+          function tier(q){
+            var home=QUESTION_HOME[subject+"|"+questionId(q)]||0;
+            if(home===em.n)return 2;
+            return seenRecord(q).count?1:0;
+          }
+          var ta=tier(a),tb=tier(b);
+          if(ta!==tb)return ta-tb;
+          var ra=seenRecord(a),rb=seenRecord(b);
+          if(ra.count!==rb.count)return ra.count-rb.count;
+          return ra.last-rb.last;
+        });
+        blocks2[level-1]=blocks2[level-1].concat(pool.slice(0,take));
       });
     });
-    var picked=[];
-    blocks.forEach(function(b){picked=picked.concat(shuffle(b));});
-    return picked;
+    var picked2=[];
+    blocks2.forEach(function(b){picked2=picked2.concat(shuffle(b));});
+    return picked2;
   },em.n);
   S={subject:subject,mode:"exam",model:em.n,modelName:em.name,
      title:subjectInfo(subject).examTitle+" — "+em.name+" — يبدأ بالسهل",
