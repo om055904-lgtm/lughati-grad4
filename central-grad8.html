@@ -1039,7 +1039,7 @@ function dispText(subject,s){return subject==="math"?arDigits(s):s;}
 function arabicDigitsHTML(html){
   var supMap={"⁰":"٠","¹":"١","²":"٢","³":"٣","⁴":"٤","⁵":"٥","⁶":"٦","⁷":"٧","⁸":"٨","⁹":"٩","⁻":"-","⁺":"+"};
   return arDigits(html
-    .replace(/([0-9])\.([0-9])/g,"$1٫$2")
+    .replace(/([0-9□])\.([0-9□])/g,"$1٫$2")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,function(m){
       return "<sup>"+m.split("").map(function(c){return supMap[c];}).join("")+"</sup>";
     }));
@@ -1051,7 +1051,7 @@ function fmtText(s,subject){
   function iso(m){return hold("<bdi dir='ltr' class='m'>"+m.replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</bdi>");}
   function rtlExpr(m){
     var html=m.replace(/</g,"&lt;").replace(/>/g,"&gt;")
-      .replace(/-?\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?/g,function(t){
+      .replace(/-?[\d□]+(?:\.[\d□]+)?(?:\/[\d□]+(?:\.[\d□]+)?)?/g,function(t){
         return "<bdi dir='ltr'>"+t+"</bdi>";
       });
     return hold("<bdi dir='rtl' class='m'>"+html+"</bdi>");
@@ -1079,6 +1079,15 @@ function fmtText(s,subject){
     if((tok.t==="root"||tok.t==="signed")&&tok.inner)return tokHasGroup(tok.inner);
     return false;
   }
+  /* المربع □ رقم مفقود داخل العدد (مثل 6□8) لا رمز منفصل: يبقى جزءاً
+     من وحدة العدد المعزولة LTR حتى لا تنعكس خاناته فيظهر 8□6، والعملية
+     كلها تُقرأ من اليمين: ٦□٨ × ٤ = ٢٧١٢ */
+  function tokHasBox(tok){
+    if(tok.text&&tok.text.indexOf("□")>=0)return true;
+    if(tok.t==="group")return tok.inner.some(tokHasBox);
+    if(tok.inner)return tokHasBox(tok.inner);
+    return false;
+  }
   function tokensHaveOp(tokens){
     return tokens.some(function(tok){
       if(tok.t==="op")return true;
@@ -1091,7 +1100,7 @@ function fmtText(s,subject){
     var rest=str.slice(pos),m,inner,inside,body;
     if(m=rest.match(/^\u0001\d+\u0002/))
       return{tok:{t:"sym",text:m[0],endPos:pos+m[0].length},end:pos+m[0].length,kind:"sym"};
-    if(m=rest.match(/^\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?/))
+    if(m=rest.match(/^[\d□]+(?:\.[\d□]+)?(?:\/[\d□]+(?:\.[\d□]+)?)?/))
       return{tok:{t:"num",text:m[0],endPos:pos+m[0].length},end:pos+m[0].length,kind:"num",frac:m[0].indexOf("/")>=0};
     if(isVarAt(str,pos))
       return{tok:{t:"var",text:str[pos],endPos:pos+1},end:pos+1,kind:"var"};
@@ -1182,6 +1191,7 @@ function fmtText(s,subject){
       tokens:tokens,
       end:insideGroup?closePos:tokens[tokens.length-1].endPos,
       hasOp:tokensHaveOp(tokens),
+      hasBox:tokens.some(tokHasBox),
       hasGroup:tokens.some(tokHasGroup),
       hasMixed:hasMixed&&tokens.some(function(tok){return tok.t==="wa";})
     };
@@ -1214,7 +1224,7 @@ function fmtText(s,subject){
       var c=str[i];
       if(/[\d√(\-π□\u0001]/.test(c)||isVarAt(str,i)){
         var parsed=parseExpr(str,i,false);
-        if(parsed&&parsed.end>i&&(parsed.hasOp||parsed.hasGroup||parsed.hasMixed)){
+        if(parsed&&parsed.end>i&&(parsed.hasOp||parsed.hasGroup||parsed.hasMixed||parsed.hasBox)){
           result+=hold("<bdi dir='rtl' class='m expr'>"+renderTokens(parsed.tokens)+"</bdi>");
           i=parsed.end;
           continue;
@@ -1228,22 +1238,22 @@ function fmtText(s,subject){
      وحدة معزولة LTR العدد الصحيح فيها يسار الكسر. الحارس قبل الصحيح
      يمنع ابتلاع قائمة مثل «3.5 و10/3» أو كسرين مثل «2/4 و3/6» فليستا
      عددين كسريين وتبقيان كما هما */
-  var out=s.replace(/(^|[^\d\/.\u0001])(\d+)\s*و\s*(?:\{(\d+)\/(\d+)\}|(\d+)\/(\d+))(?![\d\/])/g,
+  var out=s.replace(/(^|[^\d\/.\u0001□])([\d□]+)\s*و\s*(?:\{([\d□]+)\/([\d□]+)\}|([\d□]+)\/([\d□]+))(?![\d\/□])/g,
     function(_,p1,whole,bn,bd,n,d){
       var frac=bn!==undefined
         ?"<span class='frac'><span>"+bn+"</span><span>"+bd+"</span></span>"
         :n+"/"+d;
       return p1+hold("<bdi dir='ltr' class='m mixed'>"+whole+"&nbsp;"+frac+"</bdi>");
     });
-  out=out.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
+  out=out.replace(/\{([\d□]+|\?)\/([\d□]+)\}/g,function(_,n,d){
     return hold("<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span>");
   });
-  var operand="(?:\\d+√\\d+|√\\d+|-?\\d+(?:\\.\\d+)?(?:\\/\\d+)?)";
+  var operand="(?:[\\d□]+√[\\d□]+|√[\\d□]+|-?[\\d□]+(?:\\.[\\d□]+)?(?:\\/[\\d□]+)?)";
   out=out.replace(new RegExp(operand+"\\s*[<>]\\s*"+operand+"(?:\\s*[<>]\\s*"+operand+")?","g"),rtlExpr);
   out=out.replace(new RegExp(operand+"(?:\\s*،\\s*"+operand+"){2,}","g"),rtlExpr);
-  out=out.replace(/\d+:\d+/g,rtlExpr);
+  out=out.replace(/[\d□]+:[\d□]+/g,rtlExpr);
   out=wrapMath(out);
-  out=out.replace(/(^|[^\d\/.\u0001])(-√\d+(?:\.\d+)?|-\d+(?:\.\d+)?(?:\/\d+)?)/g,function(_,p1,m){
+  out=out.replace(/(^|[^\d\/.\u0001□])(-√[\d□]+(?:\.[\d□]+)?|-[\d□]+(?:\.[\d□]+)?(?:\/[\d□]+)?)/g,function(_,p1,m){
     if(m.indexOf("-√")===0)
       return p1+hold("<bdi dir='ltr' class='m'>-<bdi dir='rtl'>√<bdi dir='ltr'>"+m.slice(2)+"</bdi></bdi></bdi>");
     return p1+iso(m);

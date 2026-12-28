@@ -1812,8 +1812,8 @@ function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math
 var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
 function arDigits(s){
   return String(s).replace(/[0-9]/g,function(d){return AR_DIGITS[+d];})
-    .replace(/([٠-٩])\.([٠-٩])/g,"$1٫$2")
-    .replace(/([٠-٩]),(?=[٠-٩])/g,"$1");
+    .replace(/([٠-٩□])\.([٠-٩□])/g,"$1٫$2")
+    .replace(/([٠-٩□]),(?=[٠-٩□])/g,"$1");
 }
 function numFor(subject,s){return subject==="math"?arDigits(s):String(s);}
 function fmtText(s,subject){
@@ -1828,7 +1828,7 @@ function fmtText(s,subject){
       "<span class='m' dir='rtl'>$1</span>");
     out=out.replace(/(بين\s+<span class='m' dir='ltr'>\d+\.\d+<\/span>\s+و\s*<span class='m' dir='ltr'>\d+\.\d+<\/span>)/g,
       "<span class='m' dir='rtl'>$1</span>");
-    out=out.replace(/([0-9٠-٩]+(?:\.[0-9٠-٩]+)?\s+(?:أكبر|أصغر) من\s+[0-9٠-٩]+(?:\.[0-9٠-٩]+)?)/g,
+    out=out.replace(/([0-9٠-٩□]+(?:\.[0-9٠-٩□]+)?\s+(?:أكبر|أصغر) من\s+[0-9٠-٩□]+(?:\.[0-9٠-٩□]+)?)/g,
       "<span class='m' dir='rtl'>$1</span>");
     /* العبارات الرياضية (عمليات وأقواس وتساوٍ ومقارنة ومجهول) تُقرأ من
        اليمين كما في الكتاب: (٥ + ٨) + ٢ = ٥ + (٨ + ٢). إبقاؤها باتجاه
@@ -1838,6 +1838,16 @@ function fmtText(s,subject){
     out=out.replace(/<span class='m' dir='ltr'>([^<]*)<\/span>/g,function(m,inner){
       return /[=+\-−×÷()□<>س،و]|&lt;/.test(inner)
         ? "<span class='m' dir='rtl'>"+inner+"</span>" : m;
+    });
+    /* الرقم المفقود داخل عدد واحد («٦□٨») جزء من منازل العدد، فيُعزل
+       العدد كله باتجاه يساري حتى تظهر منازله بترتيبها: المئات يساراً
+       ثم العشرات (المربع) ثم الآحاد، كما يظهر العدد الكامل «٦٧٨».
+       بلا عزل يفصل المربعُ الأرقامَ فينعكس العدد داخل العملية اليمينية
+       ويبدو «٨□٦». العملية حوله تبقى مقروءة من اليمين كما هي، والمربع
+       المستقل عدداً مجهولاً («÷ □ =») لا يمسّه هذا لأنه غير ملتصق برقم. */
+    out=out.replace(/[0-9٠-٩□]+(?:[.,٫][0-9٠-٩□]+)*/g,function(m){
+      return (m.indexOf("□")>=0&&/[0-9٠-٩]/.test(m))
+        ? "<span class='m' dir='ltr'>"+m+"</span>" : m;
     });
     /* العدد الكسري يُكتب والصحيح يسار الكسر: «٣ ٢/٧» لا «٢/٧ ٣».
        في البيانات يأتي بصورتين: «3 و{2/7}» داخل عبارة واحدة، أو الصحيح
@@ -1859,7 +1869,7 @@ function fmtText(s,subject){
       return mixedHTML(w,n,d);
     });
   }
-  out=out.replace(/\{(\d+|\?|س)\/(\d+)\}/g,function(_,n,d){
+  out=out.replace(/\{(\d+|□|\?|س)\/(\d+|□)\}/g,function(_,n,d){
     return "<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span>";
   });
   return subject==="math"?arDigits(out):out;

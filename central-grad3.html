@@ -662,8 +662,10 @@ function textFor(subject,s){return subject==="math"?arNum(s):String(s);}
 function fmtText(s,subject){
   var holds=[];
   function hold(html){holds.push(html);return "\u0001"+(holds.length-1)+"\u0002";}
-  function iso(m){return hold("<bdi dir='ltr' class='m'>"+m.replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</bdi>");}
-  function isoR(m,cls){return hold("<bdi dir='rtl' class='m"+(cls?" "+cls:"")+"'>"+m.replace(/</g,"&lt;").replace(/>/g,"&gt;")+"</bdi>");}
+  function esc(m){return m.replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/\u0003(\d+)\u0004/g,function(_,i){return holds[+i];});}
+  function iso(m){return hold("<bdi dir='ltr' class='m'>"+esc(m)+"</bdi>");}
+  function isoR(m,cls){return hold("<bdi dir='rtl' class='m"+(cls?" "+cls:"")+"'>"+esc(m)+"</bdi>");}
   /* علامة مقارنة وحدها (خيار إجابة): تُعزل باتجاه يمين-يسار فتنعكس
      صورتها تلقائياً كما تُقرأ في عبارة المقارنة العربية، وتبقى فتحتها
      نحو العدد الأكبر ورأسها نحو الأصغر، دون تغيير الإجابة المحددة */
@@ -679,6 +681,15 @@ function fmtText(s,subject){
   out=out.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
     return hold("<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span>");
   });
+  /* الرقم المفقود داخل عدد (مثل 6□8): المربع علامة محايدة الاتجاه،
+     فلو بقي داخل النص العربي أو داخل عزل يمين-يسار انعكست الأرقام
+     حوله وظهر العدد 8□6 فصار السؤال بلا حل. لذلك يُعزل العدد كله
+     باتجاه يسار-يمين فيبقى بترتيبه الصحيح (المئات ثم المربع ثم
+     الآحاد)، ويُعامل بعدها كعدد واحد داخل العملية التي فيها */
+  out=out.replace(/[0-9٠-٩]*[□☐▢◻▭][0-9٠-٩]+|[0-9٠-٩]+[□☐▢◻▭][0-9٠-٩]*/g,function(m){
+    holds.push("<bdi dir='ltr' class='m'>"+m+"</bdi>");
+    return "\u0003"+(holds.length-1)+"\u0004";
+  });
   /* تسلسلات الأعداد (الأنماط والترتيب) تُقرأ من اليمين كما يقرأ الطالب
      العربية: أول عدد في أقصى اليمين ثم نتجه يساراً، فالتصاعدي يبدأ
      بالأصغر يميناً ويكبر يساراً، والتنازلي يبدأ بالأكبر يميناً ويصغر */
@@ -691,13 +702,15 @@ function fmtText(s,subject){
      (٥+٨)+٢ = ٥+(٨+٢) من اليمين دون تبديل الطرفين أو فك الأقواس.
      أما العملية المفردة بلا أقواس ولا تساوٍ فتبقى معزولة باتجاه
      يسار-يمين كما كانت */
-  var tok="(?:\\d+(?:\\.\\d+)?|\\.{3,}|[+\\-−×÷=<>()≈≤≥≠])";
+  var tok="(?:\\u0003\\d+\\u0004|\\d+(?:\\.\\d+)?|\\.{3,}|[□☐▢◻▭]|" +
+    "[+\\-−×÷=<>()≈≤≥≠])";
   out=out.replace(new RegExp(tok+"(?:\\s*"+tok+")+","g"),function(m){
-    if(/[<>≤≥()≈≠=]/.test(m)||/^\d+(?:\.\d+)?\s*\.{3,}\s*\d+(?:\.\d+)?$/.test(m))return isoR(m);
-    return /[+\-−×÷=<>()≈≤≥≠]|\d\s*\.{3,}\s*\d/.test(m)?iso(m):m;
+    if(/[<>≤≥()≈≠=]/.test(m)||
+       (/\.{3,}/.test(m)&&/[\d\u0003]/.test(m)&&!/[+\-−×÷]/.test(m)))return isoR(m);
+    return /[+\-−×÷=<>()≈≤≥≠□☐▢◻▭]|\d\s*\.{3,}\s*\d/.test(m)?iso(m):m;
   });
   out=out.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  out=out.replace(/\u0001(\d+)\u0002/g,function(_,i){return holds[+i];});
+  out=out.replace(/[\u0001\u0003](\d+)[\u0002\u0004]/g,function(_,i){return holds[+i];});
   /* وسوم العزل في الناتج بلا أرقام، فيقتصر التحويل على أرقام النص */
   return subject==="math"?arNum(out):out;
 }

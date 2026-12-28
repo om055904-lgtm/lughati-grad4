@@ -2274,8 +2274,8 @@ SCIENCE_BANK = SCIENCE_BANK.concat([
 function $(id){return document.getElementById(id);}
 function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function fmtText(s){
-  var out=s.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
-    return "<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span>";
+  var out=s.replace(/\{(\d+|\?)\/(\d+|\?)\}/g,function(_,n,d){
+    return "<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+(d==="?"?"؟":d)+"</span></span>";
   });
   /* اتجاه عرض موحّد: تسلسلات الترتيب والمقارنة والبيانات والأنماط
      تُقرأ من اليمين، فأول عنصر منطقياً يظهر أقصى اليمين:
@@ -2299,7 +2299,7 @@ function fmtText(s){
     }).join(" ، ")+"</span>";
   }
   /* تسلسلات صريحة مكتوبة داخل span.m dir=ltr في نص السؤال */
-  out=out.replace(/<span class='m' dir='ltr'>([\d.]+(?:\s*،\s*(?:[\d.]+|…))+)<\/span>/g,function(_,inner){
+  out=out.replace(/<span class='m' dir='ltr'>([\d.□]+(?:\s*،\s*(?:[\d.□]+|…))+)<\/span>/g,function(_,inner){
     return hold(seqHTML(inner.split("،"),true));
   });
   /* عبارات معزولة أصلاً في نص السؤال (كالمربع بجوار العدد الصغير) تبقى كما هي */
@@ -2318,9 +2318,13 @@ function fmtText(s){
      قبل مقامه. العدد العشري وحده معزول حتى لا تنعكس منازله داخلياً.
      بدون هذا العزل تتشوّش العبارة عند تحويل الأرقام إلى العربية
      المشرقية: يتبدّل الطرفان وتتفكك الأقواس. */
+  /* العدد الذي فيه مربع رقم مفقود (٦□٨ أو □٥ أو ٣٫□٥) رمز واحد
+     لا ينفصل: المربع حرف محايد الاتجاه، فلو انفصلت الأرقام حوله
+     لانعكس ترتيب منازل العدد عند العرض وقُرئ ٨□٦ بدل ٦□٨. */
   var tokenRe=new RegExp(
     "<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
-    "|\\d+(?:\\.\\d+)?[سصنتل]?[٪%]?|[سصنتل]|□|…+|\\.{4,}"+
+    "|(?:\\d*□+\\d*(?:\\.\\d*)?|\\d+\\.\\d*□+\\d*)"+
+    "|\\d+(?:\\.\\d+)?[سصنتل]?[٪%]?|[سصنتل]|…+|\\.{4,}"+
     "|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|&lt;|&gt;|[()+\\-−×÷/=≈≤≥]","g");
   function isArabicLetter(ch){return !!ch&&/[\u0621-\u064A]/.test(ch);}
   function tokenType(t){
@@ -2332,6 +2336,8 @@ function fmtText(s){
   }
   function operandHTML(t){
     if(t.indexOf("<span")===0)return t;
+    /* منازل العدد ذي المربع تُقرأ من اليسار كأي عدد: ٦□٨ */
+    if(t.indexOf("□")>=0)return "<bdi dir='ltr'>"+t+"</bdi>";
     var m=t.match(/^(\d+(?:\.\d+)?)([سصنتل])?([٪%])?$/);
     if(m)return "<bdi dir='ltr'>"+m[1]+"</bdi>"+(m[2]?"<bdi>"+m[2]+"</bdi>":"")+(m[3]||"");
     return "<bdi>"+t+"</bdi>";
@@ -2349,7 +2355,7 @@ function fmtText(s){
   function validExpr(tokens){
     if(tokens.length===1){
       var only=tokens[0];
-      return only.type==="operand"&&(only.mixed||/^\d+(?:\.\d+)?[سصنتل]/.test(only.text));
+      return only.type==="operand"&&(only.mixed||only.text.indexOf("□")>=0||/^\d+(?:\.\d+)?[سصنتل]/.test(only.text));
     }
     if(tokens.length<2)return false;
     var hasOp=false,hasPower=false,hasCoeff=false,hasMixed=false,depth=0;
@@ -2435,12 +2441,14 @@ function fmtText(s){
   /* تسلسلات الترتيب والبيانات والأنماط، ومنها الأعداد الكسرية كاملةً */
   var item="(?:\\d+<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
            "|<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
-           "|<span class='m' dir='ltr'>[^<]*</span>|\\d+(?:\\.\\d+)?)";
+           "|<span class='m' dir='ltr'>[^<]*</span>"+
+           "|(?:\\d*□+\\d*(?:\\.\\d*)?|\\d+\\.\\d*□+\\d*)|\\d+(?:\\.\\d+)?)";
   var seq=new RegExp(item+"(?:\\s*،\\s*"+item+")+(?:\\s*،\\s*…)?","g");
   out=out.replace(seq,function(m){return seqHTML(m.split("،"),false);});
   /* احتياط: مقارنة أو مساواة بسيطة بين طرفين معزولين أصلاً في span.m */
   var operand="(?:<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
-              "|<span class='m' dir='ltr'>[\\d.]+</span>|\\d+(?:\\.\\d+)?(?:/\\d+)?٪?)";
+              "|<span class='m' dir='ltr'>[\\d.]+</span>"+
+              "|(?:\\d*□+\\d*(?:\\.\\d*)?|\\d+\\.\\d*□+\\d*)|\\d+(?:\\.\\d+)?(?:/\\d+)?٪?)";
   var cmp=new RegExp("(^|[^ \\d.+\\-−×÷*/=<>()≈≤≥]\\s*)("+operand+")\\s*(=|≈|≤|≥|&lt;|&gt;)\\s*("+operand+")(?!\\s*[\\d+\\-−×÷*/=<>()≈≤≥])","g");
   function isolate(p){return p.indexOf("<span")===0?p:"<bdi dir='ltr'>"+p+"</bdi>";}
   out=out.replace(cmp,function(_,pre,left,sym,right){
@@ -2473,7 +2481,7 @@ function arHTML(html){
     if(part.charAt(0)==="<")return part;
     return stripThousands(part)
       .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){return "<sup>"+AR_SUP[c]+"</sup>";})
-      .replace(/([0-9])\.([0-9])/g,"$1٫$2")
+      .replace(/([0-9□])\.([0-9□])/g,"$1٫$2")
       .replace(/[0-9]/g,function(d){return AR_DIGITS[+d];})
       .replace(/%/g,"٪");
   }).join("");
