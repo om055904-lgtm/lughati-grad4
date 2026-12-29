@@ -15,6 +15,8 @@
   --line:#d8e6ea; --teal:#0b7a7d; --teal-d:#075e66; --navy:#0d3550; --coral:#ff6b4a;
   --amber:#ffb703; --green:#1a9e6b; --green-bg:#e2f5ec; --red:#d64545; --red-bg:#fdecec;
   --violet:#6c5ce7; --pink:#e85d8a; --shadow:0 10px 30px rgba(13,53,80,.10);
+  /* ألوان المستويات كما تُسمّى في المفتاح: أخضر سهل، أصفر متوسط، برتقالي صعب */
+  --lvl1:#1a9e6b; --lvl2:#ffb703; --lvl3:#f97316;
   --radius:20px;
 }
 @media (prefers-color-scheme:dark){
@@ -38,6 +40,10 @@ input{font-family:inherit;min-height:44px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 .hidden{display:none!important}
 .m{font-weight:800;unicode-bidi:isolate;white-space:nowrap}
+/* عدد فيه مربع مفقود: كل منزلة عنصر مستقل في صف يساري الاتجاه، فلا
+   ينقلب المربع (المحايد الاتجاه) إلى الطرف الآخر إذا وقع في أول العدد
+   أو آخره، ويبقى ترتيب المنازل كما هو مكتوب من اليسار */
+.boxnum{display:inline-flex;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-weight:800}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .35em}
 .frac>span:last-child{padding:0 .35em}
@@ -224,12 +230,15 @@ details.rules li{margin:3px 0}
   font-weight:800;color:var(--muted);position:relative;padding:0}
 .nav-dot.done{background:var(--teal);border-color:var(--teal);color:#fff}
 .nav-dot.cur{outline:3px solid var(--amber);outline-offset:1px}
-.nav-dot.d1{box-shadow:inset 0 -4px 0 #1a9e6b}
-.nav-dot.d2{box-shadow:inset 0 -4px 0 #ffb703}
-.nav-dot.d3{box-shadow:inset 0 -4px 0 #ff6b4a}
+.nav-dot.d1{box-shadow:inset 0 -4px 0 var(--lvl1)}
+.nav-dot.d2{box-shadow:inset 0 -4px 0 var(--lvl2)}
+.nav-dot.d3{box-shadow:inset 0 -4px 0 var(--lvl3)}
 .nav-dot.flagged::after{content:"";position:absolute;top:-5px;inset-inline-end:-5px;width:12px;height:12px;
   border-radius:50%;background:var(--amber);border:2px solid var(--surface)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.86rem;margin-top:10px}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;
+  margin-inline-end:5px;border:1px solid rgba(0,0,0,.18)}
+.legend .sw-dot{border-radius:50%}
 
 /* visuals inside questions */
 .viz{background:var(--surface2);border:1px solid var(--line);border-radius:16px;
@@ -327,7 +336,13 @@ details.rules li{margin:3px 0}
   padding:9px 14px;background:var(--surface);color:var(--ink);font-size:1rem}
 .preview-name input:focus{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
 .cert-switch-label{font-weight:800;margin:14px 0 6px}
+.model-pick-label{font-weight:800;margin:10px 0 2px}
+.mode .model-pick-label{margin-top:12px}
 .model-switch{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 4px}
+.model-switch button .model-name{display:block}
+.model-switch button .model-go{display:inline-block;margin-top:5px;background:var(--coral);
+  color:#fff;border-radius:999px;padding:1px 14px;font-size:.86rem;font-weight:800}
+.model-switch button.on .model-go{background:#fff;color:#d94f2b}
 .ar-controls .model-switch{flex:1 1 100%}
 .model-switch button{background:var(--surface2);color:var(--muted);border:2px solid var(--line);
   border-radius:14px;padding:9px 10px;font-weight:800;line-height:1.55;text-align:start}
@@ -464,9 +479,9 @@ details.rules li{margin:3px 0}
           <a class="hero-link" href="#centralExams">📝 نماذج الاختبارات المركزية ↓</a>
         </div>
         <div class="hero-card">
-          <h2>ابدأ المحاكي المركزي</h2>
-          <div class="model-switch" data-model-switch="math" role="group" aria-label="اختيار اختبار محاكاة الرياضيات"></div>
-          <button class="btn btn-coral" id="startExamBtn">ابدأ المحاكي الآن</button>
+          <h2>المحاكي المركزي — رياضيات خامس</h2>
+          <p class="model-pick-label">اختر نموذجاً من النماذج الأربعة:</p>
+          <div class="model-switch" data-model-switch="math" role="group" aria-label="اختيار نموذج محاكاة الرياضيات من النماذج الأربعة"></div>
           <button class="btn btn-ghost" id="previewCertBtn">معاينة الشهادة 🏆</button>
           <button class="btn btn-ghost" id="goTrainBtn">أو تدرّب على فصل أولاً</button>
         </div>
@@ -481,8 +496,9 @@ details.rules li{margin:3px 0}
         <div class="ic" style="background:#ffe9e2;color:#d94f2b">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
         </div>
-        <h3>المحاكي المركزي</h3>
-        <button class="btn btn-teal mode-exam">ابدأ المحاكي</button>
+        <h3>المحاكي المركزي — رياضيات</h3>
+        <p class="model-pick-label">اختر نموذجاً من النماذج الأربعة:</p>
+        <div class="model-switch" data-model-switch="math" role="group" aria-label="اختيار نموذج محاكاة الرياضيات من النماذج الأربعة"></div>
       </article>
       <article class="mode">
         <div class="ic" style="background:#fff3d6;color:#9a6a00">
@@ -668,9 +684,9 @@ details.rules li{margin:3px 0}
       <h3>لوحة الأسئلة</h3>
       <div class="nav-grid" id="navGrid"></div>
       <div class="legend">
-        <span>المربّع الملوّن = تمت إجابته</span>
-        <span>النقطة الصفراء = معلّم للمراجعة</span>
-        <span>الشريط أسفل الرقم: أخضر سهل، أصفر متوسط، برتقالي صعب</span>
+        <span><i class="sw" style="background:var(--teal)"></i>المربّع الملوّن = تمت إجابته</span>
+        <span><i class="sw sw-dot" style="background:var(--amber)"></i>النقطة الصفراء = معلّم للمراجعة</span>
+        <span>الشريط أسفل الرقم: <i class="sw" style="background:var(--lvl1)"></i>أخضر سهل، <i class="sw" style="background:var(--lvl2)"></i>أصفر متوسط، <i class="sw" style="background:var(--lvl3)"></i>برتقالي صعب</span>
         <span id="answeredCount"></span>
       </div>
     </div>
@@ -1839,15 +1855,27 @@ function fmtText(s,subject){
       return /[=+\-−×÷()□<>س،و]|&lt;/.test(inner)
         ? "<span class='m' dir='rtl'>"+inner+"</span>" : m;
     });
-    /* الرقم المفقود داخل عدد واحد («٦□٨») جزء من منازل العدد، فيُعزل
-       العدد كله باتجاه يساري حتى تظهر منازله بترتيبها: المئات يساراً
-       ثم العشرات (المربع) ثم الآحاد، كما يظهر العدد الكامل «٦٧٨».
-       بلا عزل يفصل المربعُ الأرقامَ فينعكس العدد داخل العملية اليمينية
-       ويبدو «٨□٦». العملية حوله تبقى مقروءة من اليمين كما هي، والمربع
-       المستقل عدداً مجهولاً («÷ □ =») لا يمسّه هذا لأنه غير ملتصق برقم. */
+    /* الرقم المفقود داخل عدد واحد جزء من منازل العدد، فتظهر منازله
+       بترتيبها من اليسار كما يظهر العدد الكامل: «٦□٨» مئاتها يساراً
+       ثم العشرات (المربع) ثم الآحاد. المربع حرف محايد الاتجاه، فبلا
+       تثبيت يفصل الأرقامَ فينعكس العدد داخل العملية اليمينية ويبدو
+       «٨□٦»، وإذا وقع في طرف العدد انقلب إلى الطرف الآخر: آخر عدد
+       من رقمين «٤□ × ٢٥ = ١١٧٥» يبدو «□٤» فيُقرأ عدداً آحاده ٤ وهو
+       مستحيل، ومثله أول العدد «□٧» وآخر عدد أطول «٦٨□» وأول عدد
+       عشري «□٫٥». لذلك تُرسم كل منزلة في عنصر مستقل داخل صف يساري
+       الاتجاه معزول (.boxnum)، فلا يعيد المتصفح ترتيبها في أي موضع:
+       أول العدد ووسطه وآخره، صحيحاً كان أو عشرياً. العملية حوله تبقى
+       مقروءة من اليمين كما هي، والمربع المستقل عدداً مجهولاً
+       («÷ □ =») لا يمسّه هذا لأنه غير ملتصق برقم. */
     out=out.replace(/[0-9٠-٩□]+(?:[.,٫][0-9٠-٩□]+)*/g,function(m){
-      return (m.indexOf("□")>=0&&/[0-9٠-٩]/.test(m))
-        ? "<span class='m' dir='ltr'>"+m+"</span>" : m;
+      if(m.indexOf("□")<0||!/[0-9٠-٩]/.test(m))return m;
+      /* العلامة العشرية ٫ وفاصلة الآلاف تُحسمان هنا قبل فصل المنازل،
+         لأن arDigits لن تراهما متصلتين برقم بعد الفصل */
+      var clean=m.replace(/([0-9٠-٩□])\.([0-9٠-٩□])/g,"$1٫$2")
+                 .replace(/([0-9٠-٩□]),(?=[0-9٠-٩□])/g,"$1");
+      return "<span class='m boxnum' dir='ltr'>"+
+        clean.split("").map(function(c){return "<span>"+c+"</span>";}).join("")+
+        "</span>";
     });
     /* العدد الكسري يُكتب والصحيح يسار الكسر: «٣ ٢/٧» لا «٢/٧ ٣».
        في البيانات يأتي بصورتين: «3 و{2/7}» داخل عبارة واحدة، أو الصحيح
@@ -1907,6 +1935,29 @@ function beep(ok){
 }
 
 /* ================= رسم التمثيلات ================= */
+/* إذا كان عنوان العمود أو النقاط اسم لون، يُرسم العنصر بلونه نفسه
+   حتى يطابق اللون اسمه في الرسم والمفتاح */
+var NAMED_COLORS={
+  "أحمر":"#d92b2b","حمراء":"#d92b2b",
+  "أزرق":"#2563eb","زرقاء":"#2563eb",
+  "أخضر":"#1a9e6b","خضراء":"#1a9e6b",
+  "أصفر":"#f7c948","صفراء":"#f7c948",
+  "برتقالي":"#f97316","برتقالية":"#f97316",
+  "بنفسجي":"#7c3aed","بنفسجية":"#7c3aed",
+  "وردي":"#ec4899","وردية":"#ec4899",
+  "رمادي":"#6b7280","رمادية":"#6b7280",
+  "بني":"#92400e","بنية":"#92400e",
+  "أسود":"#111827","سوداء":"#111827",
+  "أبيض":"#ffffff","بيضاء":"#ffffff",
+  "سماوي":"#38bdf8","سماوية":"#38bdf8",
+  "ذهبي":"#c9a13b","ذهبية":"#c9a13b",
+  "فضي":"#9ca3af","فضية":"#9ca3af"
+};
+var LIGHT_COLORS={"#f7c948":1,"#ffffff":1,"#38bdf8":1,"#9ca3af":1,"#c9a13b":1};
+function namedColor(label){
+  var t=String(label).trim().replace(/^ال/,"");
+  return NAMED_COLORS[t]||null;
+}
 function vizHTML(viz,subject){
   if(!viz)return "";
   if(viz.type==="table"){
@@ -1921,15 +1972,19 @@ function vizHTML(viz,subject){
     var h2="<div class='viz'><div class='bars'>";
     viz.data.forEach(function(d){
       var ht=Math.round(28+ (d[1]/max)*112);
-      h2+="<div class='bar-col'><div class='bar' style='height:"+ht+"px'>"+numFor(subject,d[1])+"</div><span>"+fmtText(String(d[0]),subject)+"</span></div>";
+      var nc=namedColor(d[0]);
+      var barStyle="height:"+ht+"px"+(nc?";background:"+nc+(LIGHT_COLORS[nc]?";color:#12303c":""):"");
+      h2+="<div class='bar-col'><div class='bar' style='"+barStyle+"'>"+numFor(subject,d[1])+"</div><span>"+fmtText(String(d[0]),subject)+"</span></div>";
     });
     return h2+"</div></div>";
   }
   if(viz.type==="dots"){
     var h3="<div class='viz'><div class='dots'>";
     viz.data.forEach(function(d){
+      var nc=namedColor(d[0]);
+      var dotStyle=nc?" style='background:"+nc+";border:1px solid rgba(0,0,0,.18)'":"";
       h3+="<div class='dot-col'><div class='dot-stack'>";
-      for(var i=0;i<d[1];i++)h3+="<div class='dot'></div>";
+      for(var i=0;i<d[1];i++)h3+="<div class='dot'"+dotStyle+"></div>";
       h3+="</div><span>"+fmtText(String(d[0]),subject)+"</span></div>";
     });
     return h3+"</div></div>";
@@ -2241,10 +2296,10 @@ function startExam(subject){
    المادة، فتغطيها الأربعة مجتمعة دون تكرار سؤال بينها */
 var EXAM_MODELS={
  math:[
-  {name:"الاختبار ١: الشامل المتوازن",exp:5,plan:[[3,3,1],[2,1,1],[2,2,1],[2,2,1],[2,2,1],[1,2,1]]},
-  {name:"الاختبار ٢: العمليات والتطبيق",exp:5,plan:[[2,3,1],[2,2,1],[2,2,2],[1,2,2],[2,2,1],[2,1,0]]},
-  {name:"الاختبار ٣: الاستدلال وحل المسألة",exp:4,plan:[[3,3,1],[1,2,2],[2,2,1],[1,2,1],[2,2,1],[1,2,1]]},
-  {name:"الاختبار ٤: المتوقع الشامل",exp:4,plan:[[2,2,1],[2,2,1],[2,2,1],[2,2,1],[2,2,1],[2,2,1]]}],
+  {name:"النموذج ١: الشامل المتوازن",exp:5,plan:[[3,3,1],[2,1,1],[2,2,1],[2,2,1],[2,2,1],[1,2,1]]},
+  {name:"النموذج ٢: العمليات والتطبيق",exp:5,plan:[[2,3,1],[2,2,1],[2,2,2],[1,2,2],[2,2,1],[2,1,0]]},
+  {name:"النموذج ٣: الاستدلال وحل المسألة",exp:4,plan:[[3,3,1],[1,2,2],[2,2,1],[1,2,1],[2,2,1],[1,2,1]]},
+  {name:"النموذج ٤: المتوقع الشامل",exp:4,plan:[[2,2,1],[2,2,1],[2,2,1],[2,2,1],[2,2,1],[2,2,1]]}],
  arabic:[
   {name:"الاختبار ١: الشامل المتوازن",exp:5,plan:[[5,3,2],[4,4,3],[3,5,1]]},
   {name:"الاختبار ٢: فهم وتراكيب",exp:5,plan:[[4,5,1],[3,5,3],[3,3,3]]},
@@ -2268,8 +2323,19 @@ function renderModelSwitches(){
       var b=document.createElement("button");b.type="button";
       b.className=i===selectedModel[subject]?"on":"";
       b.setAttribute("aria-pressed",i===selectedModel[subject]?"true":"false");
-      b.innerHTML=numFor(subject,m.name);
-      b.addEventListener("click",function(){selectedModel[subject]=i;renderModelSwitches();});
+      if(subject==="math"){
+        /* نماذج الرياضيات الأربعة ظاهرة بأسمائها، والضغط على أي
+           نموذج يبدأه مباشرة حتى لا يبدو المحاكي نموذجاً واحداً */
+        b.innerHTML="<span class='model-name'>"+numFor(subject,m.name)+"</span>"+
+          "<span class='model-go'>ابدأ النموذج</span>";
+        b.setAttribute("aria-label","ابدأ "+m.name);
+        b.addEventListener("click",function(){
+          selectedModel[subject]=i;renderModelSwitches();startExam("math");
+        });
+      }else{
+        b.innerHTML=numFor(subject,m.name);
+        b.addEventListener("click",function(){selectedModel[subject]=i;renderModelSwitches();});
+      }
       box.appendChild(b);
     });
   });
@@ -2906,7 +2972,7 @@ function finishQuiz(timeUp){
     if(!inL.length)return;
     var okL=inL.filter(function(x){return S.answers[x.i]===x.q.a;}).length;
     var pL=Math.round(okL/inL.length*100);
-    var col=level===1?"#1a9e6b":(level===2?"#ffb703":"#ff6b4a");
+    var col=level===1?"#1a9e6b":(level===2?"#ffb703":"#f97316");
     bdDiff+="<div class='bd-row'><span class='nm'>المستوى "+["الأول","الثاني","الثالث"][level-1]+": "+DIFF[level]+"</span>"+
         "<div class='bd-bar'><i style='width:"+pL+"%;background:"+col+"'></i></div>"+
         "<span class='val'>"+numFor(S.subject,okL+"/"+inL.length)+"</span></div>";
@@ -3047,7 +3113,6 @@ function confetti(){
 }
 
 /* ================= الربط والبدء ================= */
-$("startExamBtn").addEventListener("click",function(){startExam("math");});
 $("previewCertBtn").addEventListener("click",function(){openCertPreview("math");});
 $("startArExamBtn").addEventListener("click",function(){startExam("arabic");});
 $("previewArCertBtn").addEventListener("click",function(){openCertPreview("arabic");});
@@ -3088,7 +3153,6 @@ syncClassButtons();
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&$("modalRoot").innerHTML)closeModal();
 });
-document.querySelectorAll(".mode-exam").forEach(function(b){b.addEventListener("click",function(){startExam("math");});});
 $("startQuickBtn").addEventListener("click",function(){startQuick("math");});
 function scrollToChapters(){
   $("chaptersHead").scrollIntoView({behavior:"smooth",block:"start"});

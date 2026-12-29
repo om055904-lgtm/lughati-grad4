@@ -48,6 +48,13 @@ input{font-family:inherit;min-height:44px}
    المشرقية تنعكس حوله حتى داخل اتجاه LTR، فيظهر العدد ٨□٦ ويبدو
    السؤال خطأ؛ و bidi-override يفرض ترتيب المنازل كما هو مكتوب */
 .m.eq [dir="ltr"],.cmp [dir="ltr"]{direction:ltr;unicode-bidi:bidi-override}
+/* لكن bidi-override وحده لم يكفِ عندما يكون المربع في آخر العدد
+   (٤□ ظهرت □٤)، لذا يُبنى العدد ذو المربع في fmtText كصف flex
+   باتجاه LTR وكل منزلة في عنصر مستقل: ترتيب العناصر في الصف
+   ثابت من اليسار إلى اليمين ولا يخضع لإعادة ترتيب bidi إطلاقاً،
+   فيظهر المربع في منزلته الصحيحة أول العدد أو وسطه أو آخره */
+.boxnum{display:inline-flex;direction:ltr;unicode-bidi:isolate;vertical-align:baseline}
+.boxnum>span{display:inline-block}
 .seq-wrap{white-space:normal}
 .seq bdi{unicode-bidi:isolate;white-space:nowrap}
 .cmp>span{unicode-bidi:isolate}
@@ -1947,7 +1954,19 @@ function fmtText(s,subject){
     return "<span class='mixed'>"+fracHTML(n,d)+"<span>"+whole+"</span></span>";
   });
   out=out.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){return fracHTML(n,d);});
-  return subject==="math"?arNum(out):out;
+  out=subject==="math"?arNum(out):out;
+  /* العدد الذي فيه مربع الرقم المفقود (٤□، ٦□٨، ٦□٤٧، □٣٦٢٨):
+     المربع حرف محايد والأرقام العربية المشرقية تنعكس حوله، خصوصاً
+     إذا كان في آخر العدد فتظهر ٤□ على صورة □٤ ويبدو السؤال خطأ.
+     يُعاد بناء العدد كصف flex باتجاه LTR وكل منزلة عنصر مستقل،
+     فيثبت ترتيب المنازل بصرياً في السؤال والبدائل والتعليل
+     والمراجعة. المربع وحده (عدد ناقص كامل) يبقى كما هو. */
+  return out.replace(/[٠-٩0-9٫]*□[٠-٩0-9٫]*/g,function(run){
+    if(!/[٠-٩0-9]/.test(run))return run;
+    return "<span class='boxnum' dir='ltr'>"+
+      run.split("").map(function(c){return "<span>"+c+"</span>";}).join("")+
+      "</span>";
+  });
 }
 function chapterOf(n){return CHAPTERS[n-1];}
 var LETTERS=["أ","ب","ج","د"];
@@ -1972,6 +1991,24 @@ function beep(ok){
 }
 
 /* ================= رسم التمثيلات ================= */
+/* إذا كانت تسمية القطاع أو العمود اسم لون (أحمر، أزرق، أخضر...)،
+   يُرسم العنصر ومربع مفتاحه بذلك اللون فعلاً، لا بلون من لوحة
+   ألوان عامة؛ وإلا ظهر النصف الفيروزي مكتوباً «أحمر» في المفتاح */
+var NAMED_COLORS={
+  "أحمر":"#e03131","حمراء":"#e03131",
+  "أزرق":"#1c6dd9","زرقاء":"#1c6dd9",
+  "أخضر":"#159947","خضراء":"#159947",
+  "أصفر":"#f2c200","صفراء":"#f2c200",
+  "برتقالي":"#f07818","بنفسجي":"#7b3fe4","وردي":"#ef5da8",
+  "فيروزي":"#0fb5ba","بني":"#8a5a2b","رمادي":"#8a97a3",
+  "أسود":"#232323","سوداء":"#232323","أبيض":"#ffffff","بيضاء":"#ffffff"
+};
+function namedColor(label){
+  var s=String(label).trim();
+  if(NAMED_COLORS[s])return NAMED_COLORS[s];
+  if(s.indexOf("ال")===0&&NAMED_COLORS[s.slice(2)])return NAMED_COLORS[s.slice(2)];
+  return null;
+}
 function vizHTML(viz,subject){
   if(!viz)return "";
   if(viz.type==="table"){
@@ -1986,15 +2023,19 @@ function vizHTML(viz,subject){
     var h2="<div class='viz'><div class='bars'>";
     viz.data.forEach(function(d){
       var ht=Math.round(28+ (d[1]/max)*112);
-      h2+="<div class='bar-col'><div class='bar' style='height:"+ht+"px'>"+numFor(subject,d[1])+"</div><span>"+numFor(subject,d[0])+"</span></div>";
+      var nc=namedColor(d[0]);
+      var barStyle="height:"+ht+"px"+(nc?";background:"+nc:"")+
+        (nc==="#f2c200"||nc==="#ffffff"?";color:#4a3200":"");
+      h2+="<div class='bar-col'><div class='bar' style='"+barStyle+"'>"+numFor(subject,d[1])+"</div><span>"+numFor(subject,d[0])+"</span></div>";
     });
     return h2+"</div></div>";
   }
   if(viz.type==="dots"){
     var h3="<div class='viz'><div class='dots'>";
     viz.data.forEach(function(d){
+      var nc=namedColor(d[0]);
       h3+="<div class='dot-col'><div class='dot-stack'>";
-      for(var i=0;i<d[1];i++)h3+="<div class='dot'></div>";
+      for(var i=0;i<d[1];i++)h3+="<div class='dot'"+(nc?" style='background:"+nc+"'":"")+"></div>";
       h3+="</div><span>"+numFor(subject,d[0])+"</span></div>";
     });
     return h3+"</div></div>";
@@ -2016,7 +2057,7 @@ function vizHTML(viz,subject){
     s+="<line x1='"+padL+"' y1='"+(H-padB)+"' x2='"+(W-padR)+"' y2='"+(H-padB)+"' stroke='var(--muted)' stroke-width='2'/>";
     s+="<polyline points='"+pts+"' fill='none' stroke='#0b7a7d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/>";
     viz.points.forEach(function(v,i){
-      s+="<circle cx='"+X(i)+"' cy='"+Y(v)+"' r='5.5' fill='#ff6b4a' stroke='#fff' stroke-width='2'/>";
+      s+="<circle cx='"+X(i)+"' cy='"+Y(v)+"' r='5.5' fill='"+(namedColor(viz.labels[i])||"#ff6b4a")+"' stroke='#fff' stroke-width='2'/>";
       s+="<text x='"+X(i)+"' y='"+(Y(v)-12)+"' text-anchor='middle' font-size='13' font-weight='bold' fill='var(--ink)'>"+numFor(subject,v)+"</text>";
       s+="<text x='"+X(i)+"' y='"+(H-padB+22)+"' text-anchor='middle' font-size='12' fill='var(--muted)'>"+numFor(subject,viz.labels[i])+"</text>";
     });
@@ -2033,12 +2074,14 @@ function vizHTML(viz,subject){
       var x1=cx+r*Math.cos(start),y1=cy+r*Math.sin(start);
       var x2=cx+r*Math.cos(end),y2=cy+r*Math.sin(end);
       var large=frac>.5?1:0;
-      if(frac>=.999){paths+="<circle cx='"+cx+"' cy='"+cy+"' r='"+r+"' fill='"+colors[i%colors.length]+"'/>";}
-      else{paths+="<path d='M"+cx+" "+cy+" L"+x1.toFixed(1)+" "+y1.toFixed(1)+" A"+r+" "+r+" 0 "+large+" 1 "+x2.toFixed(1)+" "+y2.toFixed(1)+" Z' fill='"+colors[i%colors.length]+"' stroke='#fff' stroke-width='3'/>";}
+      var fill=namedColor(d[0])||colors[i%colors.length];
+      if(frac>=.999){paths+="<circle cx='"+cx+"' cy='"+cy+"' r='"+r+"' fill='"+fill+"'/>";}
+      else{paths+="<path d='M"+cx+" "+cy+" L"+x1.toFixed(1)+" "+y1.toFixed(1)+" A"+r+" "+r+" 0 "+large+" 1 "+x2.toFixed(1)+" "+y2.toFixed(1)+" Z' fill='"+fill+"' stroke='#fff' stroke-width='3'/>";}
       start=end;
     });
     var legend=viz.data.map(function(d,i){
-      return "<span style='display:inline-flex;align-items:center;gap:6px;margin:3px 8px;font-weight:800'><i style='width:16px;height:16px;border-radius:4px;background:"+colors[i%colors.length]+";display:inline-block'></i>"+numFor(subject,d[0])+"</span>";
+      var fill=namedColor(d[0])||colors[i%colors.length];
+      return "<span style='display:inline-flex;align-items:center;gap:6px;margin:3px 8px;font-weight:800'><i style='width:16px;height:16px;border-radius:4px;background:"+fill+";border:1px solid rgba(18,48,60,.25);display:inline-block'></i>"+numFor(subject,d[0])+"</span>";
     }).join("");
     var pointer=viz.type==="spinner"?"<path d='M110 2 L98 28 L122 28 Z' fill='#12303c'/><circle cx='110' cy='110' r='10' fill='#fff' stroke='#12303c' stroke-width='3'/>":"";
     return "<div class='viz'><svg viewBox='0 0 220 220' width='220' height='220' role='img' aria-label='"+(viz.type==="spinner"?"قرص دوار":"تمثيل بالقطاعات الدائرية")+"'>"+paths+pointer+"</svg><div style='text-align:center'>"+legend+"</div></div>";

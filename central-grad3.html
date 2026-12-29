@@ -38,6 +38,9 @@ input{font-family:inherit;min-height:44px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 .hidden{display:none!important}
 .m{font-weight:800;unicode-bidi:isolate}
+/* عدد فيه مربع الرقم المفقود (٤□): ترتيب خاناته من اليسار لليمين
+   قسراً، فلا تنعكس الأرقام حول المربع في أي متصفح */
+.boxnum{unicode-bidi:isolate-override;direction:ltr}
 .seq{white-space:nowrap}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-weight:800}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .35em}
@@ -234,12 +237,17 @@ details.rules li{margin:3px 0}
   font-weight:800;color:var(--muted);position:relative;padding:0}
 .nav-dot.done{background:var(--teal);border-color:var(--teal);color:#fff}
 .nav-dot.cur{outline:3px solid var(--amber);outline-offset:1px}
-.nav-dot.d1{box-shadow:inset 0 -4px 0 #1a9e6b}
-.nav-dot.d2{box-shadow:inset 0 -4px 0 #ffb703}
-.nav-dot.d3{box-shadow:inset 0 -4px 0 #ff6b4a}
+/* ألوان المستويات بأسمائها في المفتاح: أخضر سهل، أصفر متوسط، برتقالي صعب */
+:root{--diff1:#1a9e6b;--diff2:#f5b301;--diff3:#f76707}
+.nav-dot.d1{box-shadow:inset 0 -4px 0 var(--diff1)}
+.nav-dot.d2{box-shadow:inset 0 -4px 0 var(--diff2)}
+.nav-dot.d3{box-shadow:inset 0 -4px 0 var(--diff3)}
 .nav-dot.flagged::after{content:"";position:absolute;top:-5px;inset-inline-end:-5px;width:12px;height:12px;
   border-radius:50%;background:var(--amber);border:2px solid var(--surface)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.86rem;margin-top:10px}
+.legend .sw{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;
+  margin-inline-end:5px;border:1px solid rgba(0,0,0,.18)}
+.legend .sw.round{border-radius:50%}
 
 /* visuals inside questions */
 .viz{background:var(--surface2);border:1px solid var(--line);border-radius:16px;
@@ -608,9 +616,12 @@ details.rules li{margin:3px 0}
       <h3>لوحة الأسئلة</h3>
       <div class="nav-grid" id="navGrid"></div>
       <div class="legend">
-        <span>المربّع الملوّن = تمت إجابته</span>
-        <span>النقطة الصفراء = معلّم للمراجعة</span>
-        <span>الشريط أسفل الرقم: أخضر سهل، أصفر متوسط، برتقالي صعب</span>
+        <span><i class="sw" style="background:var(--teal)"></i>المربّع الملوّن = تمت إجابته</span>
+        <span><i class="sw round" style="background:var(--amber)"></i>النقطة الصفراء = معلّم للمراجعة</span>
+        <span>الشريط أسفل الرقم:
+          <i class="sw" style="background:var(--diff1)"></i>أخضر سهل،
+          <i class="sw" style="background:var(--diff2)"></i>أصفر متوسط،
+          <i class="sw" style="background:var(--diff3)"></i>برتقالي صعب</span>
         <span id="answeredCount"></span>
       </div>
     </div>
@@ -681,13 +692,19 @@ function fmtText(s,subject){
   out=out.replace(/\{(\d+|\?)\/(\d+)\}/g,function(_,n,d){
     return hold("<span class='frac'><span>"+(n==="?"?"؟":n)+"</span><span>"+d+"</span></span>");
   });
-  /* الرقم المفقود داخل عدد (مثل 6□8): المربع علامة محايدة الاتجاه،
-     فلو بقي داخل النص العربي أو داخل عزل يمين-يسار انعكست الأرقام
-     حوله وظهر العدد 8□6 فصار السؤال بلا حل. لذلك يُعزل العدد كله
-     باتجاه يسار-يمين فيبقى بترتيبه الصحيح (المئات ثم المربع ثم
-     الآحاد)، ويُعامل بعدها كعدد واحد داخل العملية التي فيها */
-  out=out.replace(/[0-9٠-٩]*[□☐▢◻▭][0-9٠-٩]+|[0-9٠-٩]+[□☐▢◻▭][0-9٠-٩]*/g,function(m){
-    holds.push("<bdi dir='ltr' class='m'>"+m+"</bdi>");
+  /* الرقم المفقود داخل عدد (مثل 6□8 أو 4□ أو □47): المربع علامة
+     محايدة الاتجاه والأرقام العربية ضعيفة الاتجاه، فلو بقي العدد
+     داخل النص العربي أو داخل عزل عادي انعكست الأرقام حول المربع
+     وظهر 4□ على صورة □4 فصار السؤال بلا حل. لذلك يُعزل العدد كله
+     بعزل قسري يسار-يمين (isolate-override) فيبقى بترتيب خاناته
+     الصحيح أينما وقع المربع: أول العدد أو وسطه أو آخره، وفي
+     الأعداد العشرية أيضاً، ويُعامل بعدها كعدد واحد داخل العملية
+     التي فيها. يسري هذا على السؤال والبدائل والتعليل والمراجعة
+     لأنها كلها تمر من هنا */
+  out=out.replace(/[0-9٠-٩□☐▢◻▭]+(?:[٫.٬,][0-9٠-٩□☐▢◻▭]+)?/g,function(m){
+    if(!/[□☐▢◻▭]/.test(m)||!/[0-9٠-٩]/.test(m))return m;
+    if(subject==="math")m=m.replace(/[٬,]/g,"").replace(/\./g,"٫");
+    holds.push("<bdi dir='ltr' class='m boxnum'>"+m+"</bdi>");
     return "\u0003"+(holds.length-1)+"\u0004";
   });
   /* تسلسلات الأعداد (الأنماط والترتيب) تُقرأ من اليمين كما يقرأ الطالب
@@ -797,6 +814,19 @@ function beep(ok){
 }
 
 /* ================= رسم التمثيلات ================= */
+/* خريطة أسماء الألوان: مصدر واحد للون القطاع في القرص ولمربّع اسمه
+   في المفتاح ولأي عمود أو نقطة تحمل اسم لون، فلا يختلف اللون عن اسمه
+   أبداً. الدرجات صريحة لا لبس فيها: الأحمر أحمر، والأخضر أخضر،
+   والأزرق أزرق، والأصفر أصفر */
+var COLOR_NAMES={
+  "أحمر":"#e03131","أزرق":"#1971c2","أخضر":"#2f9e44","أصفر":"#fab005",
+  "برتقالي":"#f76707","بنفسجي":"#7048e8","وردي":"#e64980","رمادي":"#868e96",
+  "أسود":"#212529","أبيض":"#f8f9fa","بني":"#a0522d","سماوي":"#22b8cf"
+};
+function namedColor(label){
+  var key=String(label==null?"":label).trim().replace(/^ال/,"");
+  return COLOR_NAMES[key]||null;
+}
 function vizHTML(viz,subject){
   if(!viz)return "";
   if(viz.type==="table"){
@@ -811,15 +841,17 @@ function vizHTML(viz,subject){
     var h2="<div class='viz'><div class='bars'>";
     viz.data.forEach(function(d){
       var ht=Math.round(28+ (d[1]/max)*112);
-      h2+="<div class='bar-col'><div class='bar' style='height:"+ht+"px'>"+numFor(subject,d[1])+"</div><span>"+textFor(subject,d[0])+"</span></div>";
+      var bc=namedColor(d[0]);
+      h2+="<div class='bar-col'><div class='bar' style='height:"+ht+"px"+(bc?";background:"+bc:"")+"'>"+numFor(subject,d[1])+"</div><span>"+textFor(subject,d[0])+"</span></div>";
     });
     return h2+"</div></div>";
   }
   if(viz.type==="dots"){
     var h3="<div class='viz'><div class='dots'>";
     viz.data.forEach(function(d){
+      var dc=namedColor(d[0]);
       h3+="<div class='dot-col'><div class='dot-stack'>";
-      for(var i=0;i<d[1];i++)h3+="<div class='dot'></div>";
+      for(var i=0;i<d[1];i++)h3+="<div class='dot'"+(dc?" style='background:"+dc+"'":"")+"></div>";
       h3+="</div><span>"+textFor(subject,d[0])+"</span></div>";
     });
     return h3+"</div></div>";
@@ -847,6 +879,35 @@ function vizHTML(viz,subject){
     });
     s+="<text x='"+padL+"' y='13' font-size='12' font-weight='bold' fill='var(--muted)'>"+textFor(subject,viz.ylabel||"")+"</text>";
     return s+"</svg></div>";
+  }
+  if(viz.type==="wheel"){
+    /* قرص دوّار: viz.parts = [["أخضر",3],["أزرق",2],["أحمر",1]]
+       لون كل قطاع ومربّع اسمه في المفتاح يأتيان من COLOR_NAMES نفسها،
+       وبترتيب القطاعات نفسه، فيطابق اللونُ الاسمَ دائماً */
+    var total=viz.parts.reduce(function(a,p){return a+p[1];},0)||1;
+    var cx=110,cy=110,r=100,ang=-Math.PI/2;
+    var w="<div class='viz'><svg viewBox='0 0 220 220' width='220' height='220' role='img' aria-label='قرص دوّار'>";
+    viz.parts.forEach(function(p){
+      var sweep=p[1]/total*Math.PI*2, a2=ang+sweep;
+      var col=namedColor(p[0])||"#868e96";
+      if(p[1]>=total){
+        w+="<circle cx='"+cx+"' cy='"+cy+"' r='"+r+"' fill='"+col+"' stroke='#fff' stroke-width='3'/>";
+      }else{
+        var x1=cx+r*Math.cos(ang), y1=cy+r*Math.sin(ang);
+        var x2=cx+r*Math.cos(a2),  y2=cy+r*Math.sin(a2);
+        w+="<path d='M"+cx+" "+cy+" L"+x1.toFixed(2)+" "+y1.toFixed(2)+
+           " A"+r+" "+r+" 0 "+(sweep>Math.PI?1:0)+" 1 "+x2.toFixed(2)+" "+y2.toFixed(2)+
+           " Z' fill='"+col+"' stroke='#fff' stroke-width='3'/>";
+      }
+      ang=a2;
+    });
+    w+="<circle cx='"+cx+"' cy='"+cy+"' r='9' fill='#fff' stroke='var(--line)' stroke-width='2'/></svg>";
+    w+="<div class='legend' style='justify-content:center'>";
+    viz.parts.forEach(function(p){
+      var col=namedColor(p[0])||"#868e96";
+      w+="<span><i class='sw' style='background:"+col+"'></i>"+textFor(subject,p[0])+"</span>";
+    });
+    return w+"</div></div>";
   }
   return "";
 }

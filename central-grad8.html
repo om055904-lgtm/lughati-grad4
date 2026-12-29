@@ -264,6 +264,9 @@ details.rules li{margin:3px 0}
 .dot{width:17px;height:17px;border-radius:50%;background:var(--coral)}
 .dot-col span{font-size:.9rem;font-weight:800;color:var(--muted);border-top:2px solid var(--line);padding-top:4px;min-width:34px;text-align:center}
 .viz svg{display:block;margin:0 auto;max-width:100%}
+.pie-legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-weight:800;color:var(--ink)}
+.pie-legend span{display:inline-flex;align-items:center;gap:7px}
+.pie-legend i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid var(--line)}
 
 /* ---------- results ---------- */
 .result-topbar{display:flex;justify-content:flex-start;margin-top:18px}
@@ -1045,6 +1048,21 @@ function arabicDigitsHTML(html){
     }));
 }
 function fmtText(s,subject){
+  /* تطبيع صور العدد والمربع قبل التحليل: سؤال مكتوب أصلاً بالأرقام
+     العربية المشرقية (مثل «٤□ × ٢٥ = ١١٧٥») أو الفارسية، أو بفاصلة
+     عشرية عربية ٫ أو فاصلة آلاف ٬، أو بصورة أخرى للمربع (☐◻▢⬜)،
+     كان يفكك وحدة العدد فيبقى المربع وحده معزولاً وتنعكس خانات العدد
+     حوله فيظهر «□٤» بدل «٤□» — خصوصاً إذا كان المربع في آخر عدد من
+     رقمين. التطبيع يجعل العدد كله وحدة واحدة معزولة LTR أينما كان
+     المربع: أول العدد أو وسطه أو آخره، ثم تعود الأرقام عربية عند
+     العرض في الرياضيات، وفي غيرها إن كانت مكتوبة عربية أصلاً */
+  var hadArabicDigits=/[٠-٩۰-۹]/.test(s);
+  s=String(s)
+    .replace(/[☐◻▢⬜]/g,"□")
+    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
+    .replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);})
+    .replace(/([\d□])٬(?=[\d□])/g,"$1")
+    .replace(/([\d□])٫(?=[\d□])/g,"$1.");
   if(subject==="math")s=stripThousands(s);
   var holds=[];
   function hold(html){holds.push(html);return "\u0001"+(holds.length-1)+"\u0002";}
@@ -1263,7 +1281,18 @@ function fmtText(s,subject){
   var restored=out,guard=0;
   while(/\u0001\d+\u0002/.test(restored)&&guard++<10)
     restored=restored.replace(/\u0001(\d+)\u0002/g,function(_,i){return holds[+i];});
-  return subject==="math"?arabicDigitsHTML(restored):restored;
+  /* المربع □ محايد الاتجاه: إذا وقع وسط عدد (٦□٤٧) أو بعد الفاصلة
+     العشرية (٣٫□٥) أو بسطاً في عدد كسري، قلب خوارزم الاتجاهين العدد
+     كله حوله رغم عزله LTR فيظهر ٤٧□٦. إحاطته بعلامة LRM غير المرئية
+     تجعله حرفاً قوياً من اليسار فتبقى خانات العدد بترتيبها من اليسار
+     إلى اليمين أينما كان المربع: أول العدد أو وسطه أو آخره (٤□) */
+  function boxLRM(html){return html.replace(/□/g,"\u200e□\u200e");}
+  if(subject==="math")return boxLRM(arabicDigitsHTML(restored));
+  /* غير الرياضيات: الأرقام الغربية تبقى كما هي، وما كُتب عربياً أصلاً
+     يعود عربياً بفاصلته العشرية ٫ بعد أن عولج كوحدة عدد واحدة */
+  return boxLRM(hadArabicDigits
+    ?arDigits(restored).replace(/([٠-٩□])\.([٠-٩□])/g,"$1٫$2")
+    :restored);
 }
 var SUBJECT_INFO={
   math:{name:"الرياضيات",course:"رياضيات الصف الثاني المتوسط",unit:"الفصل",units:"الفصول",unitsCount:"الخمسة",bare:"فصل",hero:"بطل الرياضيات",examTitle:"المحاكي المركزي المتدرج",quickTitle:"تحدّي السرعة المتدرج"},
@@ -1349,6 +1378,28 @@ function beep(ok){
 }
 
 /* ================= رسم التمثيلات ================= */
+/* لون كل عنصر في الرسم يطابق اسم اللون في تسميته ومفتاحه: قطاع «أحمر»
+   أحمر فعلاً و«أزرق» أزرق و«أخضر» أخضر، لا لوناً من لوحة ثابتة بحسب
+   الترتيب فيظهر الأحمر سماوياً والأزرق أصفر والأخضر أحمر كما في صورة
+   القرص. الاسم في التسمية يغلب أي لون محفوظ في البيانات، وما لا اسم
+   لون فيه يبقى بألوان الصفحة المعتادة */
+var COLOR_NAMES=[
+  ["كحلي","#1b3a6b"],["سماوي","#4dabf7"],["فيروزي","#0b7a7d"],
+  ["تركوازي","#12b5a5"],["زيتي","#6b8e23"],["عنابي","#800020"],
+  ["أحمر","#e03131"],["حمراء","#e03131"],["أزرق","#1971c2"],
+  ["زرقاء","#1971c2"],["أخضر","#1a9e6b"],["خضراء","#1a9e6b"],
+  ["أصفر","#f5c518"],["صفراء","#f5c518"],["برتقالي","#f76707"],
+  ["بنفسجي","#7048e8"],["وردي","#e85d8a"],["أسود","#212529"],
+  ["سوداء","#212529"],["أبيض","#ffffff"],["بيضاء","#ffffff"],
+  ["بني","#8d5a2b"],["رمادي","#868e96"],["ذهبي","#d4a017"],
+  ["فضي","#adb5bd"]
+];
+function colorOfLabel(label){
+  var t=String(label||"");
+  for(var i=0;i<COLOR_NAMES.length;i++)
+    if(t.indexOf(COLOR_NAMES[i][0])>=0)return COLOR_NAMES[i][1];
+  return null;
+}
 function vizHTML(viz,subject){
   if(!viz)return "";
   if(viz.type==="table"){
@@ -1363,18 +1414,56 @@ function vizHTML(viz,subject){
     var h2="<div class='viz'><div class='bars'>";
     viz.data.forEach(function(d){
       var ht=Math.round(28+ (d[1]/max)*112);
-      h2+="<div class='bar-col'><div class='bar' style='height:"+ht+"px'>"+dispNum(subject,d[1])+"</div><span>"+dispText(subject,d[0])+"</span></div>";
+      var col=colorOfLabel(d[0]);
+      var style="height:"+ht+"px"+(col?";background:"+col:"")+
+        (col&&["#f5c518","#ffffff","#d4a017","#adb5bd","#4dabf7"].indexOf(col)>=0?";color:#12303c":"");
+      h2+="<div class='bar-col'><div class='bar' style='"+style+"'>"+dispNum(subject,d[1])+"</div><span>"+dispText(subject,d[0])+"</span></div>";
     });
     return h2+"</div></div>";
   }
   if(viz.type==="dots"){
     var h3="<div class='viz'><div class='dots'>";
     viz.data.forEach(function(d){
+      var col=colorOfLabel(d[0]);
       h3+="<div class='dot-col'><div class='dot-stack'>";
-      for(var i=0;i<d[1];i++)h3+="<div class='dot'></div>";
+      for(var i=0;i<d[1];i++)h3+="<div class='dot'"+(col?" style='background:"+col+"'":"")+"></div>";
       h3+="</div><span>"+dispText(subject,d[0])+"</span></div>";
     });
     return h3+"</div></div>";
+  }
+  if(viz.type==="pie"||viz.type==="spinner"||viz.type==="wheel"){
+    /* قرص المؤشر/الدائرة: كل قطاع بلون اسمه في المفتاح (أحمر/أزرق/أخضر
+       في صورة المستخدم)، ومربّع المفتاح بنفس لون قطاعه تماماً */
+    var raw=viz.data||viz.parts||viz.slices||[];
+    var parts=raw.map(function(d){
+      if(Array.isArray(d))return{label:d[0],value:+d[1]||0,color:d[2]};
+      return{label:d.label||d.name||"",value:+(d.value!=null?d.value:(d.frac!=null?d.frac:d.share))||0,color:d.color};
+    }).filter(function(p){return p.value>0;});
+    var total=parts.reduce(function(a,p){return a+p.value;},0);
+    if(!parts.length||!total)return "";
+    var palette=["#0b7a7d","#ffb703","#ff6b4a","#6c5ce7","#1a9e6b","#e85d8a"];
+    var cx=110,cy=110,r=100,ang=-Math.PI/2;
+    var svg="<div class='viz'><svg viewBox='0 0 220 220' width='260' height='260' role='img' aria-label='قرص دائري'>";
+    parts.forEach(function(p,i){
+      var col=colorOfLabel(p.label)||p.color||palette[i%palette.length];
+      p._col=col;
+      var sweep=p.value/total*Math.PI*2;
+      if(parts.length===1){
+        svg+="<circle cx='"+cx+"' cy='"+cy+"' r='"+r+"' fill='"+col+"' stroke='#fff' stroke-width='2'/>";
+      }else{
+        var x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang);
+        var x2=cx+r*Math.cos(ang+sweep),y2=cy+r*Math.sin(ang+sweep);
+        svg+="<path d='M"+cx+","+cy+" L"+x1.toFixed(2)+","+y1.toFixed(2)+
+          " A"+r+","+r+" 0 "+(sweep>Math.PI?1:0)+" 1 "+x2.toFixed(2)+","+y2.toFixed(2)+
+          " Z' fill='"+col+"' stroke='#fff' stroke-width='2'/>";
+      }
+      ang+=sweep;
+    });
+    svg+="<circle cx='"+cx+"' cy='"+cy+"' r='10' fill='#fff' stroke='var(--line)' stroke-width='2'/></svg>";
+    svg+="<div class='pie-legend'>"+parts.map(function(p){
+      return "<span><i style='background:"+p._col+"'></i>"+dispText(subject,p.label)+"</span>";
+    }).join("")+"</div></div>";
+    return svg;
   }
   if(viz.type==="line"){
     var W=460,H=210,padL=44,padR=18,padT=18,padB=38;
@@ -1391,9 +1480,10 @@ function vizHTML(viz,subject){
     }
     s+="<line x1='"+padL+"' y1='"+padT+"' x2='"+padL+"' y2='"+(H-padB)+"' stroke='var(--muted)' stroke-width='2'/>";
     s+="<line x1='"+padL+"' y1='"+(H-padB)+"' x2='"+(W-padR)+"' y2='"+(H-padB)+"' stroke='var(--muted)' stroke-width='2'/>";
-    s+="<polyline points='"+pts+"' fill='none' stroke='#0b7a7d' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/>";
+    var lineCol=colorOfLabel(viz.ylabel||viz.label||"");
+    s+="<polyline points='"+pts+"' fill='none' stroke='"+(lineCol||"#0b7a7d")+"' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/>";
     viz.points.forEach(function(v,i){
-      s+="<circle cx='"+X(i)+"' cy='"+Y(v)+"' r='5.5' fill='#ff6b4a' stroke='#fff' stroke-width='2'/>";
+      s+="<circle cx='"+X(i)+"' cy='"+Y(v)+"' r='5.5' fill='"+(lineCol||"#ff6b4a")+"' stroke='#fff' stroke-width='2'/>";
       s+="<text x='"+X(i)+"' y='"+(Y(v)-12)+"' text-anchor='middle' font-size='13' font-weight='bold' fill='var(--ink)'>"+dispNum(subject,v)+"</text>";
       s+="<text x='"+X(i)+"' y='"+(H-padB+22)+"' text-anchor='middle' font-size='12' fill='var(--muted)'>الأسبوع "+dispText(subject,viz.labels[i])+"</text>";
     });

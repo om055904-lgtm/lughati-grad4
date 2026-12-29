@@ -39,6 +39,12 @@ input{font-family:inherit;min-height:44px}
 .hidden{display:none!important}
 .m{font-weight:800;unicode-bidi:isolate;white-space:nowrap}
 .seq{unicode-bidi:isolate}
+/* العدد الذي فيه مربع رقم مفقود: منازله من اليسار لليمين قسراً،
+   لأن المربع محايد الاتجاه والأرقام العربية المشرقية تنعكس حوله
+   بالعزل العادي فيُقرأ ٦□٤٧ على صورة ٤٧□٦، ويختلف موضع المربع
+   في الطرف بين المتصفحات. isolate-override يثبّت ترتيب المنازل
+   كما كُتب في كل المواضع: أول العدد ووسطه وآخره، صحيحاً وعشرياً. */
+.boxnum{direction:ltr;unicode-bidi:isolate-override;white-space:nowrap;font-weight:800}
 .expr{font-weight:800}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em;line-height:1.15;font-weight:800}
 .frac>span:first-child{border-bottom:2px solid currentColor;padding:0 .35em}
@@ -2294,7 +2300,11 @@ function fmtText(s){
       var mixed=p.match(/^(\d+)(<span class='frac'>[\s\S]*<\/span>)$/);
       /* العدد الصحيح يسار الكسر: الكسر أولاً في ترتيب RTL فيظهر يميناً، والصحيح بعده يساراً */
       if(mixed)return "<span class='seq' dir='rtl'>"+mixed[2]+"<bdi dir='ltr'>"+mixed[1]+"</bdi></span>";
+      var wrapped=p.match(/^<span class='m'(?: dir='ltr')?>([\d٠-٩.٫□]+)<\/span>$/);
+      if(wrapped&&wrapped[1].indexOf("□")>=0)
+        return "<span class='boxnum' dir='ltr'>"+wrapped[1]+"</span>";
       if(p.indexOf("<span")===0)return p;
+      if(p.indexOf("□")>=0)return "<span class='boxnum' dir='ltr'>"+p+"</span>";
       return bold?"<span class='m' dir='ltr'>"+p+"</span>":"<bdi dir='ltr'>"+p+"</bdi>";
     }).join(" ، ")+"</span>";
   }
@@ -2303,11 +2313,17 @@ function fmtText(s){
     return hold(seqHTML(inner.split("،"),true));
   });
   /* عبارات معزولة أصلاً في نص السؤال (كالمربع بجوار العدد الصغير) تبقى كما هي */
-  out=out.replace(/<span class='seq' dir='rtl'>[\s\S]*?<\/span>/g,function(m){return hold(m);});
+  out=out.replace(/<span class='seq' dir='rtl'>[\s\S]*?<\/span>/g,function(m){
+    return hold(m.replace(/<bdi(?: dir='ltr')?>([^<]*□[^<]*)<\/bdi>/g,function(mm,inner){
+      return /[0-9٠-٩]/.test(inner)?"<span class='boxnum' dir='ltr'>"+inner+"</span>":mm;
+    }));
+  });
   /* فكّ span.m حول العبارات المركبة حتى تُعاد كتابتها رمزاً رمزاً أدناه؛
      العدد أو المتغير المفرد يبقى معزولاً كما هو */
   out=out.replace(/<span class='m'(?: dir='ltr')?>([^<]*(?:<span class='frac'><span>[^<]*<\/span><span>[^<]*<\/span><\/span>[^<]*)*)<\/span>/g,function(m,inner){
     if(inner.indexOf("،")>=0)return m;
+    if(/^[\d٠-٩.٫□]+$/.test(inner)&&inner.indexOf("□")>=0)
+      return "<span class='boxnum' dir='ltr'>"+inner+"</span>";
     return /[+\-−×÷=\/≈≤≥()⁰¹²³⁴⁵⁶⁷⁸⁹]|\d[سصنتل]/.test(inner)?inner:m;
   });
   /* العبارات الرياضية المركبة (خصائص العمليات، الأقواس، التساوي،
@@ -2318,12 +2334,13 @@ function fmtText(s){
      قبل مقامه. العدد العشري وحده معزول حتى لا تنعكس منازله داخلياً.
      بدون هذا العزل تتشوّش العبارة عند تحويل الأرقام إلى العربية
      المشرقية: يتبدّل الطرفان وتتفكك الأقواس. */
-  /* العدد الذي فيه مربع رقم مفقود (٦□٨ أو □٥ أو ٣٫□٥) رمز واحد
-     لا ينفصل: المربع حرف محايد الاتجاه، فلو انفصلت الأرقام حوله
-     لانعكس ترتيب منازل العدد عند العرض وقُرئ ٨□٦ بدل ٦□٨. */
+  /* العدد الذي فيه مربع رقم مفقود (٦□٨ أو □٥ أو ٤□ أو ٣٫□٥) رمز
+     واحد لا ينفصل، ويُعرض بـ boxnum قسري الاتجاه من اليسار:
+     المربع حرف محايد والأرقام العربية المشرقية تنعكس حوله بالعزل
+     العادي، فيُقرأ ٦□٤٧ على صورة ٤٧□٦. */
   var tokenRe=new RegExp(
     "<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
-    "|(?:\\d*□+\\d*(?:\\.\\d*)?|\\d+\\.\\d*□+\\d*)"+
+    "|(?:[\\d٠-٩]*□+[\\d٠-٩]*(?:[.٫][\\d٠-٩]+)?|[\\d٠-٩]+[.٫][\\d٠-٩]*□+[\\d٠-٩]*)"+
     "|\\d+(?:\\.\\d+)?[سصنتل]?[٪%]?|[سصنتل]|…+|\\.{4,}"+
     "|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|&lt;|&gt;|[()+\\-−×÷/=≈≤≥]","g");
   function isArabicLetter(ch){return !!ch&&/[\u0621-\u064A]/.test(ch);}
@@ -2336,8 +2353,10 @@ function fmtText(s){
   }
   function operandHTML(t){
     if(t.indexOf("<span")===0)return t;
-    /* منازل العدد ذي المربع تُقرأ من اليسار كأي عدد: ٦□٨ */
-    if(t.indexOf("□")>=0)return "<bdi dir='ltr'>"+t+"</bdi>";
+    /* منازل العدد ذي المربع من اليسار كأي عدد، قسراً بـ boxnum:
+       بالعزل العادي ينعكس ما حول المربع في الوسط (٦□٤٧ ← ٤٧□٦)
+       ويضطرب المربع في آخر عدد من رقمين (٤□) بين المتصفحات */
+    if(t.indexOf("□")>=0)return "<span class='boxnum' dir='ltr'>"+t+"</span>";
     var m=t.match(/^(\d+(?:\.\d+)?)([سصنتل])?([٪%])?$/);
     if(m)return "<bdi dir='ltr'>"+m[1]+"</bdi>"+(m[2]?"<bdi>"+m[2]+"</bdi>":"")+(m[3]||"");
     return "<bdi>"+t+"</bdi>";
@@ -2442,15 +2461,22 @@ function fmtText(s){
   var item="(?:\\d+<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
            "|<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
            "|<span class='m' dir='ltr'>[^<]*</span>"+
-           "|(?:\\d*□+\\d*(?:\\.\\d*)?|\\d+\\.\\d*□+\\d*)|\\d+(?:\\.\\d+)?)";
+           "|(?:[\\d٠-٩]*□+[\\d٠-٩]*(?:[.٫][\\d٠-٩]+)?|[\\d٠-٩]+[.٫][\\d٠-٩]*□+[\\d٠-٩]*)|\\d+(?:\\.\\d+)?)";
   var seq=new RegExp(item+"(?:\\s*،\\s*"+item+")+(?:\\s*،\\s*…)?","g");
   out=out.replace(seq,function(m){return seqHTML(m.split("،"),false);});
   /* احتياط: مقارنة أو مساواة بسيطة بين طرفين معزولين أصلاً في span.m */
   var operand="(?:<span class='frac'><span>[^<]*</span><span>[^<]*</span></span>"+
               "|<span class='m' dir='ltr'>[\\d.]+</span>"+
-              "|(?:\\d*□+\\d*(?:\\.\\d*)?|\\d+\\.\\d*□+\\d*)|\\d+(?:\\.\\d+)?(?:/\\d+)?٪?)";
+              "|(?:[\\d٠-٩]*□+[\\d٠-٩]*(?:[.٫][\\d٠-٩]+)?|[\\d٠-٩]+[.٫][\\d٠-٩]*□+[\\d٠-٩]*)|\\d+(?:\\.\\d+)?(?:/\\d+)?٪?)";
   var cmp=new RegExp("(^|[^ \\d.+\\-−×÷*/=<>()≈≤≥]\\s*)("+operand+")\\s*(=|≈|≤|≥|&lt;|&gt;)\\s*("+operand+")(?!\\s*[\\d+\\-−×÷*/=<>()≈≤≥])","g");
-  function isolate(p){return p.indexOf("<span")===0?p:"<bdi dir='ltr'>"+p+"</bdi>";}
+  function isolate(p){
+    var wrapped=p.match(/^<span class='m'(?: dir='ltr')?>([\d٠-٩.٫□]+)<\/span>$/);
+    if(wrapped&&wrapped[1].indexOf("□")>=0)
+      return "<span class='boxnum' dir='ltr'>"+wrapped[1]+"</span>";
+    if(p.indexOf("<span")===0)return p;
+    if(p.indexOf("□")>=0)return "<span class='boxnum' dir='ltr'>"+p+"</span>";
+    return "<bdi dir='ltr'>"+p+"</bdi>";
+  }
   out=out.replace(cmp,function(_,pre,left,sym,right){
     return pre+"<span class='seq' dir='rtl'>"+isolate(left)+" "+sym+" "+isolate(right)+"</span>";
   });
@@ -2528,6 +2554,32 @@ function beep(ok){
 }
 
 /* ================= رسم التمثيلات ================= */
+/* لون كل اسم لون: أي قطاع أو عمود أو مربع مفتاح يحمل اسم لون
+   يُرسم بلونه الحقيقي نفسه، فلا يظهر «أحمر» بلون آخر في الرسم أو المفتاح */
+var COLOR_BY_NAME={
+  "أحمر":"#e63946","حمراء":"#e63946",
+  "أزرق":"#1d6fd1","زرقاء":"#1d6fd1",
+  "أخضر":"#1a9e6b","خضراء":"#1a9e6b",
+  "أصفر":"#f4c400","صفراء":"#f4c400",
+  "برتقالي":"#f07d1a","برتقالية":"#f07d1a",
+  "بنفسجي":"#7b5cd6","بنفسجية":"#7b5cd6",
+  "وردي":"#e85d8a","وردية":"#e85d8a","زهري":"#e85d8a","زهرية":"#e85d8a",
+  "أسود":"#222222","سوداء":"#222222",
+  "أبيض":"#ffffff","بيضاء":"#ffffff",
+  "رمادي":"#8a97a3","رمادية":"#8a97a3",
+  "بني":"#8b5a2b","بنية":"#8b5a2b",
+  "سماوي":"#38b6d3","سماوية":"#38b6d3",
+  "كحلي":"#1e3a5f","كحلية":"#1e3a5f",
+  "فيروزي":"#12a5a0","فيروزية":"#12a5a0",
+  "ذهبي":"#c9a13b","ذهبية":"#c9a13b",
+  "فضي":"#b8c2cc","فضية":"#b8c2cc"
+};
+function namedColor(label){
+  var t=String(label==null?"":label).trim();
+  if(COLOR_BY_NAME[t])return COLOR_BY_NAME[t];
+  if(t.indexOf("ال")===0&&COLOR_BY_NAME[t.slice(2)])return COLOR_BY_NAME[t.slice(2)];
+  return null;
+}
 function vizHTML(viz,subject){
   if(!viz)return "";
   if(viz.type==="table"){
@@ -2542,15 +2594,18 @@ function vizHTML(viz,subject){
     var h2="<div class='viz'><div class='bars'>";
     viz.data.forEach(function(d){
       var ht=Math.round(28+ (d[1]/max)*112);
-      h2+="<div class='bar-col'><div class='bar' style='height:"+ht+"px'>"+numSubject(subject,d[1])+"</div><span>"+fmtSubject(String(d[0]),subject)+"</span></div>";
+      var nc=namedColor(d[0]);
+      var barStyle="height:"+ht+"px"+(nc?";background:"+nc+";color:"+(nc==="#f4c400"||nc==="#ffffff"||nc==="#b8c2cc"||nc==="#c9a13b"?"#12303c":"#fff"):"");
+      h2+="<div class='bar-col'><div class='bar' style='"+barStyle+"'>"+numSubject(subject,d[1])+"</div><span>"+fmtSubject(String(d[0]),subject)+"</span></div>";
     });
     return h2+"</div></div>";
   }
   if(viz.type==="dots"){
     var h3="<div class='viz'><div class='dots'>";
     viz.data.forEach(function(d){
+      var nc=namedColor(d[0]);
       h3+="<div class='dot-col'><div class='dot-stack'>";
-      for(var i=0;i<d[1];i++)h3+="<div class='dot'></div>";
+      for(var i=0;i<d[1];i++)h3+="<div class='dot'"+(nc?" style='background:"+nc+(nc==="#ffffff"?";border:1px solid #94a3b8":"")+"'":"")+"></div>";
       h3+="</div><span>"+numSubject(subject,d[0])+"</span></div>";
     });
     return h3+"</div></div>";
@@ -2578,6 +2633,30 @@ function vizHTML(viz,subject){
     });
     s+="<text x='"+padL+"' y='13' font-size='12' font-weight='bold' fill='var(--muted)'>"+(viz.ylabel||"")+"</text>";
     return s+"</svg></div>";
+  }
+  if(viz.type==="pie"||viz.type==="spinner"){
+    var palette=["#0b7a7d","#ffb703","#ff6b4a","#6c5ce7","#1a9e6b","#e85d8a"];
+    var total=viz.data.reduce(function(sum,d){return sum+d[1];},0);
+    var cx=110,cy=110,r=92,start=-Math.PI/2,paths="";
+    viz.data.forEach(function(d,i){
+      /* القطاع بلون اسمه إن كان اسم لون، وإلا من لوحة الألوان العامة */
+      var fill=namedColor(d[0])||palette[i%palette.length];
+      var frac=d[1]/total, end=start+frac*Math.PI*2;
+      var x1=cx+r*Math.cos(start),y1=cy+r*Math.sin(start);
+      var x2=cx+r*Math.cos(end),y2=cy+r*Math.sin(end);
+      var large=frac>.5?1:0;
+      var stroke=fill==="#ffffff"?"#94a3b8":"#fff";
+      if(frac>=.999){paths+="<circle cx='"+cx+"' cy='"+cy+"' r='"+r+"' fill='"+fill+"' stroke='"+stroke+"' stroke-width='3'/>";}
+      else{paths+="<path d='M"+cx+" "+cy+" L"+x1.toFixed(1)+" "+y1.toFixed(1)+" A"+r+" "+r+" 0 "+large+" 1 "+x2.toFixed(1)+" "+y2.toFixed(1)+" Z' fill='"+fill+"' stroke='"+stroke+"' stroke-width='3'/>";}
+      start=end;
+    });
+    var legend=viz.data.map(function(d,i){
+      /* مربع المفتاح بنفس لون القطاع واسمه تماماً */
+      var fill=namedColor(d[0])||palette[i%palette.length];
+      return "<span style='display:inline-flex;align-items:center;gap:6px;margin:3px 8px;font-weight:800'><i style='width:16px;height:16px;border-radius:4px;background:"+fill+";border:1px solid rgba(0,0,0,.18);display:inline-block'></i>"+fmtSubject(String(d[0]),subject)+"</span>";
+    }).join("");
+    var pointer=viz.type==="spinner"?"<path d='M110 2 L98 28 L122 28 Z' fill='#12303c'/><circle cx='110' cy='110' r='10' fill='#fff' stroke='#12303c' stroke-width='3'/>":"";
+    return "<div class='viz'><svg viewBox='0 0 220 220' width='220' height='220' role='img' aria-label='"+(viz.type==="spinner"?"قرص دوار":"تمثيل بالقطاعات الدائرية")+"'>"+paths+pointer+"</svg><div style='text-align:center'>"+legend+"</div></div>";
   }
   return "";
 }
