@@ -395,6 +395,23 @@ details.rules li{margin:3px 0}
 .model-opt b{display:block;text-align:center;font-size:1.08rem;font-family:"Baloo Bhaijaan 2","Almarai",sans-serif}
 .model-opt span{display:block;color:var(--muted);font-size:.92rem;line-height:1.7}
 .model-opt .dist{font-weight:700;color:var(--teal-d)}
+/* النماذج الأربعة معروضة مباشرة عند كل نقطة دخول، لا خلف زر بدء واحد */
+.model-list.inline{margin:12px 0 0}
+.mode .model-list.inline{margin-top:0}
+.model-list.inline .model-opt{padding:11px 14px;transition:border-color .15s,background .15s}
+.model-list.inline .model-opt b{text-align:start;font-size:1rem;line-height:1.55}
+.model-list.inline .model-opt:hover{background:var(--green-bg)}
+.model-list[data-model-list="lughati"] .model-opt:hover,.model-list[data-model-list="lughati"] .model-opt:focus-visible{border-color:#b03a7a;background:#fbe4ef}
+.model-list[data-model-list="science"] .model-opt:hover,.model-list[data-model-list="science"] .model-opt:focus-visible{border-color:#15803d;background:#dcfce7}
+@media (prefers-color-scheme:dark){
+  .model-list[data-model-list="lughati"] .model-opt:hover{background:#3d1a2c}
+  .model-list[data-model-list="science"] .model-opt:hover{background:#123b2c}
+}
+.result-models{margin-top:18px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.result-models h3{margin:0;font-size:1.15rem}
+.result-models .model-list{grid-template-columns:1fr 1fr;margin:12px 0 0}
+@media (max-width:640px){.result-models .model-list{grid-template-columns:1fr}}
 .toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:var(--navy);color:#fff;
   border-radius:999px;padding:10px 24px;font-weight:800;z-index:70;box-shadow:var(--shadow)}
@@ -463,14 +480,14 @@ details.rules li{margin:3px 0}
           <h1>تحدي الاختبارات المركزية — الصف الرابع</h1>
         </div>
         <div class="hero-card">
-          <h2>ابدأ المحاكي المركزي</h2>
+          <h2>اختر نموذج محاكي الرياضيات المركزي</h2>
           <span class="class-label" id="classLabel">اختر فصلك (تظهر معلمتك في الشهادة)</span>
           <div class="class-switch" role="group" aria-labelledby="classLabel">
             <button type="button" data-class-option="boys-a" aria-pressed="true">رابع بنين (أ)<small>العنود الشمري</small></button>
             <button type="button" data-class-option="boys-b" aria-pressed="false">رابع بنين (ب)<small>هيفاء الشمري</small></button>
             <button type="button" data-class-option="girls" aria-pressed="false">رابع بنات<small>ريم الشمري</small></button>
           </div>
-          <button class="btn btn-coral" id="startExamBtn">ابدأ المحاكي الآن</button>
+          <div class="model-list inline" data-model-list="math" role="group" aria-label="نماذج محاكي الرياضيات المركزي الأربعة"></div>
           <button class="btn btn-ghost" id="previewCertBtn">معاينة الشهادة 🏆</button>
           <button class="btn btn-ghost" id="goTrainBtn">أو تدرّب على فصل أولاً</button>
           <a class="btn btn-ghost" href="#lughatiGame">لعبة لغتي الجميلة 📚</a>
@@ -488,9 +505,9 @@ details.rules li{margin:3px 0}
         <div class="ic" style="background:#ffe9e2;color:#d94f2b">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
         </div>
-        <h3>المحاكي المركزي</h3>
+        <h3>محاكي الرياضيات المركزي</h3>
                 <div class="meta"><span class="pill">٣٠ سؤالاً</span><span class="pill">٤٥ دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
-        <button class="btn btn-teal mode-exam">ابدأ المحاكي</button>
+        <div class="model-list inline" data-model-list="math" role="group" aria-label="نماذج محاكي الرياضيات المركزي الأربعة"></div>
       </article>
       <article class="mode">
         <div class="ic" style="background:#fff3d6;color:#9a6a00">
@@ -524,7 +541,7 @@ details.rules li{margin:3px 0}
         </div>
         <h3>محاكي لغتي المركزي</h3>
                 <div class="meta"><span class="pill">30 سؤالاً</span><span class="pill">45 دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
-        <button class="btn btn-lughati" id="startLughatiExamBtn">ابدأ محاكي لغتي</button>
+        <div class="model-list inline" data-model-list="lughati" role="group" aria-label="نماذج محاكي لغتي المركزي الأربعة"></div>
       </article>
       <article class="mode">
         <div class="ic" style="background:#fff3d6;color:#9a6a00">
@@ -557,7 +574,7 @@ details.rules li{margin:3px 0}
         </div>
         <h3>محاكي العلوم المركزي</h3>
                 <div class="meta"><span class="pill">30 سؤالاً</span><span class="pill">45 دقيقة</span><span class="pill">يبدأ بالسهل</span></div>
-        <button class="btn btn-science" id="startScienceExamBtn">ابدأ محاكي العلوم</button>
+        <div class="model-list inline" data-model-list="science" role="group" aria-label="نماذج محاكي العلوم المركزي الأربعة"></div>
       </article>
       <article class="mode">
         <div class="ic" style="background:#fff3d6;color:#9a6a00">
@@ -2597,28 +2614,43 @@ function drawExamPicked(subject,model){
   });
   return best;
 }
+/* أزرار النماذج الأربعة بأسمائها، تُبنى من EXAM_MODELS نفسه
+   فلا يختلف الاسم المعروض عن اسم النموذج على الشهادة */
+function modelButtonsHTML(subject){
+  return EXAM_MODELS[subject].map(function(m,i){
+    return "<button type='button' class='model-opt' data-exam-model='"+i+"'><b>"+numFor(subject,i+1)+". "+m.name+"</b></button>";
+  }).join("");
+}
+function bindModelButtons(root,subject,beforeStart){
+  root.querySelectorAll("[data-exam-model]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(beforeStart)beforeStart();
+      startExam(subject,!!beforeStart,Number(b.getAttribute("data-exam-model")));
+    });
+  });
+}
+function renderExamModelLists(){
+  document.querySelectorAll("[data-model-list]").forEach(function(el){
+    var subject=el.getAttribute("data-model-list");
+    el.innerHTML=modelButtonsHTML(subject);
+    bindModelButtons(el,subject,null);
+  });
+}
 function openModelPicker(subject){
   var subjName=subject==="lughati"?"لغتي الجميلة":(subject==="science"?"العلوم":"الرياضيات");
   var root=$("modalRoot");
   root.innerHTML="<div class='modal-bg'><div class='modal wide' role='dialog' aria-modal='true' aria-label='اختر نموذج المحاكي'>"+
     "<h3>اختر نموذج محاكي "+subjName+" المركزي</h3>"+
     "<div class='model-list'>"+
-    EXAM_MODELS[subject].map(function(m,i){
-      return "<button type='button' class='model-opt' data-model='"+i+"'><b>"+numFor(subject,i+1)+". "+m.name+"</b></button>";
-    }).join("")+
+    modelButtonsHTML(subject)+
     "</div><div class='row'><button class='btn btn-soft' id='closePickerBtn'>إلغاء</button></div>"+
     "</div></div>";
-  root.querySelectorAll("[data-model]").forEach(function(b){
-    b.addEventListener("click",function(){
-      closeModal();
-      startExam(subject,true,Number(b.getAttribute("data-model")));
-    });
-  });
+  bindModelButtons(root,subject,closeModal);
   $("closePickerBtn").addEventListener("click",closeModal);
   root.querySelector(".modal-bg").addEventListener("click",function(e){
     if(e.target===this)closeModal();
   });
-  var first=root.querySelector("[data-model]");
+  var first=root.querySelector("[data-exam-model]");
   if(first)first.focus({preventScroll:true});
 }
 function startExam(subject,confirmed,modelIdx){
@@ -3076,9 +3108,13 @@ function finishQuiz(timeUp){
     certHTML({name:name,right:right,total:total,pct:pct,
       kind:S.mode==="exam"?"final":(S.mode==="quick"?"quick":"chapter"),
       chapter:S.chapter,dateStr:today,classId:selectedClassId,subject:S.subject,modelName:S.mode==="exam"?S.modelName:null})+
+    (S.mode==="exam"
+      ? "<div class='result-models'><h3>جرّب نموذجاً آخر</h3>"+
+        "<div class='model-list' data-result-models role='group' aria-label='نماذج المحاكي الأربعة'>"+
+        modelButtonsHTML(S.subject)+"</div></div>"
+      : "")+
     "<div class='review-tools'>"+
       "<button class='btn btn-teal' id='againBtn'>"+(S.mode==="exam"?"إعادة بأسئلة جديدة":"محاولة جديدة بأسئلة مختلفة")+"</button>"+
-      (S.mode==="exam"?"<button class='btn btn-amber' id='otherModelBtn'>جرّب نموذجاً آخر من نماذج المحاكي الأربعة</button>":"")+
       "<button class='btn btn-soft' id='copyBtn'>نسخ النتيجة</button>"+
       "<button class='btn btn-soft' id='homeBtn'>"+HOME_SVG+"الصفحة الرئيسية</button>"+
     "</div>"+
@@ -3093,8 +3129,8 @@ function finishQuiz(timeUp){
   renderReview(false);
   if(pct>=70)confetti();
 
-  var otherModelBtn=$("otherModelBtn");
-  if(otherModelBtn)otherModelBtn.addEventListener("click",function(){openModelPicker(S.subject);});
+  var resultModels=document.querySelector("[data-result-models]");
+  if(resultModels)bindModelButtons(resultModels,S.subject,function(){});
   $("againBtn").addEventListener("click",function(){
     if(S.mode==="exam")startExam(S.subject,true,S.modelIdx);
     else if(S.mode==="quick")startQuick(S.subject);
@@ -3192,18 +3228,14 @@ function confetti(){
 
 /* ================= الربط والبدء ================= */
 $("studentName").addEventListener("input",refreshNameHint);
-$("startExamBtn").addEventListener("click",function(){startExam("math");});
 $("previewCertBtn").addEventListener("click",function(){openCertPreview("math");});
-$("startLughatiExamBtn").addEventListener("click",function(){startExam("lughati");});
 $("startLughatiQuickBtn").addEventListener("click",function(){startQuick("lughati");});
 $("previewLughatiCertBtn").addEventListener("click",function(){openCertPreview("lughati");});
-$("startScienceExamBtn").addEventListener("click",function(){startExam("science");});
 $("startScienceQuickBtn").addEventListener("click",function(){startQuick("science");});
 $("previewScienceCertBtn").addEventListener("click",function(){openCertPreview("science");});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&$("modalRoot").innerHTML)closeModal();
 });
-document.querySelectorAll(".mode-exam").forEach(function(b){b.addEventListener("click",function(){startExam("math");});});
 $("startQuickBtn").addEventListener("click",function(){startQuick("math");});
 function scrollToChapters(){
   $("chaptersHead").scrollIntoView({behavior:"smooth",block:"start"});
@@ -3217,6 +3249,7 @@ document.querySelectorAll("[data-class-option]").forEach(function(b){
   });
 });
 updateHomeClassButtons();
+renderExamModelLists();
 renderChapters();
 renderAxes();
 renderUnits();
