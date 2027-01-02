@@ -406,6 +406,15 @@ details.rules li{margin:3px 0}
 }
 .review-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
 .review-tools .btn{flex:1;min-width:140px}
+.send-result-box{background:var(--surface);border:2px solid var(--amber);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);margin-top:16px;text-align:center}
+.send-result-box label{display:block;font-weight:800;margin:0 0 8px}
+.send-result-box input{width:100%;border:2px solid var(--line);border-radius:12px;
+  padding:10px 14px;background:var(--surface2);color:var(--ink);font-weight:700;font-size:1.05rem}
+.send-result-box .btn-coral{margin-top:12px;font-size:1.12rem}
+.send-result-box .btn-coral:disabled{background:var(--green);box-shadow:none;cursor:default;opacity:1}
+.send-result-note{margin:10px 0 0;color:var(--muted);font-weight:700;min-height:1.2em}
+.send-result-note:empty{margin:0;min-height:0}
 /* أيقونة الرجوع للصفحة الرئيسية بعد انتهاء الاختبار: واضحة أعلى شاشة
    النتيجة وأسفل مراجعة الإجابات حتى يجدها الطالب أينما توقّف */
 .result-topbar{display:flex;justify-content:flex-start;margin-top:18px}
@@ -3633,6 +3642,63 @@ function openCertPreview(subject){
   });
   $("closePreviewBtn").focus({preventScroll:true});
 }
+/* إرسال النتيجة إلى نموذج تجميع النتائج: زر واضح في شاشة نتيجة كل
+   اختبار، يرسل مرة واحدة فقط ثم يُعطَّل. صفحة السادس بلا محدد فصل
+   (بنين/بنات) فيُرسل حقل الفصل «-». */
+var RESULT_FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScOkWpjvMfRNtW0siBJa2zJDsf13-rN_npZ9bg5AC7lOYSzGA/formResponse";
+function sendResultHTML(){
+  return "<div class='send-result-box'>"+
+    (studentNameValue()?""
+      :"<label for='sendNameInput'>اكتب اسمك أولاً لإرسال النتيجة</label>"+
+       "<input id='sendNameInput' type='text' placeholder='مثال: سارة محمد' autocomplete='name'>")+
+    "<button class='btn btn-coral' id='sendResultBtn'>إرسال النتيجة 📩</button>"+
+    "<p class='send-result-note' id='sendResultNote' aria-live='polite'></p>"+
+    "</div>";
+}
+function bindSendResult(data){
+  var btn=$("sendResultBtn");
+  if(!btn)return;
+  btn.addEventListener("click",function(){
+    if(btn.disabled)return;
+    var nameInput=$("sendNameInput");
+    var name=studentNameValue()||(nameInput?(nameInput.value||"").trim():"");
+    var note=$("sendResultNote");
+    if(!name){
+      if(note)note.textContent="اكتب اسمك أولاً، ثم اضغط «إرسال النتيجة».";
+      if(nameInput)nameInput.focus();
+      return;
+    }
+    if(nameInput){
+      $("studentName").value=name;
+      $("nameStatus").textContent="✓ سيظهر «"+name+"» في شهاداتك.";
+    }
+    btn.disabled=true;
+    btn.textContent="جارٍ إرسال النتيجة…";
+    var params=new URLSearchParams();
+    params.append("entry.1555533608",name);
+    params.append("entry.1756284273","السادس");
+    params.append("entry.1210066785","-");
+    params.append("entry.55723256",data.subject);
+    params.append("entry.1703689415",data.type);
+    params.append("entry.1103836097",data.model);
+    params.append("entry.676613140",String(data.right));
+    params.append("entry.1335740148",String(data.total));
+    params.append("entry.2031447191",String(data.pct));
+    fetch(RESULT_FORM_URL,{
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:params.toString()
+    }).then(function(){
+      btn.textContent="تم إرسال النتيجة ✓";
+      if(note)note.textContent="وصلت نتيجتك، أحسنت!";
+    }).catch(function(){
+      btn.disabled=false;
+      btn.textContent="إرسال النتيجة 📩";
+      if(note)note.textContent="تعذّر إرسال النتيجة، تحقّق من الاتصال وحاول مرة أخرى.";
+    });
+  });
+}
 function finishQuiz(timeUp){
   stopTimer();
   var total=S.qs.length;
@@ -3693,6 +3759,7 @@ function finishQuiz(timeUp){
       kind:S.mode==="exam"?"final":(S.mode==="quick"?"quick":"chapter"),
       chapter:S.chapter,subject:S.subject,dateStr:today,
       modelName:S.mode==="exam"?S.modelName:null})+
+    sendResultHTML()+
     "<div class='review-tools'>"+
       "<button class='btn btn-teal' id='againBtn'>"+(S.mode==="exam"?"محاولة جديدة في النموذج نفسه":"محاولة جديدة")+"</button>"+
       (S.mode==="exam"?"<button class='btn btn-soft' id='otherModelBtn'>اختيار نموذج آخر</button>":"")+
@@ -3712,6 +3779,14 @@ function finishQuiz(timeUp){
 
   showView("resultView");
   renderReview(false);
+  bindSendResult({
+    subject:subjectInfo(S.subject).name,
+    type:S.mode==="exam"?"محاكي":(S.mode==="quick"?"تحدي سرعة":"تدريب فصل"),
+    model:S.mode==="exam"?S.modelName
+      :(S.mode==="quick"?"تحدي السرعة"
+      :unitWord(S.subject)+" "+ordinalWord(S.subject,S.chapter)+": "+chapterOf(S.chapter,S.subject).title),
+    right:right,total:total,pct:pct
+  });
   if(pct>=70)confetti();
 
   $("againBtn").addEventListener("click",function(){
@@ -4121,6 +4196,7 @@ function finishRegion(){
     "</div>"+
     certHTML({name:name,right:right,total:total,pct:pct,kind:"region",
       subject:S.subject,dateStr:certDateStr(),modelName:S.paper.name})+
+    sendResultHTML()+
     "<div class='review-tools'>"+
       "<button class='btn btn-teal' id='againBtn'>إعادة الاختبار نفسه</button>"+
       "<button class='btn btn-soft' id='otherRegionBtn'>اختيار منطقة أخرى</button>"+
@@ -4139,6 +4215,12 @@ function finishRegion(){
     "</div>";
   showView("resultView");
   renderRegionReview(false);
+  bindSendResult({
+    subject:subjectInfo(S.subject).name,
+    type:"الاختبارات",
+    model:S.paper.name,
+    right:right,total:total,pct:pct
+  });
   if(pct>=70)confetti();
   var subject=S.subject,paperIndex=S.paperIndex;
   $("againBtn").addEventListener("click",function(){startRegion(subject,paperIndex);});

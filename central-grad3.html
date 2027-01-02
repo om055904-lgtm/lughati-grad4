@@ -1825,6 +1825,8 @@ function finishQuiz(timeUp){
         "' stroke-width='14' stroke-linecap='round' stroke-dasharray='"+circ+"' stroke-dashoffset='"+(circ*(1-pct/100))+"'/></svg>"+
         "<div class='pct'><div><b>"+numFor(S.subject,pct)+"٪</b><span>"+numFor(S.subject,right)+" من "+numFor(S.subject,total)+" إجابة صحيحة</span></div></div></div>"+
       "<div class='grade'>"+g.t+"</div><p style='color:var(--muted);margin:0'>"+g.m+"</p>"+
+      "<button type='button' class='btn btn-coral' id='sendResultBtn' "+
+      "style='width:min(420px,100%);margin:18px auto 0'>إرسال النتيجة 📩</button>"+
     "</div>"+
     "<div class='breakdown'><h3 style='margin:0 0 8px'>تحليل الأداء حسب "+
       (S.mode==="paper"?"أقسام الاختبار":unitWord(S.subject))+"</h3>"+bd+
@@ -1860,6 +1862,69 @@ function finishQuiz(timeUp){
   [$("homeTopBtn"),$("homeBtn")].forEach(function(b){
     b.addEventListener("click",function(){showView("homeView");});
   });
+  /* إرسال النتيجة إلى نموذج تجميع درجات الطلاب عند المعلمة */
+  var sendBtn=$("sendResultBtn");
+  var resultType=S.mode==="paper"?"الاختبارات"
+    :(S.mode==="exam"?"محاكي":(S.mode==="quick"?"تحدي سرعة":"تدريب فصل"));
+  var resultModel=S.mode==="paper"?(S.region+" "+S.paperYear)
+    :(S.mode==="exam"?(S.modelName||"")
+    :(S.mode==="quick"?"تحدي السرعة"
+    :unitWord(S.subject)+" "+ordinalWord(S.subject,S.chapter)+": "+
+      chapterOf(S.chapter,S.subject).title));
+  function doSendResult(){
+    var studentName=getStudentName();
+    if(!studentName){askNameThenSend();return;}
+    sendBtn.disabled=true;
+    sendBtn.textContent="جارٍ إرسال النتيجة…";
+    var body=new URLSearchParams();
+    body.append("entry.1555533608",studentName);
+    body.append("entry.1756284273","الثالث");
+    body.append("entry.1210066785",selectedClass==="girls"?"ثالث بنات":"ثالث بنين");
+    body.append("entry.55723256",subjectInfo(S.subject).name);
+    body.append("entry.1703689415",resultType);
+    body.append("entry.1103836097",resultModel);
+    body.append("entry.676613140",String(right));
+    body.append("entry.1335740148",String(total));
+    body.append("entry.2031447191",String(pct));
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLScOkWpjvMfRNtW0siBJa2zJDsf13-rN_npZ9bg5AC7lOYSzGA/formResponse",
+      {method:"POST",mode:"no-cors",body:body}).then(function(){
+        sendBtn.textContent="تم إرسال النتيجة ✓";
+        toast("تم إرسال نتيجتك إلى المعلمة ✓");
+      },function(){
+        sendBtn.disabled=false;
+        sendBtn.textContent="إرسال النتيجة 📩";
+        toast("لم تُرسل النتيجة، تحقق من الاتصال ثم حاول مرة أخرى.");
+      });
+  }
+  function askNameThenSend(){
+    var root=$("modalRoot");
+    root.innerHTML="<div class='modal-bg'><div class='modal' role='dialog' aria-modal='true' aria-label='كتابة اسم الطالب'>"+
+      "<h3>اكتب اسمك أولاً 🏆</h3>"+
+      "<div class='reminder-name'><label for='sendNameInput'>اسم الطالب</label>"+
+      "<input id='sendNameInput' type='text' placeholder='مثال: سارة محمد' autocomplete='name'></div>"+
+      "<div class='row'><button class='btn btn-teal' id='saveNameSendBtn'>حفظ الاسم وإرسال النتيجة</button>"+
+      "<button class='btn btn-soft' id='cancelSendBtn'>إلغاء</button></div>"+
+      "</div></div>";
+    function saveAndSend(){
+      var v=($("sendNameInput").value||"").trim();
+      if(!v){toast("اكتب اسمك أولاً ثم أرسل النتيجة.");$("sendNameInput").focus();return;}
+      setStudentName(v);
+      var who=$("resultWrap").querySelector(".who");
+      if(who){who.textContent=v;who.classList.remove("empty");}
+      closeModal();
+      doSendResult();
+    }
+    $("saveNameSendBtn").addEventListener("click",saveAndSend);
+    $("sendNameInput").addEventListener("keydown",function(e){
+      if(e.key==="Enter")saveAndSend();
+    });
+    $("cancelSendBtn").addEventListener("click",closeModal);
+    root.querySelector(".modal-bg").addEventListener("click",function(e){
+      if(e.target===this)closeModal();
+    });
+    $("sendNameInput").focus();
+  }
+  sendBtn.addEventListener("click",doSendResult);
   $("showAllBtn").addEventListener("click",function(){renderReview(false);});
   $("showWrongBtn").addEventListener("click",function(){renderReview(true);});
   $("copyBtn").addEventListener("click",function(){

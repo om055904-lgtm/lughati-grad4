@@ -3958,7 +3958,12 @@ function finishQuiz(timeUp){
       paperName:S.mode==="paper"?S.paperName:undefined,
       teacher:arabic?AR_CLASSES[arClass].teacher:(science?SC_TEACHER:undefined),
       classLabel:(arabic||science)?"الصف: "+AR_CLASSES[arClass].label:undefined})+
+    (studentNameValue()?"":"<div class='preview-name'><label for='sendNameInput'>اكتب اسمك أولاً لإرسال النتيجة ✏️</label>"+
+      "<input id='sendNameInput' type='text' placeholder='مثال: سارة محمد' autocomplete='name'></div>")+
     "<div class='review-tools'>"+
+      "<button class='btn btn-amber' id='sendResultBtn'>إرسال النتيجة</button>"+
+    "</div>"+
+    "<div class='review-tools' style='margin-top:6px'>"+
       "<button class='btn btn-teal' id='againBtn'>"+(S.mode==="paper"?"إعادة الاختبار نفسه — نفس الأسئلة":(S.mode==="exam"?"الاختبار التالي — أسئلة مختلفة":"محاولة جديدة"))+"</button>"+
       "<button class='btn btn-soft' id='copyBtn'>نسخ النتيجة</button>"+
       "<button class='btn btn-soft' id='homeBtn'>"+homeIco+"الصفحة الرئيسية</button>"+
@@ -3994,6 +3999,51 @@ function finishQuiz(timeUp){
       navigator.clipboard.writeText(text).then(function(){toast("تم نسخ النتيجة.");},
         function(){toast(text);});
     }else toast(text);
+  });
+  /* إرسال النتيجة إلى نموذج تجميع النتائج: اسم الطالب والصف والفصل
+     والمادة ونوع الاختبار واسم النموذج/المنطقة/الفصل والدرجة والنسبة */
+  var sendType=S.mode==="paper"?"الاختبارات":(S.mode==="exam"?"محاكي":(S.mode==="quick"?"تحدي سرعة":"تدريب فصل"));
+  var sendTitle=(S.mode==="paper"?S.paperName:(S.mode==="exam"?S.modelName:(S.mode==="quick"?"تحدي السرعة"
+    :(arabic?"المحور ":"الفصل ")+CHAPTER_ORDINALS[S.chapter-1]+": "+axisOf(S.subject,S.chapter).title)))
+    .replace(/[\u064b-\u0652\u0670]/g,"");
+  var sendSubject=subjFull(S.subject);
+  var sendClass=arClass==="girls"?"بنات":"بنين";
+  $("sendResultBtn").addEventListener("click",function(){
+    var btn=this;
+    if(btn.disabled)return;
+    var nameInput=$("sendNameInput");
+    if(nameInput&&nameInput.value.trim()){$("studentName").value=nameInput.value.trim();syncNameEcho();}
+    var sendName=studentNameValue();
+    if(!sendName){
+      toast("اكتب اسمك أولاً ثم اضغط إرسال النتيجة.");
+      if(nameInput)nameInput.focus();
+      return;
+    }
+    var body=new URLSearchParams();
+    body.append("entry.1555533608",sendName);
+    body.append("entry.1756284273","الخامس");
+    body.append("entry.1210066785",sendClass);
+    body.append("entry.55723256",sendSubject);
+    body.append("entry.1703689415",sendType);
+    body.append("entry.1103836097",sendTitle);
+    body.append("entry.676613140",String(right));
+    body.append("entry.1335740148",String(total));
+    body.append("entry.2031447191",String(pct));
+    btn.disabled=true;
+    btn.textContent="جارٍ إرسال النتيجة…";
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLScOkWpjvMfRNtW0siBJa2zJDsf13-rN_npZ9bg5AC7lOYSzGA/formResponse",{
+      method:"POST",mode:"no-cors",
+      headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+      body:body.toString()
+    }).then(function(){
+      btn.disabled=true;
+      btn.textContent="تم إرسال النتيجة ✓";
+      toast("تم إرسال النتيجة ✓");
+    }).catch(function(){
+      btn.disabled=false;
+      btn.textContent="إرسال النتيجة";
+      toast("تعذّر إرسال النتيجة، تحقق من الاتصال وحاول مرة أخرى.");
+    });
   });
 }
 function escapeHTML(s){

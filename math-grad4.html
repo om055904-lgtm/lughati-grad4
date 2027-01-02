@@ -375,6 +375,9 @@ border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-weight:800
 }
 .review-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
 .review-tools .btn{flex:1;min-width:140px}
+.review-tools .btn-send{background:#c2410c;color:#fff;box-shadow:0 8px 20px rgba(194,65,12,.35)}
+.review-tools .btn-send.sent{background:#147a50;box-shadow:none}
+.review-tools .btn-send:disabled{opacity:.85;cursor:default}
 .rev-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;
 padding:18px 20px;margin-top:12px;box-shadow:var(--shadow)}
 .rev-item .qtext{font-size:1.08rem;margin-bottom:8px}
@@ -2882,6 +2885,76 @@ if(e.target===this)closeModal();
 $("closePreviewBtn").focus({preventScroll:true});
 }
 var HOME_SVG="<svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 10.5 12 3l9 7.5'/><path d='M5 9.5V21h14V9.5'/><path d='M9.5 21v-6h5v6'/></svg>";
+var RESULT_FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScOkWpjvMfRNtW0siBJa2zJDsf13-rN_npZ9bg5AC7lOYSzGA/formResponse";
+function resultSubjectName(subject){
+return subject==="lughati"?"لغتي الجميلة":(subject==="science"?"العلوم":"الرياضيات");
+}
+function resultTypeName(){
+return S.mode==="paper"?"الاختبارات":(S.mode==="exam"?"محاكي":(S.mode==="quick"?"تحدي سرعة":"تدريب فصل"));
+}
+function resultModelName(){
+if(S.mode==="paper")return paperRegionLabel(S.subject,S.region);
+if(S.mode==="exam")return S.modelName||"";
+if(S.mode==="quick")return "تحدي السرعة";
+return groupLabel(S.subject)+" "+(CHAPTER_ORDINALS[S.chapter-1]||S.chapter)+": "+groupOf(S.subject,S.chapter).title;
+}
+function askNameThenSend(btn,right,total,pct){
+var root=$("modalRoot");
+root.innerHTML="<div class='modal-bg'><div class='modal' role='dialog' aria-modal='true' aria-label='اكتب اسمك أولاً لإرسال النتيجة'>"+
+"<h3>اكتب اسمك أولاً</h3>"+
+"<p>حتى تُسجَّل نتيجتك باسمك، اكتب اسمك ثم اضغط إرسال النتيجة.</p>"+
+"<div class='preview-name' style='margin:0 0 16px'><label for='sendStudentName'>اسمك</label>"+
+"<input id='sendStudentName' type='text' value='' placeholder='مثال: سارة محمد' autocomplete='name' maxlength='60' enterkeyhint='done'></div>"+
+"<div class='row'><button class='btn btn-teal' id='sendNameSaveBtn'>حفظ الاسم وإرسال النتيجة</button>"+
+"<button class='btn btn-soft' id='sendNameCancelBtn'>إلغاء</button></div>"+
+"</div></div>";
+var input=$("sendStudentName");
+function saveAndSend(){
+var name=(input.value||"").trim();
+if(!name){input.focus({preventScroll:true});return;}
+$("studentName").value=name;refreshNameHint();
+closeModal();sendResult(btn,right,total,pct);
+}
+$("sendNameSaveBtn").addEventListener("click",saveAndSend);
+$("sendNameCancelBtn").addEventListener("click",closeModal);
+input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();saveAndSend();}});
+root.querySelector(".modal-bg").addEventListener("click",function(e){
+if(e.target===this)closeModal();
+});
+input.focus({preventScroll:true});
+}
+function sendResult(btn,right,total,pct){
+if(btn.disabled)return;
+var name=currentStudentName();
+if(!name){askNameThenSend(btn,right,total,pct);return;}
+btn.disabled=true;
+btn.textContent="جارٍ إرسال النتيجة…";
+var body=new URLSearchParams();
+body.append("entry.1555533608",name);
+body.append("entry.1756284273","الرابع");
+body.append("entry.1210066785",classInfo(selectedClassId).label);
+body.append("entry.55723256",resultSubjectName(S.subject));
+body.append("entry.1703689415",resultTypeName());
+body.append("entry.1103836097",resultModelName());
+body.append("entry.676613140",String(right));
+body.append("entry.1335740148",String(total));
+body.append("entry.2031447191",String(pct));
+fetch(RESULT_FORM_URL,{method:"POST",mode:"no-cors",
+headers:{"Content-Type":"application/x-www-form-urlencoded"},
+body:body.toString()}).then(function(){
+btn.classList.add("sent");
+btn.textContent="تم إرسال النتيجة ✓";
+toast("تم إرسال النتيجة ✓");
+},function(){
+btn.disabled=false;
+btn.textContent="إرسال النتيجة";
+toast("تعذّر إرسال النتيجة، تحقق من الاتصال وحاول مرة أخرى.");
+});
+}
+function bindSendResultBtn(right,total,pct){
+var btn=$("sendResultBtn");
+if(btn)btn.addEventListener("click",function(){sendResult(btn,right,total,pct);});
+}
 function finishQuiz(timeUp){
 stopTimer();
 if(S.mode==="paper"){finishPaper();return;}
@@ -2941,6 +3014,7 @@ chapter:S.chapter,dateStr:today,classId:selectedClassId,subject:S.subject,modelN
 modelButtonsHTML(S.subject)+"</div></div>"
 : "")+
 "<div class='review-tools'>"+
+"<button class='btn btn-send' id='sendResultBtn'>إرسال النتيجة</button>"+
 "<button class='btn btn-teal' id='againBtn'>"+(S.mode==="exam"?"إعادة بأسئلة جديدة":"محاولة جديدة بأسئلة مختلفة")+"</button>"+
 "<button class='btn btn-soft' id='copyBtn'>نسخ النتيجة</button>"+
 "<button class='btn btn-soft' id='homeBtn'>"+HOME_SVG+"الصفحة الرئيسية</button>"+
@@ -2952,6 +3026,7 @@ modelButtonsHTML(S.subject)+"</div></div>"
 "</div>"+
 "<div id='reviewList'></div>";
 showView("resultView");
+bindSendResultBtn(right,total,pct);
 renderReview(false);
 if(pct>=70)confetti();
 var resultModels=document.querySelector("[data-result-models]");
@@ -3424,6 +3499,7 @@ $("resultWrap").innerHTML=
 certHTML({name:name,right:right,total:total,pct:pct,kind:"paper",
 region:paperRegionLabel(S.subject,S.region),dateStr:today,classId:selectedClassId,subject:S.subject})+
 "<div class='review-tools'>"+
+"<button class='btn btn-send' id='sendResultBtn'>إرسال النتيجة</button>"+
 "<button class='btn btn-teal' id='againBtn'>إعادة الاختبار نفسه</button>"+
 "<button class='btn btn-soft' id='copyBtn'>نسخ النتيجة</button>"+
 "<button class='btn btn-soft' id='homeBtn'>"+HOME_SVG+"الصفحة الرئيسية</button>"+
@@ -3435,6 +3511,7 @@ region:paperRegionLabel(S.subject,S.region),dateStr:today,classId:selectedClassI
 "</div>"+
 "<div id='reviewList'></div>";
 showView("resultView");
+bindSendResultBtn(right,total,pct);
 renderPaperReview(false);
 if(pct>=70)confetti();
 $("againBtn").addEventListener("click",function(){startPaper(S.subject,S.paperIdx,true);});
